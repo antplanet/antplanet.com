@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "如果引用了本站的内容或数据，请按此文件给出的信息标注来源。"
+title: "昆虫蚂蚁：公益科普站点与离线数据集"
+abstract: "原创、离线、可自由署名引用的中文蚂蚁科普站点，含 15 个内容页、术语表、常见类群图鉴、误解辨析与结构化数据集。"
+type: dataset
+authors:
+  - name: "昆虫蚂蚁"
+    website: "https://antplanet.com"
+version: "1.6.0"
+date-released: "2026-12-10"
+url: "https://antplanet.com"
+repository-code: "https://antplanet.com/tools/"
+repository-artifact: "https://antplanet.com/data/antplanet.com-dataset.json"
+license: CC-BY-4.0
+license-url: "https://antplanet.com/cite.html#license"
+keywords:
+  - 蚂蚁
+  - 蚁科
+  - 昆虫科普
+  - 真社会性
+  - 离线数据集
+  - 开放科普
+contact:
+  - name: "「昆虫蚂蚁」（公开渠道见关于页）"
+    website: "https://antplanet.com/about.html#contact"
+preferred-citation:
+  type: generic
+  title: "昆虫蚂蚁 离线科普数据集"
+  authors:
+    - name: "昆虫蚂蚁"
+  year: 2026
+  url: "https://antplanet.com/data/antplanet.com-dataset.json"
+  notes: "版本 v1.6.0，数据集采用 CC0 1.0；正文与插图采用 CC BY 4.0。"

@@ -1,0 +1,24 @@
+{
+  "name": "昆虫蚂蚁 · 公益科普",
+  "short_name": "昆虫蚂蚁",
+  "description": "「昆虫蚂蚁」（antplanet.com）是独立运营的非商业公益科普站点，系统介绍蚂蚁的分类与演化、身体结构、社会品级、生活史、行为通讯、巢穴建筑、生态关系、常见类群、观察方法与术语表。全部内容原创、全部数据离线、自由署名引用。",
+  "lang": "zh-CN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ed",
+  "theme_color": "#b85c15",
+  "icons": [
+    {
+      "src": "assets/img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "science",
+    "reference"
+  ]
+}

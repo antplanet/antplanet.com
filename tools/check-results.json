@@ -1,0 +1,303 @@
+{
+  "version": "1.6.0",
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
+  "results": [
+    {
+      "name": "HTML 页面数量与清单一致",
+      "ok": true,
+      "detail": "17 个（含 404）"
+    },
+    {
+      "name": "全部清单页面存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 index.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 404.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 sitemap.xml",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 robots.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 site.webmanifest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 CITATION.cff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 SHA256SUMS.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 sw.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 assets/css/site.css",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 assets/js/site.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 assets/js/data.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存在 data/antplanet.com-dataset.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "原创 SVG 插图齐全",
+      "ok": true,
+      "detail": "12 张"
+    },
+    {
+      "name": "CSV 数据集齐全",
+      "ok": true,
+      "detail": "10 个"
+    },
+    {
+      "name": "资源加载属性中无第三方地址",
+      "ok": true,
+      "detail": "0 处"
+    },
+    {
+      "name": "全站绝对 URL 域名均在白名单内",
+      "ok": true,
+      "detail": "出现域名：antplanet.com, schema.org, www.sitemaps.org, www.w3.org"
+    },
+    {
+      "name": "站点脚本无任何网络调用 API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无外部字体 / CDN / 统计脚本关键字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有页面 CSP 禁止对外连接",
+      "ok": true,
+      "detail": "16 页"
+    },
+    {
+      "name": "所有页面 CSP 禁止表单提交与插件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有本地资源链接目标存在",
+      "ok": true,
+      "detail": "检查 928 条链接"
+    },
+    {
+      "name": "所有锚点引用均命中目标 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "复制/引用按钮的锚点全部有效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "构建清单声明的锚点全部落在页面中",
+      "ok": true,
+      "detail": "328 个锚点"
+    },
+    {
+      "name": "数据集 meta.counts 与实际一致",
+      "ok": true,
+      "detail": "{'pages': 16, 'species': 23, 'glossary': 116, 'faq': 23, 'timeline': 14, 'anatomy': 14, 'behaviors': 14, 'subfamilies': 7, 'eco_links': 10, 'nest_types': 8, 'svg': 12}"
+    },
+    {
+      "name": "数据集含字段字典与许可",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有条目 id 在类别内唯一",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "所有必填字段非空",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "术语表 see 相关条目全部存在（术语或图鉴）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV 行数与列数与数据集一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "data.js 可解析且站点版本一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "data.js 搜索索引规模合理",
+      "ok": true,
+      "detail": "327 条"
+    },
+    {
+      "name": "搜索索引 URL 全部指向本站页面或锚点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JavaScript 语法检查（node --check）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Python 源文件编译通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部 SVG 为合法 XML",
+      "ok": true,
+      "detail": "12 张"
+    },
+    {
+      "name": "全部 JSON 可解析（含 webmanifest）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml 为合法 XML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部页面 JSON-LD 可解析",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每页具备 title/description/keywords/canonical/OG/语义结构",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap 页面集合与清单一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt 声明 sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CITATION.cff 含版本/许可/推荐引用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部页面带 data-page / data-title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "站点脚本不含 Cookie/本地持久化/追踪/eval",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "无表单与账号体系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "安全类群条目含远观/就医/专业部门提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不提供具体药剂/剂量/活体交易信息",
+      "ok": true,
+      "detail": "仅含「不提供」声明"
+    },
+    {
+      "name": "SHA256SUMS 全部校验通过",
+      "ok": true,
+      "detail": "27 个文件"
+    },
+    {
+      "name": "无占位符与占位域名",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "全站中文正文字量充足",
+      "ok": true,
+      "detail": "约 80451 个汉字"
+    },
+    {
+      "name": "每个内容页含稳定锚点引用按钮",
+      "ok": true,
+      "detail": "首页为导航页，无分节内容可引用"
+    },
+    {
+      "name": "搜索/主题/回到顶部控件齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "图鉴/术语/FAQ 具备筛选功能要素",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "引用生成器具备四种格式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "数据下载链接目标存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Service Worker 缓存清单覆盖全部页面",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

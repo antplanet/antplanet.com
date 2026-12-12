@@ -1,0 +1,949 @@
+{
+  "version": "1.6.0",
+  "updated": "2026-12-10",
+  "pages": [
+    "index",
+    "taxonomy",
+    "anatomy",
+    "subfamilies",
+    "society",
+    "lifecycle",
+    "behavior",
+    "nests",
+    "ecology",
+    "species",
+    "timeline",
+    "observe",
+    "glossary",
+    "faq",
+    "cite",
+    "about"
+  ],
+  "anchors": {
+    "taxonomy": [
+      "deep-time",
+      "further",
+      "revision",
+      "social-origin",
+      "synapomorphy",
+      "tree",
+      "wasp-kin"
+    ],
+    "anatomy": [
+      "body-plan",
+      "caste-morph",
+      "glands",
+      "head",
+      "inside",
+      "mesosoma",
+      "observe-tips",
+      "part-antenna",
+      "part-crop",
+      "part-exoskeleton",
+      "part-eye",
+      "part-gaster",
+      "part-glands",
+      "part-head",
+      "part-legs",
+      "part-mandible",
+      "part-mesosoma",
+      "part-nerve",
+      "part-petiole",
+      "part-spiracle",
+      "part-sting",
+      "petiole"
+    ],
+    "subfamilies": [
+      "formicinae",
+      "key",
+      "myrmicinae",
+      "others",
+      "overview",
+      "sf-dolichoderinae",
+      "sf-dorylinae",
+      "sf-formicinae",
+      "sf-myrmicinae",
+      "sf-other",
+      "sf-ponerinae",
+      "sf-pseudomyrmecinae",
+      "why"
+    ],
+    "society": [
+      "castes",
+      "division",
+      "eusociality",
+      "further",
+      "kin",
+      "queen-myth",
+      "queen-number"
+    ],
+    "lifecycle": [
+      "brood-care",
+      "colony-arc",
+      "founding",
+      "further",
+      "lifespan",
+      "metamorphosis",
+      "nuptial-flight"
+    ],
+    "behavior": [
+      "bh-agriculture",
+      "bh-antennal",
+      "bh-brood",
+      "bh-conflict",
+      "bh-decision",
+      "bh-foraging",
+      "bh-hygiene",
+      "bh-navigation",
+      "bh-recognition",
+      "bh-rhythm",
+      "bh-tandem",
+      "bh-tending",
+      "bh-trail",
+      "bh-trophallaxis",
+      "catalog",
+      "chemical",
+      "decision",
+      "hygiene",
+      "navigation",
+      "recognition",
+      "recruitment",
+      "trophallaxis"
+    ],
+    "nests": [
+      "bivouac",
+      "blueprint",
+      "cost",
+      "further",
+      "nest-bivouac",
+      "nest-carton",
+      "nest-cavity",
+      "nest-mound",
+      "nest-polydomy",
+      "nest-soil",
+      "nest-wood",
+      "nest-woven",
+      "thermoregulation",
+      "types",
+      "woven",
+      "zoning"
+    ],
+    "ecology": [
+      "catalog",
+      "eco-agriculture",
+      "eco-decomposition",
+      "eco-honeydew",
+      "eco-invasion",
+      "eco-myrmecochory",
+      "eco-myrmecophile",
+      "eco-myrmecophyte",
+      "eco-people",
+      "eco-predation",
+      "eco-soil",
+      "honeydew",
+      "myrmecochory",
+      "myrmecophile",
+      "plants",
+      "predation",
+      "roles",
+      "service",
+      "soil"
+    ],
+    "timeline": [
+      "further",
+      "reading",
+      "scale",
+      "table",
+      "tl-01",
+      "tl-02",
+      "tl-03",
+      "tl-04",
+      "tl-05",
+      "tl-06",
+      "tl-07",
+      "tl-08",
+      "tl-09",
+      "tl-10",
+      "tl-11",
+      "tl-12",
+      "tl-13",
+      "tl-14"
+    ],
+    "observe": [
+      "behaviors",
+      "citizen",
+      "ethics",
+      "further",
+      "gear",
+      "method",
+      "pitfalls",
+      "record"
+    ],
+    "faq": [
+      "faq-ants-bees",
+      "faq-colony-size",
+      "faq-data",
+      "faq-egg-cocoon",
+      "faq-farming",
+      "faq-flying",
+      "faq-honeydew",
+      "faq-identify",
+      "faq-intelligence",
+      "faq-keeping",
+      "faq-lungs",
+      "faq-navigation",
+      "faq-pest",
+      "faq-queen-lifespan",
+      "faq-queen-orders",
+      "faq-rain",
+      "faq-releasing",
+      "faq-sex",
+      "faq-sleep",
+      "faq-sting",
+      "faq-strength",
+      "faq-termite",
+      "faq-winter",
+      "general",
+      "how-to-use",
+      "list"
+    ],
+    "cite": [
+      "anchors",
+      "dataset",
+      "dictionary",
+      "feedback",
+      "how-to-cite",
+      "license",
+      "spread",
+      "version"
+    ],
+    "about": [
+      "contact",
+      "credits",
+      "disclaimer",
+      "mission",
+      "offline",
+      "originality",
+      "privacy",
+      "tech"
+    ],
+    "species": [
+      "atta-cephalotes",
+      "camponotus-japonicus",
+      "camponotus-spp",
+      "catalog",
+      "crematogaster-spp",
+      "disclaimer",
+      "dorylus-orientalis",
+      "formica-japonica",
+      "formica-spp",
+      "harpegnathos-venator",
+      "intro",
+      "lasius-spp",
+      "linepithema-humile",
+      "messor-aciculatus",
+      "monomorium-pharaonis",
+      "myrmecocystus-spp",
+      "oecophylla-smaragdina",
+      "paraponera-clavata",
+      "pheidole-spp",
+      "polyrhachis-dives",
+      "reading",
+      "sol-enopsis-geminata",
+      "solenopsis-invicta",
+      "strumigenys-spp",
+      "tapinoma-melanocephalum",
+      "tetramorium-caespitum",
+      "tetraponera-spp"
+    ],
+    "glossary": [
+      "age-polyethism",
+      "alarm-pheromone",
+      "alate",
+      "allometry",
+      "antenna",
+      "antennal-cleaner",
+      "biological-control",
+      "biosecurity",
+      "bioturbation",
+      "bivouac",
+      "brood",
+      "brood-care",
+      "budding",
+      "caste",
+      "checksum",
+      "citizen-science",
+      "claustral",
+      "cocoon",
+      "colony",
+      "colony-odour",
+      "complete-metamorphosis",
+      "compound-eye",
+      "conventions",
+      "cuticular-hydrocarbon",
+      "data-dictionary",
+      "dataset",
+      "dealate",
+      "defence",
+      "diapause",
+      "dichotomous-key",
+      "division-of-labour",
+      "domatium",
+      "drone",
+      "dulosis",
+      "ecosystem-service",
+      "elaiosome",
+      "emergence",
+      "ethics",
+      "eusociality",
+      "exoskeleton",
+      "field-observation",
+      "formic-acid",
+      "formicidae",
+      "founding",
+      "fungus-garden",
+      "gamergate",
+      "gaster",
+      "geniculate-antenna",
+      "groups",
+      "haplodiploidy",
+      "honeydew",
+      "hymenoptera",
+      "incomplete-metamorphosis",
+      "intro",
+      "invasive-species",
+      "kin-selection",
+      "landmark",
+      "larva",
+      "leafcutter",
+      "learning",
+      "list",
+      "mandible",
+      "mesosoma",
+      "metapleural-gland",
+      "midden",
+      "monogyny",
+      "morphospecies",
+      "mound",
+      "mutualism",
+      "myrmecochory",
+      "myrmecology",
+      "myrmecophile",
+      "myrmecophyte",
+      "necrophoresis",
+      "nest-architecture",
+      "nestmate-recognition",
+      "nomadic",
+      "nuptial-flight",
+      "ocelli",
+      "overwintering",
+      "path-integration",
+      "petiole",
+      "pheromone",
+      "pheromone-trail",
+      "polarized-light",
+      "polydomy",
+      "polygyny",
+      "polymorphism",
+      "propodeum",
+      "pupa",
+      "queen",
+      "recruitment",
+      "replete",
+      "scape",
+      "seed-dispersal",
+      "self-organization",
+      "social-immunity",
+      "social-parasitism",
+      "social-stomach",
+      "soldier",
+      "spermatheca",
+      "spiracle",
+      "stigmergy",
+      "sting",
+      "stingless",
+      "supercolony",
+      "superorganism",
+      "tandem-running",
+      "taxonomy",
+      "teaching",
+      "tending",
+      "termite",
+      "thermoregulation",
+      "tracheal-system",
+      "trophallaxis",
+      "trophic-egg",
+      "unicoloniality",
+      "venom-gland",
+      "waist",
+      "worker"
+    ]
+  },
+  "sections": [
+    {
+      "page": "taxonomy",
+      "id": "tree",
+      "title": "一、阶元位置：从节肢动物到蚁科"
+    },
+    {
+      "page": "taxonomy",
+      "id": "wasp-kin",
+      "title": "二、与蜂类是近亲，但不是\"没翅膀的蜜蜂\""
+    },
+    {
+      "page": "taxonomy",
+      "id": "synapomorphy",
+      "title": "三、识别蚂蚁的三把\"钥匙\""
+    },
+    {
+      "page": "taxonomy",
+      "id": "deep-time",
+      "title": "四、深时演化：从白垩纪到新生代"
+    },
+    {
+      "page": "taxonomy",
+      "id": "social-origin",
+      "title": "五、真社会性为什么反复被讨论"
+    },
+    {
+      "page": "taxonomy",
+      "id": "revision",
+      "title": "六、为什么\"学名会变\"，以及本站怎么处理"
+    },
+    {
+      "page": "taxonomy",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "anatomy",
+      "id": "body-plan",
+      "title": "一、三段式身体，以及一个容易被叫错的名字"
+    },
+    {
+      "page": "anatomy",
+      "id": "head",
+      "title": "二、头部：感知与工具的集成舱"
+    },
+    {
+      "page": "anatomy",
+      "id": "mesosoma",
+      "title": "三、中躯与三对足：运动模块"
+    },
+    {
+      "page": "anatomy",
+      "id": "petiole",
+      "title": "四、细腰与柄后腹：灵活连接的代价与收益"
+    },
+    {
+      "page": "anatomy",
+      "id": "glands",
+      "title": "五、外分泌腺：社会生活的化学底座"
+    },
+    {
+      "page": "anatomy",
+      "id": "inside",
+      "title": "六、内部系统：没有肺，也不靠血运氧"
+    },
+    {
+      "page": "anatomy",
+      "id": "caste-morph",
+      "title": "七、同一套蓝图，四种身体"
+    },
+    {
+      "page": "anatomy",
+      "id": "observe-tips",
+      "title": "八、用最小装备观察结构"
+    },
+    {
+      "page": "subfamilies",
+      "id": "why",
+      "title": "一、为什么先学分亚科"
+    },
+    {
+      "page": "subfamilies",
+      "id": "overview",
+      "title": "二、主要支系对照表"
+    },
+    {
+      "page": "subfamilies",
+      "id": "formicinae",
+      "title": "三、蚁亚科：喷蚁酸的一支"
+    },
+    {
+      "page": "subfamilies",
+      "id": "myrmicinae",
+      "title": "四、切叶蚁亚科：形态与生活方式最\"花样\"的一支"
+    },
+    {
+      "page": "subfamilies",
+      "id": "others",
+      "title": "五、其余支系：从小群落捕手到游猎大军"
+    },
+    {
+      "page": "subfamilies",
+      "id": "key",
+      "title": "六、一个极简的野外判断流程"
+    },
+    {
+      "page": "society",
+      "id": "eusociality",
+      "title": "一、真社会性的三条判据"
+    },
+    {
+      "page": "society",
+      "id": "castes",
+      "title": "二、四种常见品级，各自做什么"
+    },
+    {
+      "page": "society",
+      "id": "queen-myth",
+      "title": "三、蚁后不是\"女王\"：纠正最常见的拟人化"
+    },
+    {
+      "page": "society",
+      "id": "division",
+      "title": "四、分工怎么产生：年龄、体型与阈值"
+    },
+    {
+      "page": "society",
+      "id": "queen-number",
+      "title": "五、一只还是很多只：社会组织形式"
+    },
+    {
+      "page": "society",
+      "id": "kin",
+      "title": "六、为什么会演化出\"不生育的工蚁\""
+    },
+    {
+      "page": "society",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "lifecycle",
+      "id": "metamorphosis",
+      "title": "一、完全变态：四个阶段"
+    },
+    {
+      "page": "lifecycle",
+      "id": "brood-care",
+      "title": "二、幼体不是\"躺在那里等长大\""
+    },
+    {
+      "page": "lifecycle",
+      "id": "nuptial-flight",
+      "title": "三、婚飞：一场由天气触发的集体出走"
+    },
+    {
+      "page": "lifecycle",
+      "id": "founding",
+      "title": "四、脱翅与建群：最艰难的一段"
+    },
+    {
+      "page": "lifecycle",
+      "id": "colony-arc",
+      "title": "五、群落的一生：成长、稳定与衰退"
+    },
+    {
+      "page": "lifecycle",
+      "id": "lifespan",
+      "title": "六、寿命、节律与越冬"
+    },
+    {
+      "page": "lifecycle",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "behavior",
+      "id": "chemical",
+      "title": "一、信息素：写在地面上的公共信息"
+    },
+    {
+      "page": "behavior",
+      "id": "recruitment",
+      "title": "二、招募：从\"跟我走\"到\"沿着味道走\""
+    },
+    {
+      "page": "behavior",
+      "id": "trophallaxis",
+      "title": "三、交哺：既是物流，也是信息同步"
+    },
+    {
+      "page": "behavior",
+      "id": "recognition",
+      "title": "四、同巢识别：一层蜡质构成的身份证"
+    },
+    {
+      "page": "behavior",
+      "id": "hygiene",
+      "title": "五、卫生、育幼与社会免疫"
+    },
+    {
+      "page": "behavior",
+      "id": "navigation",
+      "title": "六、认路：不止靠气味"
+    },
+    {
+      "page": "behavior",
+      "id": "decision",
+      "title": "七、集体决策：没有会议，也能选定新巢"
+    },
+    {
+      "page": "behavior",
+      "id": "catalog",
+      "title": "八、可引用行为清单"
+    },
+    {
+      "page": "nests",
+      "id": "blueprint",
+      "title": "一、没有蓝图的施工：留痕协调"
+    },
+    {
+      "page": "nests",
+      "id": "zoning",
+      "title": "二、分区：幼体、粮食、垃圾各得其所"
+    },
+    {
+      "page": "nests",
+      "id": "thermoregulation",
+      "title": "三、被动式调温：蚁丘为什么那样堆"
+    },
+    {
+      "page": "nests",
+      "id": "types",
+      "title": "四、八种常见巢型"
+    },
+    {
+      "page": "nests",
+      "id": "woven",
+      "title": "五、织叶巢：把幼虫当成\"工具\""
+    },
+    {
+      "page": "nests",
+      "id": "bivouac",
+      "title": "六、不筑巢的蚂蚁：活体营巢与游猎"
+    },
+    {
+      "page": "nests",
+      "id": "cost",
+      "title": "七、巢的代价与生态后果"
+    },
+    {
+      "page": "nests",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "ecology",
+      "id": "roles",
+      "title": "一、一张关系网，而不是一个标签"
+    },
+    {
+      "page": "ecology",
+      "id": "predation",
+      "title": "二、捕食者与猎物：食物网的中间层"
+    },
+    {
+      "page": "ecology",
+      "id": "honeydew",
+      "title": "三、蜜露网络：照看、交换与副作用"
+    },
+    {
+      "page": "ecology",
+      "id": "plants",
+      "title": "四、蚁栖植物：植物主动提供的住所"
+    },
+    {
+      "page": "ecology",
+      "id": "myrmecochory",
+      "title": "五、蚁播：种子附了一段\"报酬\""
+    },
+    {
+      "page": "ecology",
+      "id": "soil",
+      "title": "六、土壤工程师与清理者"
+    },
+    {
+      "page": "ecology",
+      "id": "myrmecophile",
+      "title": "七、蚁巢里的小宇宙：蚁客与社会寄生"
+    },
+    {
+      "page": "ecology",
+      "id": "service",
+      "title": "八、与人类：价值、困扰与生物安全"
+    },
+    {
+      "page": "ecology",
+      "id": "catalog",
+      "title": "九、可引用生态关系清单"
+    },
+    {
+      "page": "timeline",
+      "id": "scale",
+      "title": "一、为什么要标\"约\""
+    },
+    {
+      "page": "timeline",
+      "id": "table",
+      "title": "二、完整年表（可逐条引用）"
+    },
+    {
+      "page": "timeline",
+      "id": "reading",
+      "title": "三、怎么读这条线"
+    },
+    {
+      "page": "timeline",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "observe",
+      "id": "gear",
+      "title": "一、最小装备清单"
+    },
+    {
+      "page": "observe",
+      "id": "method",
+      "title": "二、定点观察法：最容易坚持的一种"
+    },
+    {
+      "page": "observe",
+      "id": "behaviors",
+      "title": "三、值得优先记录的六类行为"
+    },
+    {
+      "page": "observe",
+      "id": "record",
+      "title": "四、可复制的记录字段"
+    },
+    {
+      "page": "observe",
+      "id": "pitfalls",
+      "title": "五、五个最常见的记录误差"
+    },
+    {
+      "page": "observe",
+      "id": "ethics",
+      "title": "六、观察伦理与生物安全底线"
+    },
+    {
+      "page": "observe",
+      "id": "citizen",
+      "title": "七、把记录变成别人愿意引用的数据"
+    },
+    {
+      "page": "observe",
+      "id": "further",
+      "title": "延伸阅读路径"
+    },
+    {
+      "page": "faq",
+      "id": "how-to-use",
+      "title": "怎么用这页"
+    },
+    {
+      "page": "faq",
+      "id": "list",
+      "title": "全部辨析条目"
+    },
+    {
+      "page": "faq",
+      "id": "general",
+      "title": "三条通用的判断习惯"
+    },
+    {
+      "page": "cite",
+      "id": "license",
+      "title": "一、许可：可以怎么用"
+    },
+    {
+      "page": "cite",
+      "id": "how-to-cite",
+      "title": "二、四种引用格式，一键复制"
+    },
+    {
+      "page": "cite",
+      "id": "anchors",
+      "title": "三、稳定锚点清单（按页面）"
+    },
+    {
+      "page": "cite",
+      "id": "dataset",
+      "title": "四、离线数据集下载"
+    },
+    {
+      "page": "cite",
+      "id": "dictionary",
+      "title": "五、字段字典（数据怎么读）"
+    },
+    {
+      "page": "cite",
+      "id": "version",
+      "title": "六、版本与数据说明"
+    },
+    {
+      "page": "cite",
+      "id": "spread",
+      "title": "七、让内容更容易被找到（给站长的建议）"
+    },
+    {
+      "page": "cite",
+      "id": "feedback",
+      "title": "八、反馈与纠错"
+    },
+    {
+      "page": "about",
+      "id": "mission",
+      "title": "一、我们做什么，不做什么"
+    },
+    {
+      "page": "about",
+      "id": "originality",
+      "title": "二、内容合规：原创与版权说明"
+    },
+    {
+      "page": "about",
+      "id": "offline",
+      "title": "三、数据离线：不依赖任何第三方网站"
+    },
+    {
+      "page": "about",
+      "id": "privacy",
+      "title": "四、隐私与安全"
+    },
+    {
+      "page": "about",
+      "id": "tech",
+      "title": "五、技术实现与部署方式"
+    },
+    {
+      "page": "about",
+      "id": "disclaimer",
+      "title": "六、免责声明"
+    },
+    {
+      "page": "about",
+      "id": "contact",
+      "title": "七、纠错与反馈渠道"
+    },
+    {
+      "page": "about",
+      "id": "credits",
+      "title": "八、致谢与立场"
+    },
+    {
+      "page": "species",
+      "id": "intro",
+      "title": "一、怎么使用这份图鉴"
+    },
+    {
+      "page": "species",
+      "id": "catalog",
+      "title": "二、全部类群（可筛选）"
+    },
+    {
+      "page": "species",
+      "id": "reading",
+      "title": "三、三条对照阅读路线"
+    },
+    {
+      "page": "species",
+      "id": "disclaimer",
+      "title": "四、分类与数值说明"
+    },
+    {
+      "page": "glossary",
+      "id": "intro",
+      "title": "一、怎么用这份术语表"
+    },
+    {
+      "page": "glossary",
+      "id": "list",
+      "title": "二、全部术语（可筛选）"
+    },
+    {
+      "page": "glossary",
+      "id": "groups",
+      "title": "三、按主题快速定位"
+    },
+    {
+      "page": "glossary",
+      "id": "conventions",
+      "title": "四、编写约定"
+    }
+  ],
+  "search_count": 327,
+  "svg": [
+    "ant-anatomy.svg",
+    "caste-compare.svg",
+    "compare-ant-termite.svg",
+    "ecology-web.svg",
+    "evolution-timeline.svg",
+    "favicon.svg",
+    "lifecycle.svg",
+    "logo.svg",
+    "nest-section.svg",
+    "og-cover.svg",
+    "pheromone-trail.svg",
+    "social-structure.svg"
+  ],
+  "data_files": [
+    "data/antplanet.com-dataset.json",
+    "data/species.csv",
+    "data/glossary.csv",
+    "data/faq.csv",
+    "data/timeline.csv",
+    "data/anatomy.csv",
+    "data/behaviors.csv",
+    "data/subfamilies.csv",
+    "data/eco_links.csv",
+    "data/nest_types.csv",
+    "data/observe_fields.csv"
+  ],
+  "csv": [
+    "species.csv",
+    "glossary.csv",
+    "faq.csv",
+    "timeline.csv",
+    "anatomy.csv",
+    "behaviors.csv",
+    "subfamilies.csv",
+    "eco_links.csv",
+    "nest_types.csv",
+    "observe_fields.csv"
+  ],
+  "sha": {
+    "data/anatomy.csv": "fb756acb647ac58e1f47386ac8634a50ef55e6a0b543c1e3108dc31634e1e3c7",
+    "data/antplanet.com-dataset.json": "f17d5c1837fe7ae826c3d8b4e64598b5ffec9c510a54e546f9d7c7ef95fc00db",
+    "data/behaviors.csv": "b25eeec952b13c80d9c6ddf58b7545f9f9c10494e22d53085f260feea53a51ab",
+    "data/eco_links.csv": "90a1ff17b7f78b6a5f012888a320729ad444daed56a443ff25f3ca41801ed486",
+    "data/faq.csv": "e1bf097efb9895fcadea3a2088e19f7a97d25a28dbbf6ba25341db157caa33b7",
+    "data/glossary.csv": "0e8877a85b5f1e48e82734bec97ba026097e1b69cc12f1b5eb4f37935d8cda45",
+    "data/nest_types.csv": "36a3fd27bd59acf673cb8a707c2e7c50abd4cda613c4515c68efa94ef474d144",
+    "data/observe_fields.csv": "9427cfcb2c7a89af7156c58ff3ea7aa0c7ca5190c34e48a49ce3a0e5cdee2cab",
+    "data/species.csv": "784f023af32d1a25d4783363e8e11485ef64eb25dee2dd574dc91be1d476d641",
+    "data/subfamilies.csv": "f3905e0572eeb83175a6de32a1bbe0ee6b23ad42257285a8b8b52e9ab2def73a",
+    "data/timeline.csv": "436685419c81c9341a653f726ef9caa15e0ef8b782be3ec917e5fd4c8fb8f11a",
+    "assets/js/data.js": "c340bc20caf8e99912557c683144fc31fa1d67f39a9404369aca60728a0f66f9",
+    "assets/js/site.js": "f51b56b3db3f5f13a48aec26ee793465d38ca3c1c37b63ae48ad667b1e368fe3",
+    "assets/css/site.css": "456710988dc82ba781f9f032bd3a4a3bff65cd4b6045ff08cad1b0f6ff371a9e",
+    "assets/img/ant-anatomy.svg": "c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97",
+    "assets/img/caste-compare.svg": "1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519",
+    "assets/img/compare-ant-termite.svg": "aba530d9423cb94970da9485363678c8cb4e5a9f8631f44209565935d78efa6b",
+    "assets/img/ecology-web.svg": "30c74fa9a4ebaf85f01bf448a2d16e9749c20543548782e488e69357d28a0e91",
+    "assets/img/evolution-timeline.svg": "1ee440bb63ca9b049637e50499d8cd6275699bca7004bd0f1fb13e4840465682",
+    "assets/img/favicon.svg": "fbfd64fa0941c979841013d0377b8422558e3d566bf52308327138bb63eb968d",
+    "assets/img/lifecycle.svg": "6fbfae224f588136c91582cdf267b4de4ca666aabf25fa734fd49ec6f08de69f",
+    "assets/img/logo.svg": "05562e5798eb9b87be115a5cdfdd07d06ac54e099b8247641e85b649332d5bfb",
+    "assets/img/nest-section.svg": "2f05c608f8290f783502ef946f6f80f0e33fd82b295f95be317f6854cf65aa3d",
+    "assets/img/og-cover.svg": "49feb79d973bbedc3fc1130476b19a5925efa614a98afc638b3edd8ff89968a9",
+    "assets/img/pheromone-trail.svg": "e8af066b911b2096eca33016f1fda87931ea638316ea4ce16556545c06fda5da",
+    "assets/img/social-structure.svg": "cb540d13e465948a837183a57f56b5eccb4c9f58f898efc8d8b84ce8c63da13b",
+    "assets/img/og-cover.png": "27e20c1e4637047720c333bcb81f03aab7be3a8fb9a4da7aad010664b6f67431"
+  },
+  "generated": "2026-12-12 21:14:02"
+}

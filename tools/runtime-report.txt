@@ -1,0 +1,35 @@
+昆虫蚂蚁 浏览器运行时功能回测报告
+============================================================
+时间：2026-12-12 21:14:50
+浏览器：/usr/bin/chromium
+
+总计 25 项 · 通过 25 · 失败 0
+
+01. [PASS] 离线数据已加载  → version=1.6.0, index=327
+02. [PASS] 搜索索引规模 &gt;= 300  → 327 条
+03. [PASS] 搜索面板可打开
+04. [PASS] 本地搜索返回匹配结果  → 11 条结果
+05. [PASS] 无结果时显示空状态
+06. [PASS] 搜索面板可关闭
+07. [PASS] 深浅色主题切换生效  → light → dark
+08. [PASS] 引用格式菜单弹出  → 5 个格式项
+09. [PASS] 引用生成器输出 BibTeX  → @misc{antplanet.com_faq_termite,   author
+10. [PASS] 切换格式后输出 GB/T 7714
+11. [PASS] 切换格式后输出 APA
+12. [PASS] 切换格式后输出纯文本许可标识
+13. [PASS] 筛选按关键词过滤生效  → 显示 1 / 3 条
+14. [PASS] 筛选按分类标签生效  → 显示 2 / 3 条
+15. [PASS] 移动端导航可展开
+16. [PASS] 运行期无 JS 异常  → 0 个错误
+17. [PASS] 首页内容地图渲染  → index.html
+18. [PASS] 图鉴类群渲染  → species.html
+19. [PASS] 术语条目渲染  → glossary.html
+20. [PASS] 辨析条目渲染  → faq.html
+21. [PASS] 引用生成器被 JS 实际执行  → cite.html
+22. [PASS] CSP 安全策略存在  → taxonomy.html
+23. [PASS] 原创 SVG 插图引用  → anatomy.html
+24. [PASS] 合规说明渲染  → about.html
+25. [PASS] 正式页面无 CSP 违规/JS 异常/网络错误  → 0 项
+
+说明：测试由无头 Chromium 真实加载站点并执行站点 JS；
+HTTP 服务仅用于本地托管文件，站点本身不发起任何外部网络请求。

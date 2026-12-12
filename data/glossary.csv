@@ -1,0 +1,117 @@
+﻿id,term,en,cat,def,see
+formicidae,蚁科,Formicidae,分类,膜翅目下的一个科，现生全部蚂蚁都归入此科。共同特征包括膝状触角、腹柄结构以及高度发达的社会性。,hymenoptera、petiole
+hymenoptera,膜翅目,Hymenoptera,分类,昆虫纲中的大目，包含蚂蚁、蜂类与叶蜂等。名称来源于成虫多为膜质透明的翅。,formicidae、complete-metamorphosis
+eusociality,真社会性,Eusociality,社会,社会性组织的最高形式，通常需同时满足：同巢个体合作育幼、世代重叠、存在生殖与非生殖的品级分工。蚂蚁是典型代表。,caste、queen、worker
+caste,品级,Caste,社会,同一群落内形态与职能分化的个体类型，常见为蚁后、工蚁、兵蚁与雄蚁；分化多由营养、激素与环境因素共同影响。,polymorphism、worker
+queen,蚁后,Queen / Gyne,社会,群落中承担主要生殖职能的雌蚁。婚飞交配后脱翅建巢，精子储存在受精囊中可供多年使用。,spermatheca、nuptial-flight、dealate
+worker,工蚁,Worker,社会,通常不生殖的雌蚁，承担觅食、育幼、筑巢、防御与清理等工作；其职能常随年龄变化。,age-polyethism、trophallaxis
+soldier,兵蚁,Soldier / Major worker,社会,头部或上颚显著加大的大型工蚁，多承担防御、切割大型猎物与搬运重物的任务，并非所有蚂蚁都有此品级。,polymorphism、caste
+drone,雄蚁,Male / Drone,社会,由未受精卵发育的单倍体个体，主要功能是在婚飞中交配，交配后通常很快死亡，不参与巢内劳作。,haplodiploidy、nuptial-flight
+haplodiploidy,单倍二倍性,Haplodiploidy,遗传,膜翅目常见的性别决定方式：受精卵发育为二倍体雌性，未受精卵发育为单倍体雄性，会改变亲属间的遗传相关度。,kin-selection、drone
+kin-selection,亲缘选择,Kin selection,演化,解释利他行为的理论框架：帮助近亲繁殖成功，有时比自己直接繁殖更能传递共享基因，常被用于讨论真社会性的起源。,eusociality、haplodiploidy
+polymorphism,多型现象,Polymorphism,社会,同一群落内出现两种以上形态明显不同的工蚁类型，如小工蚁与头大的大工蚁，常与任务分工对应。,soldier、allometry
+allometry,异速生长,Allometry,形态,身体不同部位以不同速率生长的现象。兵蚁头部相对躯干 disproportionately 增大，就是常见的例子。,polymorphism、soldier
+age-polyethism,年龄分工,Age polyethism,行为,工蚁随年龄增长依次承担不同工作：年轻个体多在巢内育幼，年长个体更多外出觅食与防御。,worker、division-of-labour
+division-of-labour,分工,Division of labour,社会,群体内不同个体或品级专注于不同任务，使整体效率提高；蚂蚁的分工依靠局部信息而非中央指挥。,self-organization、age-polyethism
+self-organization,自组织,Self-organization,行为,无需个体掌握全局计划，仅靠简单局部规则与信息反馈，就能在群体层面涌现出有序路径、分工与巢体结构。,emergence、pheromone-trail
+emergence,涌现,Emergence,行为,群体表现出单个个体不具备的宏观性质，例如稳定的觅食路线或巢内温度调节，来自大量简单互动的累积。,self-organization、stigmergy
+stigmergy,共识主动性（留痕协调）,Stigmergy,行为,个体通过改变环境来间接协调彼此：一只蚂蚁留下信息素，另一只据此行动，无需直接见面或交流。,pheromone-trail、self-organization
+pheromone,信息素,Pheromone,通讯,由个体释放、被同种其他个体接收并引发特定行为或生理反应的化学物质，是蚂蚁最主要的通讯媒介。,pheromone-trail、alarm-pheromone、cuticular-hydrocarbon
+pheromone-trail,踪迹信息素,Trail pheromone,通讯,觅食成功返巢时沿路释放的化学标记，其他工蚁循迹前往食源；路径越被强化越稳定，食物耗尽后逐渐挥发消失。,recruitment、stigmergy
+alarm-pheromone,警报信息素,Alarm pheromone,通讯,受惊或受攻击时释放、能迅速引发同巢个体警戒、聚集或攻击反应的化学物质，通常挥发快、作用范围小。,pheromone、defence
+cuticular-hydrocarbon,表皮碳氢化合物,"Cuticular hydrocarbons, CHC",通讯,覆盖在体表蜡质层上的一类化合物，像“气味身份证”，用于辨别同巢成员、品级与生理状态。,nestmate-recognition、pheromone
+nestmate-recognition,同巢识别,Nestmate recognition,行为,通过触角接触比对体表化学信号，判断是否属于同一群落，从而决定接纳、喂食或攻击。,cuticular-hydrocarbon、colony-odour
+colony-odour,群落气味,Colony odour,行为,由遗传、食物与巢内环境共同塑造并靠交哺在群体内混合统一的化学特征，是同巢识别的基准。,trophallaxis、nestmate-recognition
+trophallaxis,交哺,Trophallaxis,行为,个体间口对口传递液态食物的行为，既分配营养，也传递化学信号，相当于巢内的“信息与物资网络”。,social-stomach、colony-odour
+social-stomach,社会胃（嗉囊）,Social stomach / Crop,形态,工蚁消化道前段可扩张的储食囊，用于把液态食物带回巢内再分配给同伴、幼虫与蚁后。,trophallaxis
+recruitment,招募,Recruitment,行为,发现食物或新巢址的个体引导同伴前往的行为，可依靠信息素路径、串联奔跑或携带同伴实现。,tandem-running、pheromone-trail
+tandem-running,串联奔跑,Tandem running,行为,一只“领路蚁”带一只“跟随蚁”前往目标，途中不断接触确认，是较原始也最易观察的招募方式之一。,recruitment、teaching
+teaching,教学行为,Teaching,行为,在动物行为学中指个体付出成本以改变他人行为并加速其学习；串联奔跑中的领路常被作为昆虫案例讨论。,tandem-running、learning
+learning,学习与记忆,Learning and memory,行为,蚂蚁能形成路线记忆、联想学习与空间记忆，例如依靠地标与路径积分反复往返于巢与食源之间。,path-integration、landmark
+path-integration,路径积分,Path integration,导航,边走边累计方向与距离，随时估算“回巢的直线方向”的导航机制，对荒漠中缺少地标的蚂蚁尤为关键。,polarized-light、landmark
+polarized-light,偏振光罗盘,Polarized light compass,导航,利用天空偏振光图案判断方向的视觉能力，帮助蚂蚁在无明显地标时保持航向。,path-integration、ocelli
+landmark,地标导航,Landmark navigation,导航,记住沿途石块、植被与光影轮廓并据此校正路线，常与路径积分互为补充。,path-integration、learning
+complete-metamorphosis,完全变态,Complete metamorphosis,发育,发育经过卵、幼虫、蛹、成虫四个阶段的模式。蚂蚁幼虫与成虫形态差异极大，蛹期完成重组。,larva、pupa、incomplete-metamorphosis
+incomplete-metamorphosis,不完全变态,Incomplete metamorphosis,发育,发育经卵、若虫、成虫阶段，幼体与成体形态相近。白蚁属于此类型，是与蚂蚁区分的要点之一。,complete-metamorphosis、termite
+larva,幼虫,Larva,发育,蚂蚁幼虫多为无足、柔软的蛆状，完全依赖工蚁喂食与清理；部分类群结茧化蛹。,brood、pupa
+pupa,蛹,Pupa,发育,不食不动的重构阶段，成虫的触角、足与翅芽逐渐显现；有的裸露，有的包在丝茧内。,cocoon、larva
+cocoon,茧,Cocoon,发育,部分蚂蚁幼虫化蛹前吐丝结成的保护外壳；常被误称为“蚁卵”，是观察中最常见的误认对象。,pupa、brood
+brood,幼体（卵幼蛹合称）,Brood,发育,巢内卵、幼虫与蛹的统称。工蚁会按温湿度变化不断把它们搬运到最合适的巢室。,brood-care、larva
+brood-care,育幼行为,Brood care,行为,工蚁对卵、幼虫、蛹进行的喂食、舔洗、搬运与保护，是真社会性的核心判据之一。,eusociality、brood
+nuptial-flight,婚飞,Nuptial flight,繁殖,有翅雌蚁与雄蚁在特定天气条件下集中离巢、在空中交配的过程，常由温湿度与降雨触发并跨巢同步。,alate、dealate、spermatheca
+alate,有翅繁殖蚁,Alate,繁殖,尚未交配、具两对翅的雌蚁或雄蚁，常被俗称为“大水蚁/飞蚁”；只在繁殖季短暂出现。,nuptial-flight、termite
+dealate,脱翅雌蚁,Dealate queen,繁殖,交配后自行脱落翅膀、开始寻找巢址并建立新群的雌蚁，脱翅是其转入地栖生活的可见标志。,nuptial-flight、claustral
+spermatheca,受精囊,Spermatheca,形态,雌蚁体内储存精子的器官，一次婚飞获得的精子可支撑其后数年产卵，无需再次交配。,queen、nuptial-flight
+claustral,闭巢建群,Claustral founding,繁殖,新蚁后封入巢室后不外出觅食，靠体内储备与飞行肌降解产生的营养养育第一批工蚁的建群方式。,dealate、founding
+founding,建群,Colony founding,繁殖,从交配后的雌蚁建立新群落的过程，可由单只蚁后独立完成，也可多后合作或由原巢分巢产生。,claustral、budding
+budding,分巢（出芽）,Budding,繁殖,部分蚁后带一批工蚁步行离开原巢另立门户的扩散方式，巢间仍可能保持联系，常见于某些室内蚁。,supercolony、polygyny
+monogyny,单后制,Monogyny,社会,一个群落中只有一只生殖蚁后的社会组织形式，巢内个体通常亲缘关系较集中。,polygyny、queen
+polygyny,多后制,Polygyny,社会,一个群落中同时存在多只生殖蚁后，常与较强的扩散能力和入侵潜力相关。,monogyny、supercolony
+polydomy,多巢制,Polydomy,社会,同一群落分散居住在多个彼此连通的巢位中，通过工蚁与物资往来维持统一。,supercolony、budding
+supercolony,超级群落,Supercolony,社会,由大量互通巢位构成、内部缺乏明显攻击边界的庞大社会单元，在入侵地可覆盖很大范围。,polydomy、unicoloniality
+unicoloniality,无界群落性,Unicoloniality,社会,不同巢位个体互不排斥、可自由混合的状态，常被用来解释某些入侵蚂蚁的种群扩张优势。,supercolony、nestmate-recognition
+petiole,腹柄,Petiole,形态,位于胸部与腹部之间的一节或两节细小连接段，形成俗称的“细腰”，使腹部活动灵活，也是蚂蚁的重要辨识特征。,gaster、mesosoma、waist
+gaster,柄后腹,Gaster,形态,腹柄之后明显膨大的腹部部分，容纳主要消化与生殖器官，螫针或酸腺开口也位于其末端附近。,petiole、sting
+mesosoma,中躯（胸+并胸腹节）,Mesosoma,形态,蚂蚁的“胸部”实际由胸节与并入的腹部第一节（并胸腹节）愈合而成，形态学上更准确的称呼是中躯。,propodeum、petiole
+propodeum,并胸腹节,Propodeum,形态,原本属于腹部第一节、在细腰类昆虫中与胸部愈合的部分；其形态常用于分类鉴定。,mesosoma、metapleural-gland
+waist,细腰,Waist,形态,腹柄造成的明显收窄处。蚂蚁与蜂类同属细腰类；与白蚁“粗腰”对比，是最易掌握的区分点。,petiole、termite
+geniculate-antenna,膝状触角,Geniculate antenna,形态,柄节很长、其后鞭节折成“膝盖”状的触角，是蚂蚁区别于白蚁（念珠状直触角）的关键特征。,scape、antenna
+scape,柄节,Scape,形态,触角基部第一节，明显延长；其后各节合称鞭节，密布化学感受器。,geniculate-antenna、antenna
+antenna,触角,Antenna,形态,蚂蚁最重要的感觉器官，兼司嗅觉、触觉、味觉与部分温湿度感知，也用于同伴间的拍打交流。,scape、antennal-cleaner
+antennal-cleaner,净角器,Antennal cleaner,形态,前足胫节端部与跗节基部形成的刷状/梳状结构，用于清理触角上的污物，保持化学感受灵敏。,antenna
+mandible,上颚,Mandible,形态,一对坚硬的多用途口器，用于咬合、搬运、切割、筑巢、育幼与战斗，形态随食性与品级变化极大。,soldier、leafcutter
+compound-eye,复眼,Compound eye,形态,由许多小眼组成的视觉器官，大小与类群的生活方式相关：视觉捕食者复眼发达，地下活动类群常退化。,ocelli、polarized-light
+ocelli,单眼,Ocelli,形态,通常位于头顶的三个简单感光器，主要感知光强与偏振光，参与定向而非形成清晰图像。,polarized-light、compound-eye
+exoskeleton,外骨骼,Exoskeleton,形态,由几丁质与蛋白质构成的体表骨架，提供支撑与保护并减少水分散失；其蜡质表层同时承载识别用的化学信号。,cuticular-hydrocarbon、spiracle
+spiracle,气门,Spiracle,生理,体侧成对的小开口，连接气管系统直接把氧送到组织；蚂蚁没有肺，也不用血液运输氧。,tracheal-system、exoskeleton
+tracheal-system,气管系统,Tracheal system,生理,由气门、气管与微气管构成的呼吸网络，靠扩散与体壁运动完成气体交换。,spiracle
+sting,螫针,Sting,形态,由产卵器演化而来的注射结构，连接毒腺；并非所有蚂蚁都具备，蚁亚科多以喷射蚁酸等方式替代。,formic-acid、venom-gland
+venom-gland,毒腺,Venom gland,生理,与螫针相连、合成生物碱或蛋白类毒液的腺体，成分因类群而异，用于防御与捕食。,sting、defence
+formic-acid,蚁酸（甲酸）,Formic acid,生理,蚁亚科常用的化学防御物质，由腺体合成并从腹部末端喷出；其名称也是这类化合物得名的由来。,sting、defence
+metapleural-gland,后胸腺,Metapleural gland,生理,蚂蚁特有的一对腺体，分泌抗菌物质帮助抑制巢内病原微生物，被视为支撑社会生活的关键创新之一。,social-immunity、propodeum
+social-immunity,社会免疫,Social immunity,行为,群体层面的防病机制，如互相清理体表、移除尸体、隔离病个体、用抗菌分泌物处理巢室。,necrophoresis、metapleural-gland
+necrophoresis,尸体搬运,Necrophoresis,行为,把死亡同巢个体搬到专门的垃圾区或巢外的行为，通常由尸体释放的化学信号触发，是重要的卫生机制。,midden、social-immunity
+midden,垃圾堆,Midden,巢穴,巢内或巢口附近集中堆放食物残骸、种皮与尸体的区域，有助于把污染源与育幼室隔开。,necrophoresis、nest-architecture
+defence,防御,Defence,行为,涵盖撕咬、螫刺、化学喷射、堵门、装死与集体攻击等多种策略，常与巢体结构和兵蚁品级协同演化。,alarm-pheromone、soldier
+nest-architecture,巢体结构,Nest architecture,巢穴,由通道、腔室、育幼室、储粮室与通风结构组成的整体布局，能在不依赖空调的情况下调节温湿度与气体。,thermoregulation、mound
+thermoregulation,巢内调温,Thermoregulation,巢穴,通过蚁丘造型、开闭巢口、把幼体在不同深度巢室间搬运等方式，把育幼区维持在适宜温度范围。,mound、brood-care
+mound,蚁丘,Mound,巢穴,地表隆起部分，由土粒与植物碎屑堆成，内部多孔结构利于通风、采光与集热。,thermoregulation、nest-architecture
+leafcutter,切叶培菌,Leafcutter agriculture,生态,切叶蚁把叶片带回巢内作为培养基种植真菌，并以真菌为食，形成昆虫中最著名的农业共生系统。,mutualism、fungus-garden
+fungus-garden,真菌园,Fungus garden,生态,巢内以咀嚼后的植物材料培育共生真菌的海绵状结构，由专门品级持续照料与清除杂菌。,leafcutter、mutualism
+mutualism,互利共生,Mutualism,生态,双方都获得利益的种间关系，例如蚂蚁保护蚜虫换取蜜露、蚁栖植物提供巢腔换取防御。,honeydew、myrmecophyte
+honeydew,蜜露,Honeydew,生态,蚜虫、介壳虫等刺吸式昆虫排出的含糖液体，是许多蚂蚁重要的碳水化合物来源。,tending、mutualism
+tending,照看（放牧）,Tending,生态,蚂蚁保护产蜜露昆虫、驱赶其天敌并搬运其个体的行为，常被通俗地称为“放牧蚜虫”。,honeydew、mutualism
+myrmecophyte,蚁栖植物,Myrmecophyte,生态,特化出中空茎、刺腔或叶柄空室供蚂蚁居住，并常提供食物的植物，形成较紧密的共生关系。,mutualism、domatium
+domatium,巢室（植物提供）,Domatium,生态,植物特化形成的供蚂蚁栖居的小空腔，是蚁栖植物共生的结构基础。,myrmecophyte
+myrmecochory,蚁播,Myrmecochory,生态,植物种子附带富含油脂的附属物吸引蚂蚁搬运；蚂蚁取食附属物后把种子丢弃在较安全、营养较好的地点。,elaiosome、seed-dispersal
+elaiosome,油质体,Elaiosome,生态,种子上富含脂类的附属结构，是蚂蚁搬运动机的“报酬”，也是蚁播关系的关键。,myrmecochory
+seed-dispersal,种子传播,Seed dispersal,生态,蚂蚁把种子带离母株并遗弃的过程，可降低同种竞争与捕食风险，影响植物群落格局。,myrmecochory、ecosystem-service
+myrmecophile,蚁客,Myrmecophile,生态,生活在蚁巢内、与蚂蚁形成共生或寄生关系的其他生物，包括甲虫、螨类、蝶类幼虫等。,social-parasitism、nest-architecture
+social-parasitism,社会寄生,Social parasitism,生态,一种蚂蚁利用另一种蚂蚁的社会劳动来繁殖或维持群落，形式包括临时寄生、蓄奴与寄居等。,dulosis、myrmecophile
+dulosis,蓄奴（掳掠行为）,Dulosis,生态,某些蚂蚁掠夺他种蚁巢的蛹，羽化后的工蚁在本巢承担劳作；属社会寄生的一种形式，属通俗化旧称。,social-parasitism
+gamergate,生殖工蚁,Gamergate,社会,少数类群中保留交配与产卵能力的工蚁；在缺乏典型蚁后的群落里承担生殖职能。,queen、worker
+trophic-egg,营养卵,Trophic egg,社会,不发育、专供取食的卵，常由工蚁产出用于喂养蚁后或幼体，是巢内营养再分配的方式之一。,trophallaxis、worker
+diapause,滞育,Diapause,生理,由环境信号诱发、发育与代谢主动减缓的休眠状态，帮助温带蚂蚁以幼虫或成虫状态越冬。,overwintering
+overwintering,越冬,Overwintering,生理,温带类群在低温期聚集于深层巢室、降低活动并依靠储备度过的季节性策略；并非真正的冬眠恒温动物式睡眠。,diapause、thermoregulation
+ecosystem-service,生态系统服务,Ecosystem service,生态,蚂蚁通过翻动土壤、传播种子、捕食害虫与分解有机残体等过程，对人类与自然系统产生的惠益。,bioturbation、biological-control
+bioturbation,生物扰动,Bioturbation,生态,筑巢与挖掘把深层土壤搬到地表、改变土壤孔隙与养分分布的过程，常影响土壤结构与微生境。,ecosystem-service、nest-architecture
+biological-control,生物防治,Biological control,应用,利用捕食性蚂蚁等天敌抑制农业害虫的做法，历史上有悠久实践，但需评估对本地生态的影响。,ecosystem-service、invasive-species
+invasive-species,入侵物种,Invasive species,应用,被人为带到原生地之外并建立种群、对本地生态或人类活动造成显著影响的物种；部分蚂蚁是典型案例。,supercolony、biosecurity
+biosecurity,生物安全与检疫,Biosecurity,应用,通过检疫、监测与运输管理阻断入侵蚂蚁扩散的制度性措施；公众最有效的配合是不异地放生、不邮寄活体。,invasive-species
+termite,白蚁,Termite,辨析,并非蚂蚁，属蜚蠊目等翅类；触角直呈念珠状、腰粗、前后翅近等长、发育为不完全变态，是常见混淆对象。,geniculate-antenna、waist、incomplete-metamorphosis
+myrmecology,蚁学,Myrmecology,研究,专门研究蚂蚁的分类、行为、生态与演化的昆虫学分支，词根来自希腊语 myrmex（蚂蚁）。,taxonomy、field-observation
+taxonomy,分类学,Taxonomy,研究,描述、命名并把生物归入阶元系统的学科。蚂蚁分类常依赖腹柄节数、触角节数、上颚与体表刻纹等形态特征。,dichotomous-key、formicidae
+dichotomous-key,二歧检索表,Dichotomous key,研究,逐级给出成对立特征、引导使用者逐步缩小范围的鉴定工具；适合入门，但精确到种常需专业文献与标本。,taxonomy、morphospecies
+morphospecies,形态种,Morphospecies,研究,仅依据可见形态差异暂划分的操作单元，常用于野外快速记录；不等同于经过正式命名的物种。,taxonomy、field-observation
+field-observation,野外观测,Field observation,研究,在不破坏巢体、不采集活体的前提下记录时间、地点、天气、行为与形态的观察方式，最适合公众参与。,citizen-science、ethics
+citizen-science,公众科学,Citizen science,研究,由爱好者参与数据收集与记录的研究组织方式。规范的时间、地点与照片记录能显著提升观测数据的可用性。,field-observation、data-dictionary
+ethics,观察伦理,Observation ethics,研究,以不干扰、不破坏、不异地释放为底线的观察准则，尤其适用于巢体、幼体与入侵类群相关的活动。,field-observation、biosecurity
+data-dictionary,字段字典,Data dictionary,数据,说明数据集中每个字段名称、类型、取值范围与单位的文件，便于他人准确理解与复用数据。,dataset、checksum
+dataset,数据集,Dataset,数据,按统一结构整理、可机器读取的记录集合。本站提供 JSON 与 CSV 两种格式，并附版本号与校验和。,data-dictionary、checksum
+checksum,校验和,Checksum,数据,由文件内容计算出的短指纹（如 SHA-256），用于验证下载文件未被改动，方便引用者标明所依据的具体版本。,dataset、data-dictionary
+stingless,无螫针类群,Stingless groups,辨析,部分蚂蚁（如许多蚁亚科成员）螫针退化，改以蚁酸喷射或撕咬防御；因此“所有蚂蚁都蜇人”并不成立。,formic-acid、sting
+colony,群落（蚁群）,Colony,社会,由同一巢或一组互通巢位中的个体组成、共享育幼与资源的功能单位，常被视为一个“超个体”。,superorganism、eusociality
+superorganism,超个体,Superorganism,演化,把整个蚁群类比为一个生物体的视角：品级类似器官、个体类似细胞，生殖与营养功能在群体层面分工。,colony、eusociality
+nomadic,游猎（行军）生活型,Nomadic / Army-ant lifestyle,生态,不筑永久巢、以周期性大规模迁移与集体捕猎为特征的生活方式，多见于行军蚁类群。,bivouac、dorylus-orientalis
+bivouac,活体营巢,Bivouac,巢穴,行军蚁用大量工蚁彼此钩连、临时围成容纳蚁后与幼体的“活巢”，可随迁移迅速拆解重组。,nomadic、nest-architecture
+replete,贮蜜工蚁,Replete,社会,腹部因长期储存液体食物而极度膨大、悬挂在巢室顶部不再外出的特化工蚁，相当于活体储粮罐。,myrmecocystus-spp、caste

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>运行时功能回测（临时）</title>
+<link rel="stylesheet" href="../assets/css/site.css"></head>
+<body data-page="taxonomy" data-title="分类与演化：蚂蚁在生命之树上的位置">
+<div id="progress"></div>
+<button class="icon-btn" id="theme-btn">☾</button>
+<button class="icon-btn" id="search-open">⌕</button>
+<button class="icon-btn" id="menu-toggle">☰</button>
+<nav class="top-nav"><details class="nav-group"><summary>测试</summary><div class="nav-menu"><a href="index.html">首页</a></div></details></nav>
+<button class="sec-btn" data-ref="真社会性 Eusociality|glossary.html#eusociality">引用</button>
+<button class="sec-btn" data-copy-link="taxonomy.html#tree">复制链接</button>
+<button class="icon-btn" id="totop">↑</button>
+
+<div data-filter="test">
+  <div class="filterbar"><div class="filter-chips">
+    <button class="filter-chip" data-filter-chip="全部" aria-pressed="true">全部</button>
+    <button class="filter-chip" data-filter-chip="社会" aria-pressed="false">社会</button>
+  </div>
+  <input type="search" data-filter-input value=""><span class="count" data-filter-count></span></div>
+  <div class="entry-grid">
+    <div data-entry data-cat="社会" data-hay="真社会性 eusociality 合作育幼">A</div>
+    <div data-entry data-cat="形态" data-hay="腹柄 petiole 细腰">B</div>
+    <div data-entry data-cat="社会" data-hay="品级 caste 分工">C</div>
+  </div>
+</div>
+
+<div class="cite-tool" id="cite-tool">
+  <input id="cite-title" type="text" value="常见误解辨析">
+  <input id="cite-url" type="text" value="faq.html#faq-termite">
+  <select id="cite-fmt"><option value="bibtex">BibTeX</option><option value="apa">APA</option>
+  <option value="gbt">GB/T 7714</option><option value="plain">纯文本</option></select>
+  <div class="cite-out" id="cite-out"></div><button class="btn" id="cite-copy">复制</button>
+</div>
+
+<div class="search-overlay" id="search-overlay"><div class="search-box">
+ <div class="search-top"><input id="search-input" type="search"><button class="sec-btn" id="search-close">关闭</button></div>
+ <div class="search-hint" id="search-hint"></div><div class="search-results" id="search-results"></div></div></div>
+<div id="toast"></div>
+
+<pre id="RESULT" style="padding:16px;font-family:monospace;font-size:13px;white-space:pre-wrap"></pre>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+(function(){
+  var R=[], ERR=[];
+  window.addEventListener('error',function(e){ERR.push(String(e.message));});
+  function t(name,ok,detail){R.push((ok?'PASS':'FAIL')+' | '+name+(detail?' | '+detail:''));}
+  function fire(el,type){el.dispatchEvent(new Event(type,{bubbles:true}));}
+  function run(){
+    try{
+      var D=window.AP||{};
+      t('离线数据已加载', !!(D.site && D.search), 'version='+((D.site||{}).version||'无')+', index='+((D.search||[]).length));
+      t('搜索索引规模 >= 300', (D.search||[]).length>=300, (D.search||[]).length+' 条');
+
+      var si=document.getElementById('search-input'), sr=document.getElementById('search-results');
+      document.getElementById('search-open').click();
+      t('搜索面板可打开', document.getElementById('search-overlay').hasAttribute('open'));
+      si.value='真社会性'; fire(si,'input');
+      var n1=sr.querySelectorAll('.sr').length;
+      t('本地搜索返回匹配结果', n1>0 && sr.textContent.indexOf('真社会性')>=0, n1+' 条结果');
+      si.value='zzq不存在的词条zzq'; fire(si,'input');
+      t('无结果时显示空状态', !!sr.querySelector('.search-empty'));
+      document.getElementById('search-close').click();
+      t('搜索面板可关闭', !document.getElementById('search-overlay').hasAttribute('open'));
+
+      var before=document.documentElement.getAttribute('data-theme');
+      document.getElementById('theme-btn').click();
+      var after=document.documentElement.getAttribute('data-theme');
+      t('深浅色主题切换生效', before!==after, before+' → '+after);
+
+      var ref=document.querySelector('[data-ref]');
+      ref.click();
+      var menu=document.querySelector('.ref-menu');
+      t('引用格式菜单弹出', !!menu && menu.querySelectorAll('button').length===5, menu?menu.querySelectorAll('button').length+' 个格式项':'无');
+      if(menu){ var bib=menu.querySelector('[data-fmt="bibtex"]'); bib.click(); }
+
+      var out=document.getElementById('cite-out'), fmt=document.getElementById('cite-fmt');
+      t('引用生成器输出 BibTeX', out.textContent.indexOf('@misc')===0, out.textContent.slice(0,42).replace(/\n/g,' '));
+      fmt.value='gbt'; fire(fmt,'change');
+      t('切换格式后输出 GB/T 7714', out.textContent.indexOf('[EB/OL]')>=0 && out.textContent.indexOf('antplanet.com')>=0);
+      fmt.value='apa'; fire(fmt,'change');
+      t('切换格式后输出 APA', out.textContent.indexOf('(2026)')>=0);
+      fmt.value='plain'; fire(fmt,'change');
+      t('切换格式后输出纯文本许可标识', out.textContent.indexOf('CC BY 4.0')>=0);
+
+      var fi=document.querySelector('[data-filter-input]'), cnt=document.querySelector('[data-filter-count]');
+      fi.value='腹柄'; fire(fi,'input');
+      var shown=[].slice.call(document.querySelectorAll('[data-entry]')).filter(function(x){return x.style.display!=='none';});
+      t('筛选按关键词过滤生效', shown.length===1 && /显示 1 \/ 3/.test(cnt.textContent), cnt.textContent);
+      fi.value=''; fire(fi,'input');
+      var chip=document.querySelectorAll('[data-filter-chip]')[1]; chip.click();
+      var shown2=[].slice.call(document.querySelectorAll('[data-entry]')).filter(function(x){return x.style.display!=='none';});
+      t('筛选按分类标签生效', shown2.length===2 && chip.getAttribute('aria-pressed')==='true', cnt.textContent);
+
+      var nav=document.querySelector('.top-nav');
+      document.getElementById('menu-toggle').click();
+      t('移动端导航可展开', nav.classList.contains('open'));
+
+      t('运行期无 JS 异常', ERR.length===0, ERR.length?ERR.join(';'):'0 个错误');
+    }catch(e){ R.push('FAIL | 测试脚本自身异常 | '+e.message+' @ '+e.stack.split('\n')[1]); }
+    document.getElementById('RESULT').textContent='RUNTIME-TEST-BEGIN\n'+R.join('\n')+'\nRUNTIME-TEST-END\nSUMMARY '+R.filter(function(x){return x.indexOf('PASS')===0;}).length+'/'+R.length;
+  }
+  window.addEventListener('load',function(){setTimeout(run,120);});
+})();
+</script>
+</body></html>

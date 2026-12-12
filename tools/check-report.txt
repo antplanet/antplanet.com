@@ -1,0 +1,70 @@
+昆虫蚂蚁 代码与功能回测报告
+============================================================
+生成时间：2026-12-12 21:14:40
+站点版本：v1.6.0
+
+总计 59 项 · 通过 59 · 失败 0
+
+01. [PASS] HTML 页面数量与清单一致  → 17 个（含 404）
+02. [PASS] 全部清单页面存在
+03. [PASS] 存在 index.html
+04. [PASS] 存在 404.html
+05. [PASS] 存在 sitemap.xml
+06. [PASS] 存在 robots.txt
+07. [PASS] 存在 site.webmanifest
+08. [PASS] 存在 CITATION.cff
+09. [PASS] 存在 SHA256SUMS.txt
+10. [PASS] 存在 sw.js
+11. [PASS] 存在 assets/css/site.css
+12. [PASS] 存在 assets/js/site.js
+13. [PASS] 存在 assets/js/data.js
+14. [PASS] 存在 data/antplanet.com-dataset.json
+15. [PASS] 原创 SVG 插图齐全  → 12 张
+16. [PASS] CSV 数据集齐全  → 10 个
+17. [PASS] 资源加载属性中无第三方地址  → 0 处
+18. [PASS] 全站绝对 URL 域名均在白名单内  → 出现域名：antplanet.com, schema.org, www.sitemaps.org, www.w3.org
+19. [PASS] 站点脚本无任何网络调用 API
+20. [PASS] 无外部字体 / CDN / 统计脚本关键字
+21. [PASS] 所有页面 CSP 禁止对外连接  → 16 页
+22. [PASS] 所有页面 CSP 禁止表单提交与插件
+23. [PASS] 所有本地资源链接目标存在  → 检查 928 条链接
+24. [PASS] 所有锚点引用均命中目标 id
+25. [PASS] 复制/引用按钮的锚点全部有效
+26. [PASS] 构建清单声明的锚点全部落在页面中  → 328 个锚点
+27. [PASS] 数据集 meta.counts 与实际一致  → {'pages': 16, 'species': 23, 'glossary': 116, 'faq': 23, 'timeline': 14, 'anatomy': 14, 'behaviors': 14, 'subfamilies': 7, 'eco_links': 10, 'nest_types': 8, 'svg': 12}
+28. [PASS] 数据集含字段字典与许可
+29. [PASS] 所有条目 id 在类别内唯一  → []
+30. [PASS] 所有必填字段非空  → []
+31. [PASS] 术语表 see 相关条目全部存在（术语或图鉴）
+32. [PASS] CSV 行数与列数与数据集一致
+33. [PASS] data.js 可解析且站点版本一致
+34. [PASS] data.js 搜索索引规模合理  → 327 条
+35. [PASS] 搜索索引 URL 全部指向本站页面或锚点
+36. [PASS] JavaScript 语法检查（node --check）  → []
+37. [PASS] Python 源文件编译通过
+38. [PASS] 全部 SVG 为合法 XML  → 12 张
+39. [PASS] 全部 JSON 可解析（含 webmanifest）
+40. [PASS] sitemap.xml 为合法 XML
+41. [PASS] 全部页面 JSON-LD 可解析
+42. [PASS] 每页具备 title/description/keywords/canonical/OG/语义结构
+43. [PASS] sitemap 页面集合与清单一致
+44. [PASS] robots.txt 声明 sitemap
+45. [PASS] CITATION.cff 含版本/许可/推荐引用
+46. [PASS] 全部页面带 data-page / data-title
+47. [PASS] 站点脚本不含 Cookie/本地持久化/追踪/eval  → []
+48. [PASS] 无表单与账号体系
+49. [PASS] 安全类群条目含远观/就医/专业部门提示
+50. [PASS] 不提供具体药剂/剂量/活体交易信息  → 仅含「不提供」声明
+51. [PASS] SHA256SUMS 全部校验通过  → 27 个文件
+52. [PASS] 无占位符与占位域名  → []
+53. [PASS] 全站中文正文字量充足  → 约 80451 个汉字
+54. [PASS] 每个内容页含稳定锚点引用按钮  → 首页为导航页，无分节内容可引用
+55. [PASS] 搜索/主题/回到顶部控件齐全
+56. [PASS] 图鉴/术语/FAQ 具备筛选功能要素
+57. [PASS] 引用生成器具备四种格式
+58. [PASS] 数据下载链接目标存在
+59. [PASS] Service Worker 缓存清单覆盖全部页面
+
+说明：
+· 回测为静态扫描 + 语法/数据校验；浏览器运行时功能另由无头浏览器实测。
+· 站点不发起任何网络请求，全部检查均在本地文件上完成。
