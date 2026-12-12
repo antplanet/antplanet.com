@@ -580,7 +580,7 @@ def shell(slug, page, body, sections, extra_head=""):
 %s
 <footer class="site-foot"><div class="wrap">
  <div class="foot-bottom">
-  <span>© %s 昆虫蚂蚁 · 版本 v%s　·　内容 %s　·　数据 %s</span>
+  <span>© %s antplanet.com · 版本 v%s　·　内容 %s　·　数据 %s</span>
   <span class="foot-lic"><a href="about.html">关于本站</a><a href="cite.html">引用与数据</a><a href="cite.html#license">使用许可</a><a href="about.html#privacy">隐私与安全</a><a href="about.html#disclaimer">免责声明</a><a href="about.html#contact" title="反馈邮箱：antplanet@163.com">纠错反馈</a></span>
  </div>
 </div></footer>
@@ -774,7 +774,7 @@ hero = """<section class="hero" id="start"><div class="wrap"><div class="hero-in
 
 disclaimer = """<div class="wrap"><aside class="home-disclaimer" aria-label="项目声明">
 <span class="disc-tag">站点声明</span>
-<p>这是一个独立的、非商业性的昆虫蚂蚁科普项目。本站内容由个人基于公开资料整理，不隶属于、也不代表任何商业品牌或公司。</p>
+<p>这是一个独立的、非商业性的昆虫蚂蚁科普项目。本站内容由个人依据公开资料独立撰写整理，不隶属于、也不代表任何商业品牌或公司。</p>
 <a href="about.html">关于本站 →</a>
 </aside></div>"""
 
