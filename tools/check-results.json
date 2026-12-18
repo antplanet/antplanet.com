@@ -1,7 +1,7 @@
 {
   "version": "1.6.0",
-  "total": 59,
-  "passed": 59,
+  "total": 61,
+  "passed": 61,
   "failed": 0,
   "results": [
     {
@@ -267,7 +267,7 @@
     {
       "name": "全站中文正文字量充足",
       "ok": true,
-      "detail": "约 80391 个汉字"
+      "detail": "约 80433 个汉字"
     },
     {
       "name": "每个内容页含稳定锚点引用按钮",
@@ -298,6 +298,16 @@
       "name": "Service Worker 缓存清单覆盖全部页面",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "中文正文无未汉化的孤立英文残留",
+      "ok": true,
+      "detail": "白名单外 0 处"
+    },
+    {
+      "name": "FAQ 标题/汇总数字与数据源一致",
+      "ok": true,
+      "detail": "数据源 23 条；标题 OK，汇总 OK"
     }
   ]
 }

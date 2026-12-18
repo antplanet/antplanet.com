@@ -10,6 +10,7 @@ import re
 import csv
 import json
 import html
+import base64
 import hashlib
 import datetime
 
@@ -49,10 +50,23 @@ SECTION_INDEX = []  # (page, id, title, text)
 DATASET_FILES = []
 SHA_ROWS = []
 
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; "
-       "script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data:; font-src 'self'; connect-src 'none'; "
-       "form-action 'none'; object-src 'none'; base-uri 'self'")
+def csp_for(inline_script=""):
+    """生成 CSP：内联脚本以 sha256 哈希白名单放行，不使用 unsafe-inline。
+
+    inline_script 为页面内 <script>（当前仅 JSON-LD 数据块）的原始文本；
+    站点所有内联 style 已抽为 CSS 类，故 style-src 无需 unsafe-inline。
+    """
+    script_src = "script-src 'self'"
+    if inline_script:
+        digest = base64.b64encode(hashlib.sha256(inline_script.encode("utf-8")).digest()).decode("ascii")
+        script_src += " 'sha256-%s'" % digest
+    return ("default-src 'self'; %s; "
+            "script-src-attr 'none'; style-src 'self'; "
+            "img-src 'self' data:; font-src 'self'; connect-src 'none'; "
+            "form-action 'none'; object-src 'none'; base-uri 'self'" % script_src)
+
+
+CSP = csp_for()  # 无内联脚本的页面（如 404）使用
 
 
 def reg(page, aid):
@@ -346,7 +360,7 @@ def render_special(sec, slug):
             reg(slug, aid)
             out.append('<div class="tl-item" id="%s"><div class="tl-era">%s · %s<span class="tl-tag">%s</span></div>'
                        '<h3>%s</h3><p>%s</p>'
-                       '<div class="foot" style="margin-top:8px"><button class="sec-btn" data-ref="%s|timeline.html#%s">引用此条</button>'
+                       '<div class="foot ft-tight"><button class="sec-btn" data-ref="%s|timeline.html#%s">引用此条</button>'
                        '<button class="sec-btn" data-copy-link="timeline.html#%s">复制链接</button></div></div>'
                        % (aid, html.escape(t["era"]), html.escape(t["stage"]), html.escape(t["tag"]),
                           html.escape(t["title"]), html.escape(t["text"]), html.escape(t["title"]), aid, aid))
@@ -366,7 +380,7 @@ def render_special(sec, slug):
             out.append('<details class="faq-item" id="%s" data-entry data-cat="%s" data-hay="%s">'
                        '<summary><span class="q">%s</span><span class="fcat">%s</span></summary>'
                        '<div class="faq-body"><p>%s</p><p class="myth">误读来源：%s</p>'
-                       '<div class="foot" style="margin-top:12px;display:flex;gap:8px">'
+                       '<div class="foot ft-row">'
                        '<button class="sec-btn" data-ref="%s|faq.html#%s">引用此条</button>'
                        '<button class="sec-btn" data-copy-link="faq.html#%s">复制链接</button></div></div></details>'
                        % (f["id"], html.escape(f["cat"]), html.escape(f["q"] + " " + f["a"] + " " + f["myth"]),
@@ -435,15 +449,15 @@ def render_section(sec, slug):
     out.append(render_special(sec, slug))
     if slug == "cite" and sec["id"] == "how-to-cite":
         out.append('''<div class="cite-tool" id="cite-tool">
-<div class="row"><div><label for="cite-title">条目 / 页面标题</label><input id="cite-title" type="text" value="常见误解辨析：23 个最值得澄清的问题"></div>
+<div class="row"><div><label for="cite-title">条目 / 页面标题</label><input id="cite-title" type="text" value="常见误解辨析：%d 个最值得澄清的问题"></div>
 <div><label for="cite-url">页面或锚点（相对路径即可）</label><input id="cite-url" type="text" value="faq.html#faq-termite"></div></div>
 <div class="row"><div><label for="cite-fmt">引用格式</label><select id="cite-fmt">
 <option value="bibtex">BibTeX</option><option value="apa">APA</option>
 <option value="gbt">GB/T 7714</option><option value="plain">纯文本</option></select></div>
-<div><label>说明</label><p style="margin:6px 0 0;font-size:13px;color:var(--muted)">自动填入站点名、版本号与当前访问日期；全部在本机生成，不发送任何数据。</p></div></div>
+<div><label>说明</label><p class="note-sm">自动填入站点名、版本号与当前访问日期；全部在本机生成，不发送任何数据。</p></div></div>
 <label>生成结果</label><div class="cite-out" id="cite-out"></div>
 <div class="btn-row"><button class="btn" id="cite-copy" type="button">复制引用文本</button>
-<a class="btn ghost" href="data/antplanet.com-dataset.json" download>下载完整数据集</a></div></div>''')
+<a class="btn ghost" href="data/antplanet.com-dataset.json" download>下载完整数据集</a></div></div>''' % len(CD.FAQ))
     out.append("</section>")
     return "".join(out)
 
@@ -532,6 +546,8 @@ def shell(slug, page, body, sections, extra_head=""):
         main_block = ('<div class="wrap"><div class="page-grid">%s'
                       '<main class="article" id="main">%s</main></div></div>'
                       % (toc_html(sections), body))
+    ld = jsonld(slug, page, sections)
+    csp = csp_for(ld)
     return """<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -594,8 +610,8 @@ def shell(slug, page, body, sections, extra_head=""):
 <script src="assets/js/site.js"></script>
 </body></html>
 """ % (html.escape(title), html.escape(page["desc"]), html.escape(page["keywords"]),
-       canonical, CSP, html.escape(title), html.escape(page["desc"]), canonical, ogimg,
-       html.escape(title), html.escape(page["desc"]), jsonld(slug, page, sections), extra_head,
+       canonical, csp, html.escape(title), html.escape(page["desc"]), canonical, ogimg,
+       html.escape(title), html.escape(page["desc"]), ld, extra_head,
        slug, html.escape(page["title"]), nav_html(slug), main_block,
        UPDATED[:4], VERSION,
        SITE["license"], SITE["data_license"])
@@ -799,7 +815,7 @@ PAGE_BLURB = {
     "timeline": ("演化与研究年表", "从白垩纪化石到组学与公众科学的概括性时间轴，可逐条引用。", "10"),
     "observe": ("观察与记录", "最小装备、定点观察法、记录字段，以及不采集、不释放的伦理底线。", "11"),
     "glossary": ("术语表", "116 条原创释义，含英文对应词、分类、相关条目与稳定锚点。", "12"),
-    "faq": ("常见误解辨析", "23 个最值得澄清的问题：白蚁、蚁卵、蚁后、力气、冬眠与放生。", "13"),
+    "faq": ("常见误解辨析", "%d 个最值得澄清的问题：白蚁、蚁卵、蚁后、力气、冬眠与放生。" % len(CD.FAQ), "13"),
     "cite": ("引用与数据下载", "CC BY 4.0 / CC0、四种引用格式、离线 JSON 与 CSV 数据集、校验和。", "14"),
     "about": ("关于与合规声明", "公益定位、原创与版权合规、零第三方请求、隐私、免责与部署方式。", "15"),
 }
@@ -890,11 +906,11 @@ w(os.path.join(ROOT, "CITATION.cff"), cff)
 notfound = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>页面未找到 · 昆虫蚂蚁</title>
 <meta http-equiv="Content-Security-Policy" content="%s"><link rel="icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/site.css"></head><body><div class="wrap" style="max-width:680px;margin:12vh auto;text-align:center">
-<img src="assets/img/logo.svg" alt="" style="width:72px;height:72px;border-radius:18px">
-<h1 style="margin-top:20px">这条路线没有信息素</h1><p class="lead" style="margin:0 auto 24px">页面不存在或已移动。你可以从首页重新出发，
+<link rel="stylesheet" href="assets/css/site.css"></head><body><div class="wrap nf-wrap">
+<img src="assets/img/logo.svg" alt="" class="nf-logo">
+<h1 class="nf-title">这条路线没有信息素</h1><p class="lead nf-lead">页面不存在或已移动。你可以从首页重新出发，
 或用全站搜索定位条目。</p>
-<div class="hero-cta" style="justify-content:center"><a class="btn" href="index.html">回到首页</a>
+<div class="hero-cta nf-cta"><a class="btn" href="index.html">回到首页</a>
 <a class="btn ghost" href="sitemap.xml">站点地图</a></div></div></body></html>""" % CSP
 w(os.path.join(ROOT, "404.html"), notfound)
 

@@ -338,6 +338,34 @@ check("引用生成器具备四种格式", all('value="%s"' % k in read("cite.ht
 check("数据下载链接目标存在", all(exists(v) for v in re.findall(r'href="(data/[^"]+)"\s+download', read("cite.html"))))
 check("Service Worker 缓存清单覆盖全部页面", all((p + ".html") in read("sw.js") for p in PAGES))
 
+# 中文段落里孤立的小写英文单词——多为未汉化的残留（excavate / farmers 等）。
+# 白名单收录刻意保留的技术词、字段名与个别通用学术词；词首大写者（拉丁学名、
+# 术语英文对照 Prose 形式）与长串标识符不会被本正则命中。
+LANG_OK = {
+    "self", "none", "fetch", "globally", "canonical", "author", "title", "year", "urldate",
+    "domatium", "disproportionately", "bivouac", "gaster", "mesosoma", "quorum",
+}
+latin_residue = []
+latin_re = re.compile(r'(?:[\u4e00-\u9fff\u3001-\u303f"\']\s{0,2})\b([a-z]{4,})\b(?:\s{0,2}[\u4e00-\u9fff\u3001-\u303f"\'，。；：）])')
+for p in PAGES:
+    txt = re.sub(r"<script\b.*?</script>", "", read(p + ".html"), flags=re.S | re.I)
+    txt = re.sub(r"<style\b.*?</style>", "", txt, flags=re.S | re.I)
+    txt = re.sub(r"<[^>]+>", "", txt)
+    txt = __import__("html").unescape(txt)
+    for w in latin_re.findall(txt):
+        if w not in LANG_OK:
+            latin_residue.append("%s:%s" % (p + ".html", w))
+check("中文正文无未汉化的孤立英文残留", not latin_residue,
+      "疑似：" + ", ".join(sorted(set(latin_residue))[:8]) if latin_residue else "白名单外 0 处")
+
+# FAQ 条数文案须与数据源一致：标题、正文汇总、筛选统计不得出现过期数字。
+faq_n = len(ds["faq"])
+faq_html = read("faq.html")
+faq_title_ok = ("常见误解辨析：%d 个" % faq_n) in faq_html
+faq_sum_ok = ("比记住%d个结论更有用" % faq_n) in faq_html
+check("FAQ 标题/汇总数字与数据源一致", faq_title_ok and faq_sum_ok,
+      "数据源 %d 条；标题 %s，汇总 %s" % (faq_n, "OK" if faq_title_ok else "不符", "OK" if faq_sum_ok else "不符"))
+
 # ---------------------------------------------------------------- 汇总
 passed = sum(1 for r in RESULTS if r["ok"])
 failed = len(RESULTS) - passed

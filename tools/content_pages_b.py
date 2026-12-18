@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 """昆虫蚂蚁 页面正文（第二组：生态 / 年表 / 实践 / 参考 / 合规）。"""
+import content_data as CD
+
+FAQ_N = len(CD.FAQ)
 
 PAGES_B = {
 
@@ -221,7 +224,7 @@ PAGES_B = {
 
 # ===========================================================================
 "faq": {
-    "title": "常见误解辨析：23 个最值得澄清的问题",
+    "title": "常见误解辨析：%d 个最值得澄清的问题" % FAQ_N,
     "desc": "逐条辨析白蚁是不是蚂蚁、蚁后是否下达命令、蚂蚁能否举起几十倍体重、白色颗粒是不是蚁卵、工蚁性别、蚂蚁是否会种地放牧、冬天去哪了、能否放生等常见误读，每条附稳定锚点便于引用。",
     "keywords": "蚂蚁误解,白蚁不是蚂蚁,蚁后不指挥,蚁卵误区,工蚁性别,蚂蚁冬眠,放生蚂蚁,蚂蚁辟谣,FAQ",
     "lead": "蚂蚁是最常被拟人化、也最容易被一句顺口溜带偏的昆虫。本页把流传最广的误读逐条拆开：先给简明结论，再给可以自己验证的观察线索，最后点出误读的来源。",
@@ -240,10 +243,10 @@ PAGES_B = {
         },
         {
             "id": "general", "h": "三条通用的判断习惯",
-            "paras": ["把下面三句话记下来，比记住二十五个结论更有用。"],
+            "paras": ["把下面三句话记下来，比记住%d个结论更有用。" % FAQ_N],
             "bullets": [
                 "<strong>先问\"哪个类群\"</strong>：蚁科内部差异极大，\"蚂蚁都会…\"几乎总有例外。",
-                "<strong>再问\"是比喻还是机制\"</strong>：王国、女王、放牧、种地、 farmers、军队都是好记的比喻，不是行为学描述。",
+                "<strong>再问\"是比喻还是机制\"</strong>：王国、女王、放牧、种地、养畜、军队都是好记的比喻，不是行为学描述。",
                 "<strong>最后问\"数值从哪来\"</strong>：倍数、年限、群落规模这类数字，若没有说明物种与测量条件，就不要当作可引用的常数。",
             ],
             "note": ("发现新的误读？", "欢迎发邮件到 <span class=\"mail-addr\">antplanet@163.com</span> 提出。被采纳的条目会在后续版本中补入并标注修订日期。")
@@ -392,7 +395,7 @@ PAGES_B = {
                 "技术层面还加了一道保险：每页都设置内容安全策略（CSP），把脚本、样式、图片、字体与连接来源限制为本站自身，并显式禁止对外连接与表单提交。即使将来有人误插入外部资源，浏览器也会直接拒绝加载。这不是靠\"承诺\"，而是靠浏览器策略强制执行。",
             ],
             "bullets": [
-                "<strong>零外部资源</strong>：<code>script-src 'self' 'unsafe-inline'</code>（内联部分仅用于页面内的 JSON-LD 结构化数据块，非可执行脚本；另以 <code>script-src-attr 'none'</code> 禁止内联事件处理器）、<code>style-src 'self' 'unsafe-inline'</code>、<code>img-src 'self' data:</code>、<code>font-src 'self'</code>、<code>connect-src 'none'</code>、<code>form-action 'none'</code>、<code>object-src 'none'</code>、<code>base-uri 'self'</code>。",
+                "<strong>零外部资源</strong>：<code>script-src 'self'</code> 加逐页生成的 <code>sha256</code> 哈希白名单（仅放行本页 JSON-LD 结构化数据块，非可执行脚本，不使用 <code>unsafe-inline</code>；另以 <code>script-src-attr 'none'</code> 禁止内联事件处理器）、<code>style-src 'self'</code>（样式全部来自外部样式表，无内联样式）、<code>img-src 'self' data:</code>、<code>font-src 'self'</code>、<code>connect-src 'none'</code>、<code>form-action 'none'</code>、<code>object-src 'none'</code>、<code>base-uri 'self'</code>。",
                 "<strong>系统字体</strong>：只使用操作系统自带的中文/西文字体栈，不加载 Web Font。",
                 "<strong>可整站归档</strong>：整目录拷贝即可保存，打开时无需服务端环境。",
                 "<strong>可自行验证</strong>：回测脚本会扫描全部产物，确认不存在任何外部 URL 引用与网络调用。",

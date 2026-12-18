@@ -259,6 +259,16 @@ td code { white-space: normal; }
 .entry .foot { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
 .entry .see { font-size: 12px; color: var(--muted); }
 
+/* 通用间距/对齐工具类（替代内联 style，配合严格 CSP） */
+.ft-tight { margin-top: 8px; }
+.ft-row { margin-top: 12px; display: flex; gap: 8px; }
+.note-sm { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.nf-wrap { max-width: 680px; margin: 12vh auto; text-align: center; }
+.nf-logo { width: 72px; height: 72px; border-radius: 18px; }
+.nf-title { margin-top: 20px; }
+.nf-lead { margin: 0 auto 24px; }
+.nf-cta { justify-content: center; }
+
 .filterbar {
   display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
