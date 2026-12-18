@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.0 → v1.6.1 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-sec{background:#eef0fb;color:#4a53a8}
+  .t-meta{background:var(--green-l);color:var(--green)}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px}
+    table{font-size:12.5px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.0 → v1.6.1</h1>
+    <div class="sub">修复内容勘误、收紧安全策略、递增版本元数据后的完整改动对照</div>
+    <div class="meta">
+      整理日期 <b>2026-12-19</b>　·　上次版本 <b>v1.6.0（2026-12-10）</b>　·　
+      提交 <b>35d599f</b>、<b>9eb0483</b>　·　站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">v1.6.1</div><div class="l">当前版本</div></div>
+    <div class="card"><div class="v">4 处</div><div class="l">中英文残留修复</div></div>
+    <div class="card"><div class="v">61 / 25</div><div class="l">静态 / 浏览器回测</div></div>
+    <div class="card"><div class="v">17 页</div><div class="l">CSP 哈希重算</div></div>
+  </div>
+
+  <section>
+    <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
+    <table>
+      <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.0（旧）</th><th>v1.6.1（新）</th></tr></thead>
+      <tbody>
+        <tr><td>版本号 <code>version</code></td><td class="old">1.6.0</td><td class="new">1.6.1</td></tr>
+        <tr><td>整理日期 <code>updated</code></td><td class="old">2026-12-10</td><td class="new">2026-12-19</td></tr>
+        <tr><td>SW 缓存名</td><td class="old">antplanet.com-v1-6-0</td><td class="new">antplanet.com-v1-6-1</td></tr>
+        <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
+      </tbody>
+    </table>
+    <div class="note">版本沿革中「v1.0.0 起（2026-12-10）：首个公开版本」属于历史事实，按原样保留，不随本次日期递增改动。</div>
+  </section>
+
+  <section>
+    <h2>二、内容勘误 <small><span class="tag t-fix">修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:16%">页面</th><th style="width:34%">旧文案（含残留）</th><th>新文案</th></tr></thead>
+      <tbody>
+        <tr><td>nests.html</td><td class="old">空腔中 <code>excavate</code> 巢道</td><td class="new">空腔中<strong>开凿</strong>巢道</td></tr>
+        <tr><td>taxonomy.html</td><td class="old">"<code> fortress </code>"带来的生态优势（两侧多余空格）</td><td class="new">"<strong>堡垒式防御</strong>"带来的生态优势</td></tr>
+        <tr><td>faq.html</td><td class="old">属于培菌 <code>mutualism</code></td><td class="new">属于培菌<strong>互利共生</strong></td></tr>
+        <tr><td>faq.html</td><td class="old">种地、<code>farmers</code>、军队</td><td class="new">种地、<strong>养畜</strong>、军队</td></tr>
+      </tbody>
+    </table>
+    <div class="note">同时新增静态校验规则：扫描中文段落中孤立的非学名/非缩略语英文词（精准正则 + 白名单），防止此类残留再次遗漏。</div>
+  </section>
+
+  <section>
+    <h2>三、数据一致性 <small><span class="tag t-fix">修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:24%">位置</th><th style="width:32%">v1.6.0（旧）</th><th>v1.6.1（新）</th></tr></thead>
+      <tbody>
+        <tr><td>FAQ 页标题</td><td class="old">硬编码「23 个最值得澄清的问题」</td><td class="new">由 <code>len(CD.FAQ)</code> 动态渲染</td></tr>
+        <tr><td>FAQ 文末汇总</td><td class="old">「比记住<strong>二十五</strong>个结论更有用」</td><td class="new">「比记住 <code>23</code> 个结论更有用」（动态）</td></tr>
+        <tr><td>引用工具示例标题</td><td class="old">硬编码 23</td><td class="new">动态渲染</td></tr>
+        <tr><td>首页关键词简述</td><td class="old">硬编码 23</td><td class="new">动态渲染</td></tr>
+        <tr><td>筛选统计「显示 23/23」</td><td>本就由 JS 实时计算</td><td>保持不变</td></tr>
+      </tbody>
+    </table>
+    <div class="note">四处硬编码统一改为取自同一数据源，标题、正文汇总、筛选统计三处数字从此不会因增删条目而对不上；check.py 新增计数一致性校验。</div>
+  </section>
+
+  <section>
+    <h2>四、安全策略 CSP <small><span class="tag t-sec">收紧</span></small></h2>
+    <table>
+      <thead><tr><th style="width:22%">指令</th><th style="width:33%">v1.6.0（旧）</th><th>v1.6.1（新）</th></tr></thead>
+      <tbody>
+        <tr><td><code>script-src</code></td><td class="old">'self' 'unsafe-inline'</td><td class="new">'self' + 每页 JSON-LD 的 sha256 哈希白名单</td></tr>
+        <tr><td><code>style-src</code></td><td class="old">'self' 'unsafe-inline'</td><td class="new">'self'（43 处内联样式抽为 CSS 类）</td></tr>
+        <tr><td><code>script-src-attr</code></td><td>'none'</td><td>'none'（保持不变）</td></tr>
+        <tr><td>关于页 CSP 说明</td><td class="old">描述含 unsafe-inline</td><td class="new">同步改为哈希白名单机制的实际描述</td></tr>
+      </tbody>
+    </table>
+    <div class="note">每页 JSON-LD 的 sha256 哈希随内容生成、逐一核对匹配；无头浏览器实测「正式页面零 CSP 违规」，确认收紧后策略真实有效。</div>
+  </section>
+
+  <section>
+    <h2>五、同步更新的元数据 <small><span class="tag t-meta">自动生成</span></small></h2>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
+      以下文件均由构建脚本 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步，无需手工逐一修改：
+    </p>
+    <table>
+      <thead><tr><th style="width:30%">文件 / 对象</th><th>同步内容</th></tr></thead>
+      <tbody>
+        <tr><td>CITATION.cff</td><td>version 1.6.1、date-released 2026-12-19、首选引用 notes 版本串</td></tr>
+        <tr><td>SHA256SUMS.txt</td><td>表头版本 v1.6.1，全部数据与静态资源校验和随新内容重算</td></tr>
+        <tr><td>sitemap.xml</td><td>所有页面 <code>lastmod</code> → 2026-12-19</td></tr>
+        <tr><td>data/antplanet.com-dataset.json · assets/js/data.js</td><td>版本号与发布日期字段</td></tr>
+        <tr><td>全部 16 个内容页 + 404 页</td><td>页头元信息、页脚署名、JSON-LD 的 datePublished / dateModified、CSP 哈希</td></tr>
+        <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-1，旧缓存自动清理</td></tr>
+        <tr><td>assets/css/site.css</td><td>新增 4 个工具类，承接原内联样式（ft-tight / ft-row / note-sm / 404 专用类）</td></tr>
+        <tr><td>回测报告（check / runtime）</td><td>刷新至 v1.6.1，新增 2 项静态校验的记录</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>六、验证结果 <small>构建 + 回测 + 线上</small></h2>
+    <table>
+      <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>静态回测</td><td><span class="ok">61 / 61 通过</span>（v1.6.0 为 59 项，新增 2 项静态校验）</td></tr>
+        <tr><td>浏览器运行时回测</td><td><span class="ok">25 / 25 通过</span>，含「正式页面无 CSP 违规 / JS 异常 / 网络错误」</td></tr>
+        <tr><td>CSP 哈希独立校验</td><td><span class="ok">17 页全部匹配</span>，无 unsafe-inline</td></tr>
+        <tr><td>旧值残留</td><td>旧版本号 1.6.0 <span class="ok">0 处</span>；旧措辞 4 处 <span class="ok">全部清零</span></td></tr>
+        <tr><td>远端与线上</td><td>提交 <code>9eb0483</code> 已推送；线上 antplanet.com 核验显示 v1.6.1、日期 2026-12-19、HTTPS 正常</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    昆虫蚂蚁 antplanet.com · 版本变更对照 v1.6.0 → v1.6.1 · 整理于 2026-12-19<br>
+    本站为独立、非商业的科普项目 · 内容 CC BY 4.0 · 数据 CC0 1.0
+  </footer>
+</div>
+</body>
+</html>
