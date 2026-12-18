@@ -13,7 +13,7 @@
   var DOMAIN = SITE.domain || "https://antplanet.com";
   var VERSION = SITE.version || "1.5.0";
   var NAME = SITE.name || "昆虫蚂蚁";
-  var UPDATED = SITE.updated || "2026-12-10";
+  var UPDATED = SITE.updated || "2026-12-19";
   var PAGE = document.body.getAttribute("data-page") || "index";
   var TITLE = document.body.getAttribute("data-title") || "";
 
