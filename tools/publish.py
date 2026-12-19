@@ -25,8 +25,13 @@
 即中止并列出改动文件。纯维护动作（回测报告时间戳、编译产物、版本记录文档、README）
 不计为站点内容改动。
 
-预检通过后执行：git add 版本记录/ → git add -A → git commit → git push →
-刷新跟踪引用 → 核对远端提交与本地 HEAD 一致。
+预检通过后执行：git add 版本记录/ → git add -A → git commit → git push main →
+刷新跟踪引用 → 核对远端提交与本地 HEAD 一致 → 同步 gh-pages 发布分支。
+
+【发布分支策略】线上只发布「网页及网页点击/加载可达的资源」。main 为源码仓库
+（含 tools/、版本记录/、README、LICENSE、robots.txt），gh-pages 为发布分支，
+仅含白名单文件。每次推送后自动用临时 Git 索引从 main 的 HEAD 构造 gh-pages 树并推送，
+确保开发物料永久不进入线上，且发布内容与源码始终同步。
 """
 
 import argparse
@@ -56,6 +61,34 @@ CONTENT_EXACT = (
 IGNORE_PATHS = ("tools/check-report.txt", "tools/check-results.json", "tools/runtime-report.txt",
                 "tools/build-manifest.json", "tools/__pycache__/", "版本记录/", "README.md",
                 "tools/publish.py", "tools/check.py", "tools/runtime_test.py", ".gitignore")
+
+# gh-pages 发布白名单：只有这些文件进入线上（网页及网页点击/加载可达资源）。
+# 明确排除：tools/ 与 版本记录/ 整目录，以及 README.md / LICENSE / robots.txt。
+PUBLISH_DENY_PREFIX = ("tools/", "版本记录/")
+PUBLISH_DENY_EXACT = {"README.md", "LICENSE", "robots.txt"}
+PUBLISH_EXACT = {"CITATION.cff", "SHA256SUMS.txt", "sitemap.xml", "site.webmanifest",
+                 "sw.js", "CNAME", ".nojekyll"}
+PUBLISH_PREFIX = ("assets/", "data/")
+PUBLISH_SUFFIX = (".html",)
+
+
+def is_publishable(path):
+    """判断文件是否应发布到线上（网页点击/加载可达）。纯函数。
+
+    硬排除 tools/ 与 版本记录/ 优先于 .html 后缀规则，避免对照文档混入线上。
+    """
+    p = path.strip()
+    if p.startswith(PUBLISH_DENY_PREFIX):
+        return False
+    if p in PUBLISH_DENY_EXACT:
+        return False
+    if p in PUBLISH_EXACT:
+        return True
+    if p.startswith(PUBLISH_PREFIX):
+        return True
+    if p.endswith(PUBLISH_SUFFIX):
+        return True
+    return False
 
 
 def version_tuple(text):
@@ -187,10 +220,72 @@ def check_records(version):
     return errors, site_version, site_date
 
 
-def run_git(args, token=None, check=True):
+def build_publish_tree():
+    """用临时索引从 main HEAD 构造 gh-pages 的树（仅白名单文件）。
+
+    返回 (tree_sha, 文件列表, 排除列表)。不改动真实索引或工作区。
+    """
+    import tempfile
+    fd, idx = tempfile.mkstemp(prefix="gh-pages-index-")
+    os.close(fd)
+    os.unlink(idx)  # 让 git 以空索引开始
+    env = dict(os.environ, GIT_INDEX_FILE=idx)
+    try:
+        run_git(["read-tree", "HEAD"], env=env)
+        rc, out, _ = run_git(["ls-files", "-z"], env=env)
+        paths = [p.decode("utf-8") for p in out.encode("utf-8").split(b"\0") if p]
+        drop = [p for p in paths if not is_publishable(p)]
+        for p in drop:
+            run_git(["update-index", "--force-remove", "--", p], env=env)
+        tree = run_git(["write-tree"], env=env)[1].strip()
+        rc, ls, _ = run_git(["ls-tree", "-r", "-z", "--name-only", tree])
+        files = [f.decode("utf-8") for f in ls.encode("utf-8").split(b"\0") if f]
+        return tree, files, drop
+    finally:
+        if os.path.exists(idx):
+            os.unlink(idx)
+
+
+def sync_gh_pages(token, message):
+    """从 main HEAD 构造白名单树，提交到 gh-pages 分支并推送。"""
+    PUBLISH_BRANCH = "gh-pages"
+    tree, files, drop = build_publish_tree()
+
+    # 防御：线上不得含 tools/ 或 版本记录/。
+    leak = [f for f in files if f.startswith(PUBLISH_DENY_PREFIX)]
+    if leak:
+        raise RuntimeError("发布树含禁止上线文件，已中止：%s" % ", ".join(leak[:8]))
+
+    # 以树构造提交；若 gh-pages 已存在则以其为父提交，保留历史。
+    parent_args = []
+    rc, out, _ = run_git(["rev-parse", "--verify", "refs/heads/%s" % PUBLISH_BRANCH], check=False)
+    if rc == 0 and out.strip():
+        parent_args = ["-p", out.strip()]
+    rc, commit, err = run_git(
+        ["commit-tree", tree] + parent_args + ["-m", message], check=False
+    )
+    if rc != 0:
+        raise RuntimeError("构造 gh-pages 提交失败：%s" % err.strip()[:300])
+    commit = commit.strip()
+    run_git(["update-ref", "refs/heads/%s" % PUBLISH_BRANCH, commit])
+
+    auth_url = "https://x-access-token:%s@github.com/antplanet/antplanet.com.git" % token
+    run_git(["push", auth_url, "%s:%s" % (PUBLISH_BRANCH, PUBLISH_BRANCH)], token=token)
+    run_git(["fetch", auth_url, "%s:refs/remotes/origin/%s" % (PUBLISH_BRANCH, PUBLISH_BRANCH)], token=token)
+
+    _, local, _ = run_git(["rev-parse", "refs/heads/%s" % PUBLISH_BRANCH])
+    _, remote, _ = run_git(["rev-parse", "refs/remotes/origin/%s" % PUBLISH_BRANCH])
+    if local.strip() != remote.strip():
+        raise RuntimeError("gh-pages 推送后核对失败")
+    print("gh-pages 已同步：%d 个网页文件，排除 %d 个开发/文档文件，提交 %s" %
+          (len(files), len(drop), commit[:8]))
+    return files
+
+
+def run_git(args, token=None, check=True, env=None):
     """执行 git 命令；返回 (returncode, stdout, stderr)。令牌会被打码。"""
     proc = subprocess.run(
-        ["git"] + args, cwd=str(ROOT), capture_output=True, text=True
+        ["git"] + args, cwd=str(ROOT), capture_output=True, text=True, env=env
     )
     err = proc.stderr
     out = proc.stdout
@@ -266,6 +361,13 @@ def main():
         sys.exit(1)
 
     print("推送完成并核对一致：远端 main = %s" % remote_head.strip()[:8])
+
+    # 同步 gh-pages 发布分支（线上只含网页，排除 tools/ 与版本记录）。
+    try:
+        sync_gh_pages(token, "发布网页：v%s（%s）" % (version, date))
+    except RuntimeError as exc:
+        print(str(exc))
+        sys.exit(1)
 
 
 if __name__ == "__main__":
