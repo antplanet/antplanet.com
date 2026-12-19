@@ -35,7 +35,7 @@ def exists(rel):
     return os.path.exists(os.path.join(ROOT, rel))
 
 
-def files(ext, skip=("tools",)):
+def files(ext, skip=("tools", "版本记录")):
     out = []
     for dp, dn, fn in os.walk(ROOT):
         if any(s in dp.split(os.sep) for s in skip):
@@ -365,6 +365,22 @@ faq_title_ok = ("常见误解辨析：%d 个" % faq_n) in faq_html
 faq_sum_ok = ("比记住%d个结论更有用" % faq_n) in faq_html
 check("FAQ 标题/汇总数字与数据源一致", faq_title_ok and faq_sum_ok,
       "数据源 %d 条；标题 %s，汇总 %s" % (faq_n, "OK" if faq_title_ok else "不符", "OK" if faq_sum_ok else "不符"))
+
+# 版本记录约定：索引登记的最新版本须等于站点版本，且当前版本有对照文档。
+vr_index = os.path.join(ROOT, "版本记录", "版本记录索引.md")
+vr_ok = False
+vr_note = "缺少索引"
+if exists("版本记录/版本记录索引.md"):
+    vr_versions = re.findall(r"\|\s*v(\d+\.\d+\.\d+)\s*\|", read("版本记录/版本记录索引.md"))
+    cur_v = meta["version"]
+    has_doc = any(
+        f.startswith("版本变更对照_") and f.endswith("_to_v%s.html" % cur_v)
+        for f in os.listdir(os.path.join(ROOT, "版本记录"))
+    )
+    vr_ok = bool(vr_versions) and vr_versions[0] == cur_v and (cur_v == "1.6.0" or has_doc)
+    vr_note = "索引最新 %s，站点 %s，对照文档 %s" % (
+        vr_versions[0] if vr_versions else "无", cur_v, "有" if has_doc else "缺")
+check("版本记录已登记当前版本且对照文档齐备", vr_ok, vr_note)
 
 # ---------------------------------------------------------------- 汇总
 passed = sum(1 for r in RESULTS if r["ok"])

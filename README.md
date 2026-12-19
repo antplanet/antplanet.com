@@ -20,9 +20,20 @@ python3 -m http.server 8000
 
 三类许可相互独立，GitHub 仓库的 License 仅指代码部分。
 
+## 发布
+
+每次推送都必须纳入 `版本记录/` 目录，统一用发布脚本完成（含预检，避免遗漏）：
+
+```bash
+GH_TOKEN=xxxx python3 tools/publish.py -m "提交说明"
+```
+
+令牌仅通过环境变量传入，不写入仓库文件。
+
 ## 目录
 
 - `*.html` —— 首页与知识页
 - `assets/` —— 样式、脚本、图片
 - `data/` —— 离线数据（JSON / CSV）
-- `tools/` —— 构建与回测脚本
+- `tools/` —— 构建、回测与发布脚本（含 `build.py` / `check.py` / `runtime_test.py` / `publish.py`）
+- `版本记录/` —— 版本索引与逐版变更对照文档（每次推送强制纳入）
