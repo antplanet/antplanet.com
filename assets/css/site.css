@@ -33,6 +33,9 @@
 }
 
 html[data-theme="dark"] {
+  /* 让浏览器原生控件（滚动条、表单控件）跟随深色，避免滚动条仍为浅色 */
+  color-scheme: dark;
+  scrollbar-color: var(--line-2) var(--bg-soft);
   --bg: #191610;
   --bg-soft: #221d15;
   --paper: #241f17;
