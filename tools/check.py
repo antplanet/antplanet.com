@@ -358,6 +358,19 @@ for p in PAGES:
 check("中文正文无未汉化的孤立英文残留", not latin_residue,
       "疑似：" + ", ".join(sorted(set(latin_residue))[:8]) if latin_residue else "白名单外 0 处")
 
+# 全站中文引号体例统一：正文只用弯引号“”，不出现直角引号「」或半角直引号。
+# 逐页去脚本/样式/标签后取纯文本；半角引号仅允许出现在 HTML 属性（已被剥离）。
+quote_bad = []
+for p in PAGES:
+    txt = re.sub(r"<script\b.*?</script>", "", read(p + ".html"), flags=re.S | re.I)
+    txt = re.sub(r"<style\b.*?</style>", "", txt, flags=re.S | re.I)
+    txt = re.sub(r'<[^>]+>', "", txt)
+    if "「" in txt or "」" in txt or '"' in txt:
+        n = txt.count("「") + txt.count("」") + txt.count('"')
+        quote_bad.append("%s:%d" % (p + ".html", n))
+check("中文引号体例统一（仅用弯引号“”）", not quote_bad,
+      "异常：" + ", ".join(quote_bad[:6]) if quote_bad else "直角/半角引号 0 处")
+
 # FAQ 条数文案须与数据源一致：标题、正文汇总、筛选统计不得出现过期数字。
 faq_n = len(ds["faq"])
 faq_html = read("faq.html")

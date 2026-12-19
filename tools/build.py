@@ -35,7 +35,7 @@ PAGES = {}
 PAGES.update(PA.PAGES_A)
 PAGES.update(PB.PAGES_B)
 
-# 术语「相关条目」可指向术语表或图鉴，统一解析为正确链接与中文标签
+# 术语“相关条目”可指向术语表或图鉴，统一解析为正确链接与中文标签
 GLOSSARY_IDS = {g["id"] for g in CD.GLOSSARY}
 SPECIES_IDS = {s["id"] for s in CD.SPECIES}
 ID_LABEL = {}
@@ -645,15 +645,15 @@ species_page = {
     "title": "常见类群图鉴：23 个可对照观察的类群",
     "desc": "以种级与属级概述分开标注的方式，整理 23 个常见或代表性的蚂蚁类群，含拉丁学名、分类位置、概括分布、体型、辨识要点、习性、巢穴与观察提示，可筛选可引用。",
     "keywords": "蚂蚁图鉴,常见蚂蚁,蚂蚁种类,日本弓背蚁,红火蚁,织叶蚁,收获蚁,大头蚁,切叶蚁,拉丁学名",
-    "lead": "这不是一份鉴定检索表，而是一份<strong>观察对照表</strong>。为避免把外观相似误写成确切断言，每个条目都明确标注「种级」或「属级概述」；体型与分布一律用概括性表述。遇到具螫针或入侵类群，请只做远观。",
+    "lead": "这不是一份鉴定检索表，而是一份<strong>观察对照表</strong>。为避免把外观相似误写成确切断言，每个条目都明确标注“种级”或“属级概述”；体型与分布一律用概括性表述。遇到具螫针或入侵类群，请只做远观。",
     "sections": [],
 }
 sp_sections = [
     {"id": "intro", "h": "一、怎么使用这份图鉴", "paras": [
-        "建议按「先看体型与颜色 → 再看腹柄与品级 → 最后看巢位与行为」的顺序对照。若手头只有一张照片，记录到属或<a href=\"glossary.html#morphospecies\">形态种</a>已经足够；精确到种通常需要显微特征、标本与专业检索表。",
+        "建议按“先看体型与颜色 → 再看腹柄与品级 → 最后看巢位与行为”的顺序对照。若手头只有一张照片，记录到属或<a href=\"glossary.html#morphospecies\">形态种</a>已经足够；精确到种通常需要显微特征、标本与专业检索表。",
         "所有条目的 <code>id</code> 都是稳定锚点，例如 <code>species.html#camponotus-japonicus</code>，可直接引用。完整字段也可在<a href=\"cite.html#dataset\">离线数据集</a>中下载（JSON / CSV）。"],
-     "note": ("安全提示", "标注「入侵类群」「螫针」「安全提示」的条目只作知识介绍。本站不提供采集、饲养、灭杀与活体交易信息；被螫后有明显不适请及时就医，并遵循当地专业部门指引。")},
-    {"id": "catalog", "h": "二、全部类群（可筛选）", "paras": ["按标签或关键词筛选；点击条目的「引用」可获得 BibTeX / APA / GB/T 7714 / 纯文本四种格式。"], "species_grid": True},
+     "note": ("安全提示", "标注“入侵类群”“螫针”“安全提示”的条目只作知识介绍。本站不提供采集、饲养、灭杀与活体交易信息；被螫后有明显不适请及时就医，并遵循当地专业部门指引。")},
+    {"id": "catalog", "h": "二、全部类群（可筛选）", "paras": ["按标签或关键词筛选；点击条目的“引用”可获得 BibTeX / APA / GB/T 7714 / 纯文本四种格式。"], "species_grid": True},
     {"id": "reading", "h": "三、三条对照阅读路线", "paras": ["把图鉴和正文对照着看，理解会快很多："],
      "bullets": [
          "<strong>看品级差异</strong>：<a href=\"species.html#pheidole-spp\">大头蚁属</a> / <a href=\"species.html#atta-cephalotes\">切叶蚁</a> → <a href=\"society.html#division\">分工机制</a>。",
@@ -677,8 +677,8 @@ chips_sp = "".join('<button class="filter-chip" data-filter-chip="%s" aria-press
                    for c in ["全部", "城市常见", "属级概述", "境外类群", "入侵类群", "安全提示", "入门观察"])
 sp_body = ('<div class="page-head"><h1>%s</h1>'
            '<p class="lead">%s</p><div class="meta-row"><span class="chip accent">23 个类群</span>'
-           '<span class="chip green">稳定锚点</span><span class="chip">v%s</span></div></div>') % (
-    html.escape(species_page["title"]), species_page["lead"], VERSION)
+           '<span class="chip green">稳定锚点</span><span class="chip">v%s · 整理于 %s</span></div></div>') % (
+    html.escape(species_page["title"]), species_page["lead"], VERSION, UPDATED)
 for s in sp_sections:
     if s.get("species_grid"):
         sp_body += ('<section class="section" id="%s"><h2>%s<span class="sec-actions">'
@@ -706,7 +706,7 @@ glossary_page = {
     "title": "蚂蚁学术语表：116 条可引用释义",
     "desc": "按分类、社会、形态、发育、行为、通讯、导航、生态、生理、研究、数据与辨析归类的蚂蚁学术语表，每条含中文名、英文对应词、原创释义、相关术语与稳定锚点，支持筛选与搜索。",
     "keywords": "蚂蚁术语表,蚁学术语,myrmecology,真社会性,信息素,腹柄,交哺,路径积分,蚁播,DefinedTermSet",
-    "lead": "术语表的价值在于「可查、可引、可校对」。每条释义都是本站原创撰写的概括性表述，附英文对应词与相关条目，并配有永不变的锚点；整表已标记为 DefinedTermSet 结构化数据，便于搜索引擎与知识类工具理解。",
+    "lead": "术语表的价值在于“可查、可引、可校对”。每条释义都是本站原创撰写的概括性表述，附英文对应词与相关条目，并配有永不变的锚点；整表已标记为 DefinedTermSet 结构化数据，便于搜索引擎与知识类工具理解。",
     "sections": [],
 }
 gl_sections = [
@@ -723,7 +723,7 @@ gl_sections = [
          "<strong>生态关系</strong>：<a href=\"glossary.html#myrmecochory\">蚁播</a>、<a href=\"glossary.html#mutualism\">互利共生</a>、<a href=\"glossary.html#leafcutter\">切叶培菌</a>。",
          "<strong>数据复用</strong>：<a href=\"glossary.html#dataset\">数据集</a>、<a href=\"glossary.html#data-dictionary\">字段字典</a>、<a href=\"glossary.html#checksum\">校验和</a>。"]},
     {"id": "conventions", "h": "四、编写约定", "paras": [
-        "释义中的\"通常\"\"多为\"\"常见\"并非含糊，而是刻意的科学表述：蚁科内部差异极大，几乎每条规律都有例外。英文对应词用于检索与跨语言对照，不代表中英术语在所有文献中一一对应。",
+        "释义中的“通常”“多为”“常见”并非含糊，而是刻意的科学表述：蚁科内部差异极大，几乎每条规律都有例外。英文对应词用于检索与跨语言对照，不代表中英术语在所有文献中一一对应。",
         "拉丁学名、分类阶元名称与基础事实属于事实性信息，本站不主张专有权利；但释义文字为原创撰写，采用 CC BY 4.0。整表数据（含 CSV）采用 CC0 1.0，可自由合并进你自己的词表或数据库。"]},
 ]
 glossary_page["sections"] = gl_sections
@@ -740,8 +740,8 @@ chips_gl = "".join('<button class="filter-chip" data-filter-chip="%s" aria-press
                    % (c, "true" if c == "全部" else "false", c) for c in cats)
 gl_body = ('<div class="page-head"><h1>%s</h1>'
            '<p class="lead">%s</p><div class="meta-row"><span class="chip accent">%d 条术语</span>'
-           '<span class="chip green">DefinedTermSet</span><span class="chip">v%s</span></div></div>') % (
-    html.escape(glossary_page["title"]), glossary_page["lead"], len(CD.GLOSSARY), VERSION)
+           '<span class="chip green">DefinedTermSet</span><span class="chip">v%s · 整理于 %s</span></div></div>') % (
+    html.escape(glossary_page["title"]), glossary_page["lead"], len(CD.GLOSSARY), VERSION, UPDATED)
 for s in gl_sections:
     if s.get("glossary_grid"):
         gl_body += ('<section class="section" id="%s"><h2>%s<span class="sec-actions">'
@@ -794,19 +794,12 @@ disclaimer = """<div class="wrap"><aside class="home-disclaimer" aria-label="项
 <a href="about.html">关于本站 →</a>
 </aside></div>"""
 
-stats = """<div class="wrap"><div class="stats">
-<div class="stat"><b>%d</b><span>内容页</span></div>
-<div class="stat"><b>%d</b><span>术语条目</span></div>
-<div class="stat"><b>%d</b><span>常见类群</span></div>
-<div class="stat"><b>%d</b><span>误解辨析</span></div>
-</div></div>""" % (len(ORDER) - 1, len(CD.GLOSSARY), len(CD.SPECIES), len(CD.FAQ))
-
 PAGE_BLURB = {
     "index": ("", "", ""),
     "taxonomy": ("分类与演化", "从生命之树的位置到白垩纪以来的深时脉络，讲清蚂蚁与蜂类的亲缘和区别。", "01"),
     "anatomy": ("身体结构", "头、中躯、腹柄、柄后腹与腺体系统，附原创标注图与功能对照表。", "02"),
     "subfamilies": ("蚁科亚科一览", "用腹柄节数、螫针有无与生活型，把常见支系整理成一张入门地图。", "03"),
-    "society": ("社会与品级", "真社会性三条判据、四种品级、分工机制，以及\"蚁后不下命令\"的澄清。", "04"),
+    "society": ("社会与品级", "真社会性三条判据、四种品级、分工机制，以及“蚁后不下命令”的澄清。", "04"),
     "lifecycle": ("生活史", "完全变态四阶段、婚飞、闭巢建群、群落成长与越冬滞育。", "05"),
     "behavior": ("行为与通讯", "信息素、交哺、串联奔跑、同巢识别、导航与集体决策。", "06"),
     "nests": ("巢穴建筑", "八种巢型、功能分区、被动式调温，以及不需要蓝图的施工逻辑。", "07"),
@@ -832,6 +825,17 @@ for label, motto, slugs in MAP_GROUPS:
     links = "".join('<a href="%s.html">%s<span>→</span></a>' % (s, PAGE_BLURB[s][0]) for s in slugs)
     _group_cards.append('<section class="map-group"><h3>%s</h3><p>%s</p><div class="map-links">%s</div></section>'
                         % (label, motto, links))
+_content_pages = len(ORDER) - 1
+_info_pages = _content_pages - _map_pages
+stats = """<div class="wrap"><div class="stats">
+<div class="stat"><b>%d</b><span>内容页</span></div>
+<div class="stat"><b>%d</b><span>术语条目</span></div>
+<div class="stat"><b>%d</b><span>常见类群</span></div>
+<div class="stat"><b>%d</b><span>误解辨析</span></div>
+</div><p class="note-sm stats-note">口径：%d 个内容页 = %d 个知识页 + %d 个站点信息页（引用、关于）；连同首页共 %d 页。</p></div>""" % (
+    _content_pages, len(CD.GLOSSARY), len(CD.SPECIES), len(CD.FAQ),
+    _content_pages, _map_pages, _info_pages, len(ORDER))
+
 maps = ('<div class="wrap"><div class="block-head"><div><h2>全站内容地图</h2>'
         '<p>%d 个知识页按四个主题组织，每页都有独立目录与稳定锚点。</p></div>'
         '<a href="sitemap.xml">查看站点地图 XML →</a></div><div class="map-groups">'
@@ -889,7 +893,7 @@ keywords:
   - 离线数据集
   - 开放科普
 contact:
-  - name: "「昆虫蚂蚁」（公开渠道见关于页）"
+  - name: "“昆虫蚂蚁”（公开渠道见关于页）"
     website: "https://antplanet.com/about.html#contact"
 preferred-citation:
   type: generic

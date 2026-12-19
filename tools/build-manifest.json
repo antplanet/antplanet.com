@@ -388,12 +388,12 @@
     {
       "page": "taxonomy",
       "id": "wasp-kin",
-      "title": "二、与蜂类是近亲，但不是\"没翅膀的蜜蜂\""
+      "title": "二、与蜂类是近亲，但不是“没翅膀的蜜蜂”"
     },
     {
       "page": "taxonomy",
       "id": "synapomorphy",
-      "title": "三、识别蚂蚁的三把\"钥匙\""
+      "title": "三、识别蚂蚁的三把“钥匙”"
     },
     {
       "page": "taxonomy",
@@ -408,7 +408,7 @@
     {
       "page": "taxonomy",
       "id": "revision",
-      "title": "六、为什么\"学名会变\"，以及本站怎么处理"
+      "title": "六、为什么“学名会变”，以及本站怎么处理"
     },
     {
       "page": "taxonomy",
@@ -473,7 +473,7 @@
     {
       "page": "subfamilies",
       "id": "myrmicinae",
-      "title": "四、切叶蚁亚科：形态与生活方式最\"花样\"的一支"
+      "title": "四、切叶蚁亚科：形态与生活方式最“花样”的一支"
     },
     {
       "page": "subfamilies",
@@ -498,7 +498,7 @@
     {
       "page": "society",
       "id": "queen-myth",
-      "title": "三、蚁后不是\"女王\"：纠正最常见的拟人化"
+      "title": "三、蚁后不是“女王”：纠正最常见的拟人化"
     },
     {
       "page": "society",
@@ -513,7 +513,7 @@
     {
       "page": "society",
       "id": "kin",
-      "title": "六、为什么会演化出\"不生育的工蚁\""
+      "title": "六、为什么会演化出“不生育的工蚁”"
     },
     {
       "page": "society",
@@ -528,7 +528,7 @@
     {
       "page": "lifecycle",
       "id": "brood-care",
-      "title": "二、幼体不是\"躺在那里等长大\""
+      "title": "二、幼体不是“躺在那里等长大”"
     },
     {
       "page": "lifecycle",
@@ -563,7 +563,7 @@
     {
       "page": "behavior",
       "id": "recruitment",
-      "title": "二、招募：从\"跟我走\"到\"沿着味道走\""
+      "title": "二、招募：从“跟我走”到“沿着味道走”"
     },
     {
       "page": "behavior",
@@ -618,7 +618,7 @@
     {
       "page": "nests",
       "id": "woven",
-      "title": "五、织叶巢：把幼虫当成\"工具\""
+      "title": "五、织叶巢：把幼虫当成“工具”"
     },
     {
       "page": "nests",
@@ -658,7 +658,7 @@
     {
       "page": "ecology",
       "id": "myrmecochory",
-      "title": "五、蚁播：种子附了一段\"报酬\""
+      "title": "五、蚁播：种子附了一段“报酬”"
     },
     {
       "page": "ecology",
@@ -683,7 +683,7 @@
     {
       "page": "timeline",
       "id": "scale",
-      "title": "一、为什么要标\"约\""
+      "title": "一、为什么要标“约”"
     },
     {
       "page": "timeline",
@@ -917,20 +917,20 @@
     "observe_fields.csv"
   ],
   "sha": {
-    "data/anatomy.csv": "fb756acb647ac58e1f47386ac8634a50ef55e6a0b543c1e3108dc31634e1e3c7",
-    "data/antplanet.com-dataset.json": "52ac1afa6a8a8ff954afb16aa1d3f031f98cd9e3fa73f211a320a011d8e85124",
-    "data/behaviors.csv": "b25eeec952b13c80d9c6ddf58b7545f9f9c10494e22d53085f260feea53a51ab",
-    "data/eco_links.csv": "90a1ff17b7f78b6a5f012888a320729ad444daed56a443ff25f3ca41801ed486",
-    "data/faq.csv": "5ca2c8354d7e81d5f1635744d729d25cc9b1b53885203b4cbefc28cf7c77ad93",
+    "data/anatomy.csv": "9a239d6585d8bd6cefbcc1a557c51f85b92c864c9a5531980fd5bcf03d8da570",
+    "data/antplanet.com-dataset.json": "c1bc137cc7b6ddeaefc0ba21fec38bba44c5d83b7712adef1e5c18cf1b377aea",
+    "data/behaviors.csv": "73b533e08658f4f7157b2c03ea3c8da6345ae5fe1c1d14d5de84f385443b97c3",
+    "data/eco_links.csv": "fc1619b640b95c41cb8e5fed45a6e549adaf0c3d3b20a72462a6925ed0a203a3",
+    "data/faq.csv": "4d305e93ad3994a0844f1baa3ed9eaf2065f91cb106fa9422d79decd38dabddd",
     "data/glossary.csv": "0e8877a85b5f1e48e82734bec97ba026097e1b69cc12f1b5eb4f37935d8cda45",
-    "data/nest_types.csv": "03fc8914b90f7b43e19039890b3cce3bc2da0fa35852c86803657978899f8b72",
+    "data/nest_types.csv": "dba3d2a94b2b23d7814ce8b96cb817185ec35e87d2912216413c18f89f41e334",
     "data/observe_fields.csv": "9427cfcb2c7a89af7156c58ff3ea7aa0c7ca5190c34e48a49ce3a0e5cdee2cab",
     "data/species.csv": "784f023af32d1a25d4783363e8e11485ef64eb25dee2dd574dc91be1d476d641",
-    "data/subfamilies.csv": "f3905e0572eeb83175a6de32a1bbe0ee6b23ad42257285a8b8b52e9ab2def73a",
-    "data/timeline.csv": "436685419c81c9341a653f726ef9caa15e0ef8b782be3ec917e5fd4c8fb8f11a",
-    "assets/js/data.js": "fb09953c4cccaf7bc78e548cbd3e9e57a0cd8f1d9ae7823ac0c58ee90e9159b1",
+    "data/subfamilies.csv": "eac3cf6ca73cc17738e001a1ae8515e6f92c3aed9e9811dff48a3d57a80f4ed5",
+    "data/timeline.csv": "7ba2f6eb392bbc324cb31c44616cc0b9e97017a0ab77ca38e2cddaa5e3880607",
+    "assets/js/data.js": "d2c828e80b9b3c7392ea0739e94c802054f0467cba63cf77b9633f2d8994e562",
     "assets/js/site.js": "1fbf08dd917e97c6ddc99ed9be16b528f24e7e75d34e7dca1c92cca70076dade",
-    "assets/css/site.css": "8d99cb0fea6f173e5e619d66a48fbcf51b3b395b3df95965ebf1bd4ceff0a9c8",
+    "assets/css/site.css": "0eff23ffef66def773347984dd36eee3e9471d52352420fc5f5112875b0d69c7",
     "assets/img/ant-anatomy.svg": "c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97",
     "assets/img/caste-compare.svg": "1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519",
     "assets/img/compare-ant-termite.svg": "aba530d9423cb94970da9485363678c8cb4e5a9f8631f44209565935d78efa6b",
@@ -945,5 +945,5 @@
     "assets/img/social-structure.svg": "cb540d13e465948a837183a57f56b5eccb4c9f58f898efc8d8b84ce8c63da13b",
     "assets/img/og-cover.png": "27e20c1e4637047720c333bcb81f03aab7be3a8fb9a4da7aad010664b6f67431"
   },
-  "generated": "2026-12-19 03:18:47"
+  "generated": "2026-12-19 22:22:00"
 }
