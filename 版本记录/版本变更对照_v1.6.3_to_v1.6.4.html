@@ -27,8 +27,10 @@
   section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
   h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
   h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;word-break:break-word}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
   tr:last-child td{border-bottom:none}
   code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
@@ -49,9 +51,13 @@
   @media(max-width:640px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .wrap{padding:26px 14px 50px}
-    section{padding:18px 14px}
-    table{font-size:12.5px}
-    th,td{padding:8px 6px}
+    section{padding:18px 14px;max-width:100%;overflow:hidden}
+    .tbl-scroll{overflow-x:visible}
+    table{font-size:12.5px;width:100%;table-layout:fixed}
+    th,td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal}
+    code{overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(1),td:nth-child(1){width:14% !important}
+    th:nth-child(2),td:nth-child(2){width:22% !important}
   }
 </style>
 </head>
@@ -76,7 +82,7 @@
 
   <section>
     <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
       <tbody>
         <tr><td>版本号 <code>version</code></td><td class="old">1.6.3</td><td class="new">1.6.4</td></tr>
@@ -84,25 +90,25 @@
         <tr><td>SW 缓存名</td><td class="old">antplanet.com-v1-6-3</td><td class="new">antplanet.com-v1-6-4</td></tr>
         <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">本次为纯内容事实与表述整改，未改样式与脚本；因涉及站点内容，按版本制度递增 <code>version</code>，<code>updated</code> 保持当日实际整理日期。</div>
   </section>
 
   <section>
     <h2>二、年代与化石记录 <small><span class="tag t-fix">事实修正</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
       <tbody>
         <tr><td>① 最早蚂蚁化石年代<br>（年表 / 时间轴 SVG / timeline.csv）</td><td class="old">约 1.4 亿年前，标为「最早的蚂蚁化石」</td><td class="new">约 1.13 亿年前；文字补明「约 1.4 亿年更接近分子钟对起源的估计，不宜当作化石记录」</td></tr>
         <tr><td>② 多米尼加琥珀年代<br>（年表 / timeline.csv）</td><td class="old">与波罗的海琥珀并列置于「约 5 千万—4 千万年前 · 始新世」</td><td class="new">波罗的海单列为始新世（约 4400 万年前）；多米尼加注明「年代较晚，较多观点归入中新世（约 2000 万—1600 万年前）」</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">年表文字与 SVG 均由 <code>tools/content_data.py</code> 与 <code>tools/art.py</code> 生成，改数据源后重建，年表页、时间轴插图、CSV / JSON / data.js 同步一致。</div>
   </section>
 
   <section>
     <h2>三、分类学与术语定义 <small><span class="tag t-fix">事实修正</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
       <tbody>
         <tr><td>⑤ taxonomy 阶元路径</td><td class="old">蚁总科/蚁科（Formicidae）</td><td class="new">蚁总科（Formicoidea）/蚁科（Formicidae）</td></tr>
@@ -111,12 +117,12 @@
         <tr><td>⑩ 术语「越冬」病句</td><td class="old">并非真正的冬眠恒温动物式睡眠</td><td class="new">并非恒温动物式的冬眠</td></tr>
         <tr><td>⑪ 解剖页单眼</td><td class="old">头顶通常还有三个单眼（未说明品级差异）</td><td class="new">补「但很多工蚁并无单眼，单眼主要见于繁殖蚁」</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>
     <h2>四、描述统一与残留清理 <small><span class="tag t-fix">文案统一</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
       <tbody>
         <tr><td>③ 东方行军蚁习性</td><td class="old">以大规模群体游猎著称，阶段性迁移，巢体多为临时性「活体营巢」</td><td class="new">句首补「多在地下活动」</td></tr>
@@ -126,12 +132,12 @@
         <tr><td>⑫ 翻石头观察建议</td><td class="old">图鉴「在翻起的石块下」「观察翻起的石块下方」</td><td class="new">改为「留意已被翻动的石块」，与观察页「不要翻石头」一致</td></tr>
         <tr><td>⑬ 关于页请求表述</td><td class="old">「不发起任何网络请求」「无 CDN」</td><td class="new">正文与表格统一为「不向任何第三方发起请求」</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>
     <h2>五、细节与引用页整理 <small><span class="tag t-fix">修订</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:26%">项 / 位置</th><th style="width:32%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
       <tbody>
         <tr><td>⑭ cite 页面向站长文字</td><td class="old">「七、让内容更容易被找到（给站长的建议）」整节；许可说明中「可替换本页与页脚许可声明文本」</td><td class="new">整节删除、该句删除；「八、反馈与纠错」顺延为「七、反馈与纠错」，目录连续</td></tr>
@@ -139,7 +145,7 @@
         <tr><td>⑮-b 蜇 / 螫统一</td><td class="old">anatomy、faq、glossary 中「蜇人」</td><td class="new">全站统一为「螫人」</td></tr>
         <tr><td>⑮-c 热带火蚁锚点</td><td class="old"><code>sol-enopsis-geminata</code>（多一个连字符）</td><td class="new"><code>solenopsis-geminata</code></td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">⑮-a 为动态渲染：模板（<code>content_pages_b.py</code>）与静态校验（<code>check.py</code>）同时补空格，避免校验与渲染不一致。</div>
   </section>
 
@@ -148,7 +154,7 @@
     <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
       以下文件均由 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步：
     </p>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:34%">文件 / 对象</th><th>同步内容</th></tr></thead>
       <tbody>
         <tr><td>CITATION.cff</td><td>version 1.6.4、date-released 2026-12-20</td></tr>
@@ -159,12 +165,12 @@
         <tr><td>16 个页面 + 404 页</td><td>页头徽章、页脚元信息、JSON-LD、CSP 哈希全部重算</td></tr>
         <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-4，旧缓存自动清理</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>
     <h2>七、验证结果 <small>构建 + 回测</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
       <tbody>
         <tr><td>静态回测</td><td><span class="ok">63 / 63 通过</span>（登记本版对照与索引后复跑）</td></tr>
@@ -173,7 +179,7 @@
         <tr><td>版本同步</td><td>全站 v1.6.4 / 2026-12-20，SW 缓存名 v1-6-4，CITATION 1.6.4 <span class="ok">全部一致</span></td></tr>
         <tr><td>远端与线上</td><td>本版尚未推送；推送后按约定核对远端 main 与线上 antplanet.com</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <footer>

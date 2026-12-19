@@ -27,8 +27,10 @@
   section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
   h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
   h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;word-break:break-word}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
   tr:last-child td{border-bottom:none}
   code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
@@ -49,9 +51,13 @@
   @media(max-width:640px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .wrap{padding:26px 14px 50px}
-    section{padding:18px 14px}
-    table{font-size:12.5px}
-    th,td{padding:8px 6px}
+    section{padding:18px 14px;max-width:100%;overflow:hidden}
+    .tbl-scroll{overflow-x:visible}
+    table{font-size:12.5px;width:100%;table-layout:fixed}
+    th,td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal}
+    code{overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(1),td:nth-child(1){width:14% !important}
+    th:nth-child(2),td:nth-child(2){width:22% !important}
   }
 </style>
 </head>
@@ -76,7 +82,7 @@
 
   <section>
     <h2>一、逐项对照 <small>前值 → 现值</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:60px">类别</th><th style="width:150px">对象</th><th>修改前</th><th>修改后</th></tr></thead>
       <tbody>
         <tr>
@@ -98,13 +104,13 @@
           <td class="new">改为 <code>{{UPDATED}}</code> 占位符，构建时自动注入当前整理日期，示例统一显示 <code>2026-12-20</code></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note"><b>自动化的意义：</b>这两处日期/版本此前是手工维护的硬编码，每次升版都要改、且容易漏。现在都从 <code>content_data.py</code> 的版本与日期单一真相源在构建阶段注入——以后升版只需改一处，引用示例与脚本兜底会自动跟上，避免再次出现版本/日期漂移。</div>
   </section>
 
   <section>
     <h2>二、改动文件 <small>数据源与产物</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:220px">文件</th><th>角色与改动</th></tr></thead>
       <tbody>
         <tr><td><code>tools/content_data.py</code></td><td>版本 <span class="old">1.6.4</span> → <span class="new">1.6.5</span>，整理日期 2026-12-20</td></tr>
@@ -113,7 +119,7 @@
         <tr><td><code>tools/publish.py</code></td><td>发布白名单放行 <code>robots.txt</code>（从 <code>PUBLISH_DENY_EXACT</code> 移除，加入 <code>PUBLISH_EXACT</code>），并同步注释</td></tr>
         <tr><td>站点产物</td><td><code>robots.txt</code>、<code>cite.html</code>、<code>assets/js/site.js</code>、<code>SHA256SUMS.txt</code>、<code>sw.js</code>、各页 CSP 哈希等由构建脚本重新生成</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>

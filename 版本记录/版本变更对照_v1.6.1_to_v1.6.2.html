@@ -27,8 +27,10 @@
   section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
   h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
   h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;word-break:break-word}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
   tr:last-child td{border-bottom:none}
   code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
@@ -49,9 +51,13 @@
   @media(max-width:640px){
     .cards{grid-template-columns:repeat(2,1fr)}
     .wrap{padding:26px 14px 50px}
-    section{padding:18px 14px}
-    table{font-size:12.5px}
-    th,td{padding:8px 6px}
+    section{padding:18px 14px;max-width:100%;overflow:hidden}
+    .tbl-scroll{overflow-x:visible}
+    table{font-size:12.5px;width:100%;table-layout:fixed}
+    th,td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal}
+    code{overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(1),td:nth-child(1){width:14% !important}
+    th:nth-child(2),td:nth-child(2){width:22% !important}
   }
 </style>
 </head>
@@ -76,7 +82,7 @@
 
   <section>
     <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
       <tbody>
         <tr><td>版本号 <code>version</code></td><td class="old">1.6.1</td><td class="new">1.6.2</td></tr>
@@ -85,58 +91,58 @@
         <tr><td>JS 版本兜底值</td><td class="old">1.5.0（陈旧）</td><td class="new">1.6.2</td></tr>
         <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">本版的由来：上一批细节整改（引号、文案、徽章、口径）已于 12 月 19 日提交上线，但当时沿用了 v1.6.1、未递增版本。本版把那批已上线整改正式纳入版本序列，并同步全部元数据，使线上内容、对照文档与版本号三者一致。</div>
   </section>
 
   <section>
     <h2>二、引号体例统一 <small><span class="tag t-fix">修正</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:22%">范围</th><th style="width:36%">旧（混用）</th><th>新（统一为中文弯引号）</th></tr></thead>
       <tbody>
         <tr><td>about / nests / taxonomy / faq / species / glossary 等</td><td class="old">直角引号「」、半角直引号 " "、中文弯引号 “ ” 混排</td><td class="new">全站正文统一为成对 “ ”</td></tr>
         <tr><td>改动位置</td><td class="old">正文散落于 4 个内容源文件</td><td class="new">在内容数据源层转换，不直接改生成后的 HTML</td></tr>
         <tr><td>校验规则</td><td>无</td><td class="new">check.py 新增引号体例校验：正文出现「」或半角引号即判失败</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">转换用精确分类器区分「内容引号」与 HTML 属性引号，先在临时副本验证「仅引号字符变化、代码与标签完好」后才落盘；曾有一次粗略转换误伤标签，已即时还原重做。16 页正文实测直角引号与半角引号均为 0。</div>
   </section>
 
   <section>
     <h2>三、文案语病与指代 <small><span class="tag t-fix">修正</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:18%">页面</th><th style="width:40%">旧文案</th><th>新文案</th></tr></thead>
       <tbody>
         <tr><td>about.html</td><td class="old">也不为代表任何机构背书</td><td class="new">也不代表任何机构背书</td></tr>
         <tr><td>about.html</td><td class="old">免责声明两段均以「本站内容面向公众科普，」起头</td><td class="new">第二段改为「在准确性方面，本站虽力求表述审慎……」，消除句首重复</td></tr>
         <tr><td>nests.html</td><td class="old">下表每条都可单独引用（实为卡片排版，非表格）</td><td class="new">以下每条都可单独引用</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>
     <h2>四、徽章与统计口径 <small><span class="tag t-fix">统一</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:24%">位置</th><th style="width:34%">v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
       <tbody>
         <tr><td>species / glossary 顶部徽章</td><td class="old">仅显示 v1.6.1</td><td class="new">v1.6.2 · 整理于 2026-12-19（与其他内容页一致）</td></tr>
         <tr><td>首页统计卡</td><td class="old">「15 内容页」与「13 个知识页」「16 个页面」口径未说明</td><td class="new">卡片下新增动态口径说明，数字全部由数据源计算</td></tr>
         <tr><td>口径说明文案</td><td>无</td><td class="new">15 个内容页 = 13 个知识页 + 2 个站点信息页（引用、关于）；连同首页共 16 页</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">口径说明中的数字取自 <code>len(ORDER)</code>、<code>_map_pages</code> 等变量实时计算，页面增减时不会错位。</div>
   </section>
 
   <section>
     <h2>五、升级规则强化 <small><span class="tag t-rule">机制</span></small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:26%">位置</th><th>v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
       <tbody>
         <tr><td>版本记录索引</td><td class="old">写明「文案微调、未升版本可沿用当前版本对照文档」</td><td class="new">删除该豁免，改为「只要改动站点内容就必须递增版本与整理日期」</td></tr>
         <tr><td>publish.py 预检</td><td class="old">只校验版本记录齐备、索引与站点版本一致</td><td class="new">新增「内容更新必升版」校验：对比上一版本提交，若存在内容改动而版本号未递增则中止推送</td></tr>
         <tr><td>check.py</td><td class="old">版本记录一致性检查 + 引号校验独立存在</td><td class="new">保持 63 项静态校验全绿，纳入新规则的记录</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="note">这条机制直接针对本次问题的根因——上轮整改内容已上线却因「微调可不升版」的旧约定而没有递增版本。新规则把约定写进脚本，使遗漏在推送前即被拦截，不再依赖人工记忆。</div>
   </section>
 
@@ -145,7 +151,7 @@
     <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
       以下文件均由构建脚本 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步：
     </p>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:34%">文件 / 对象</th><th>同步内容</th></tr></thead>
       <tbody>
         <tr><td>CITATION.cff</td><td>version 1.6.2、date-released 2026-12-19、首选引用版本串</td></tr>
@@ -156,12 +162,12 @@
         <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-2，旧缓存自动清理</td></tr>
         <tr><td>assets/js/site.js</td><td>版本兜底值同步为 1.6.2</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section>
     <h2>七、验证结果 <small>构建 + 回测 + 线上</small></h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
       <tbody>
         <tr><td>静态回测</td><td><span class="ok">63 / 63 通过</span>（含引号体例与版本记录一致性校验）</td></tr>
@@ -170,7 +176,7 @@
         <tr><td>版本同步</td><td>全站 v1.6.2 / 2026-12-19，SW 缓存名 v1-6-2，CITATION 1.6.2 <span class="ok">全部一致</span></td></tr>
         <tr><td>远端与线上</td><td>推送后核对 <code>main</code> 与本地一致；线上 antplanet.com 核验版本号、日期、对照文档与 HTTPS 生效</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <footer>
