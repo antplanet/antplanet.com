@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" >
+<title id="t">昆虫蚂蚁图标</title><desc id="d">站点 favicon，抽象蚂蚁图形</desc>
+
+<rect width="64" height="64" rx="14" fill="#c2681c"/>
+<g fill="#fffdf8"><circle cx="32" cy="20" r="8"/><ellipse cx="32" cy="34" rx="7" ry="6"/><ellipse cx="32" cy="50" rx="10" ry="9"/></g>
+<g stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none">
+<path d="M27 15 Q20 9 18 6"/><path d="M37 15 Q44 9 46 6"/>
+<path d="M25 32 Q16 30 13 25"/><path d="M25 36 Q15 38 13 43"/><path d="M39 32 Q48 30 51 25"/><path d="M39 36 Q49 38 51 43"/>
+</g>
+</svg>
