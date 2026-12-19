@@ -79,7 +79,9 @@ def w(path, text):
 
 
 def strip_tags(s):
-    return re.sub(r"<[^>]+>", "", str(s or "")).replace("&amp;", "&").strip()
+    # 先剥离标签，再完整解码 HTML 实体（&lt; / &gt; / &quot; / &#39; 等），
+    # 避免搜索索引与结构化数据里残留 &lt; 这类实体字面量；渲染时由前端再转义。
+    return html.unescape(re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
 
 def sha256(path):
@@ -629,7 +631,7 @@ def shell(slug, page, body, sections, extra_head=""):
  </div>
 </div></footer>
 <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="全站搜索"><div class="search-box">
- <div class="search-top"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索全站：术语、类群、行为、辨析…" autocomplete="off" aria-label="搜索关键词"><button class="sec-btn" type="button" id="search-close">Esc</button></div>
+ <div class="search-top"><svg class="search-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M16 16 L21 21"/></svg><input id="search-input" type="search" placeholder="搜索全站：术语、类群、行为、辨析…" autocomplete="off" aria-label="搜索关键词"><button class="sec-btn" type="button" id="search-close">Esc</button></div>
  <div class="search-hint" id="search-hint">本地索引 · 无任何网络请求</div>
  <div class="search-results" id="search-results"></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>

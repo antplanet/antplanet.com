@@ -14,7 +14,7 @@ SITE = {
     "domain": "https://antplanet.com",
     "tagline": "一座关于蚂蚁的公益科普小站",
     "description": "“昆虫蚂蚁”（antplanet.com）是独立运营的非商业公益科普站点，系统介绍蚂蚁的分类与演化、身体结构、社会品级、生活史、行为通讯、巢穴建筑、生态关系、常见类群、观察方法与术语表。全部内容原创、全部数据离线、自由署名引用。",
-    "version": "1.6.6",
+    "version": "1.6.7",
     "updated": "2026-12-20",
     "since": "2026",
     "license": "CC BY 4.0",

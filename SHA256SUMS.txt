@@ -1,8 +1,8 @@
 # 昆虫蚂蚁 文件校验和（SHA-256）
-# 版本 v1.6.6 · 2026-12-20
+# 版本 v1.6.7 · 2026-12-20
 # 覆盖全部数据文件与静态资源；用于核对引用所依据的具体版本。
 9a239d6585d8bd6cefbcc1a557c51f85b92c864c9a5531980fd5bcf03d8da570  data/anatomy.csv
-2f3d91e841cdbd01c53a82bba008c7cb51dcf91d78562c7afea857056e4322a5  data/antplanet.com-dataset.json
+3d46f5b408e2c4213991cdd995950bf1e0e098f013d751c0b483e8cb156c52eb  data/antplanet.com-dataset.json
 73b533e08658f4f7157b2c03ea3c8da6345ae5fe1c1d14d5de84f385443b97c3  data/behaviors.csv
 fc1619b640b95c41cb8e5fed45a6e549adaf0c3d3b20a72462a6925ed0a203a3  data/eco_links.csv
 2b66c4b64100e33c4552a5bc80868982aa450f0a42d36e378258ce6ceedea224  data/faq.csv
@@ -12,9 +12,9 @@ dba3d2a94b2b23d7814ce8b96cb817185ec35e87d2912216413c18f89f41e334  data/nest_type
 acac1263326aebe743c75e04c3bee7b7c7056e9b2ba169a634713699ba0d8a3e  data/species.csv
 75dc836500203acc201d28f58abfa88cef67b4d790d6584b2f40015c15e312a1  data/subfamilies.csv
 18ad98c2c1490befd7f31cff5f28b6bd16ab5b5e758c5d2b562dbf7c97a902a3  data/timeline.csv
-190cb266ae9258cf88f58ed6299e7f63373fdc5b27cae34e449b25b273000d55  assets/js/data.js
-e05a6de32c33b03fcd040f6499e3cf2577269ca754f2fd728ab627f80be45ba8  assets/js/site.js
-3a61485e1d0f1db6bf56876640474829b8faed9c2483830a13cddb69f77b2c7a  assets/css/site.css
+b6567165d2c59960993274dacf93d567b47cb03cfa5f648046253b40fc21362a  assets/js/data.js
+8885d0be178e256312b2e3f5c5dfbf0d1b4a60951023e92248f321b5b4d113aa  assets/js/site.js
+4ef2ae51c8655532d78e50dfa513e3b306684e2b5950ab802907bf0090639497  assets/css/site.css
 c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97  assets/img/ant-anatomy.svg
 1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519  assets/img/caste-compare.svg
 aba530d9423cb94970da9485363678c8cb4e5a9f8631f44209565935d78efa6b  assets/img/compare-ant-termite.svg
