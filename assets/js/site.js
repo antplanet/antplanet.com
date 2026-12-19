@@ -11,7 +11,7 @@
   var D = window.AP || {};
   var SITE = D.site || {};
   var DOMAIN = SITE.domain || "https://antplanet.com";
-  var VERSION = SITE.version || "1.6.5";
+  var VERSION = SITE.version || "1.6.6";
   var NAME = SITE.name || "昆虫蚂蚁";
   var UPDATED = SITE.updated || "2026-12-20";
   var PAGE = document.body.getAttribute("data-page") || "index";
@@ -288,6 +288,31 @@
     if (top) top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
+  /* ---------------- 锚点定位：展开目标 details ---------------- */
+  function revealHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); }
+    catch (e) { id = location.hash.slice(1); }
+    var el = document.getElementById(id);
+    if (!el) return;
+    // FAQ 等条目用 <details> 折叠：打开锚点指向的条目及其祖先 details
+    var node = el;
+    while (node && node !== document.body) {
+      if (node.tagName === "DETAILS") node.open = true;
+      node = node.parentElement;
+    }
+    // 等内容展开后再定位，避免折叠时高度未定导致滚动偏差
+    requestAnimationFrame(function () {
+      try { el.scrollIntoView({ block: "start" }); }
+      catch (e) { el.scrollIntoView(); }
+    });
+  }
+  function initAnchor() {
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
+  }
+
   /* ---------------- 复制链接 / 复制文本便捷按钮 ---------------- */
   function initCopyLinks() {
     $$("[data-copy-link]").forEach(function (b) {
@@ -318,7 +343,7 @@
   /* ---------------- 初始化 ---------------- */
   function init() {
     initTheme(); initNav(); initCiteButtons(); initCiteTool();
-    initSearch(); initFilters(); initScroll(); initCopyLinks(); initSW();
+    initSearch(); initFilters(); initScroll(); initCopyLinks(); initSW(); initAnchor();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

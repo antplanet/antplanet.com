@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.5 → v1.6.6 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;word-break:break-word}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-a11y{background:var(--green-l);color:var(--green)}
+  .t-meta{background:#eef0fb;color:#4a53a8}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px;max-width:100%;overflow:hidden}
+    .tbl-scroll{overflow-x:visible}
+    table{font-size:12.5px;width:100%;table-layout:fixed}
+    th,td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal}
+    code{overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(1),td:nth-child(1){width:14% !important}
+    th:nth-child(2),td:nth-child(2){width:22% !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.5 → v1.6.6</h1>
+    <div class="sub">3 项修复：删除 CITATION.cff 失效的 repository-code、FAQ 锚点自动展开、全站补齐 twitter:image</div>
+    <div class="meta">
+      整理日期 <b>2026-12-20</b>　·　上次版本 <b>v1.6.5（2026-12-20）</b>　·
+      站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">3</div><div class="l">修复项</div></div>
+    <div class="card"><div class="v">16/16</div><div class="l">页补齐 twitter:image</div></div>
+    <div class="card"><div class="v">63/63</div><div class="l">静态回测</div></div>
+    <div class="card"><div class="v">25/25</div><div class="l">运行时回测</div></div>
+  </div>
+
+  <section>
+    <h2>一、逐项对照 <small>前值 → 现值</small></h2>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th style="width:60px">类别</th><th style="width:150px">对象</th><th>修改前</th><th>修改后</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td><code>CITATION.cff</code> 代码仓库字段</td>
+          <td class="old">含 <code>repository-code: "https://antplanet.com/tools/"</code>，但 <code>tools/</code> 已按方案 A 不上线，该链接指向 404</td>
+          <td class="new">删除 <code>repository-code</code> 字段（生成脚本 <code>build.py</code> 同步移除），<code>url</code> / <code>repository-artifact</code> 等其余字段保留</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>FAQ 锚点自动展开</td>
+          <td class="old">条目为 <code>&lt;details&gt;</code> 折叠结构，带 <code>#faq-*</code> 打开时目标条目 <code>open=false</code>，内容不展开</td>
+          <td class="new"><code>site.js</code> 新增 <code>initAnchor()</code>：加载与 <code>hashchange</code> 时展开目标及祖先 <code>&lt;details&gt;</code> 并滚动定位；浏览器实测直接打开与运行切换均自动展开</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>社交媒体分享图 <code>twitter:image</code></td>
+          <td class="old">全站页面有 <code>og:image</code> 与 <code>twitter:card/title/description</code>，但缺 <code>twitter:image</code></td>
+          <td class="new"><code>build.py</code> 的 <code>shell()</code> 补齐 <code>&lt;meta name="twitter:image"&gt;</code>，复用 <code>og-cover.png</code>；16/16 页全部具备</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>二、改动文件 <small>数据源与产物</small></h2>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th style="width:220px">文件</th><th>角色与改动</th></tr></thead>
+      <tbody>
+        <tr><td><code>tools/content_data.py</code></td><td>版本 <span class="old">1.6.5</span> → <span class="new">1.6.6</span>，整理日期 2026-12-20</td></tr>
+        <tr><td><code>tools/build.py</code></td><td>① 删除 CITATION 模板的 <code>repository-code</code> 行；② <code>shell()</code> 增加 <code>twitter:image</code> meta，参数元组补传 <code>ogimg</code></td></tr>
+        <tr><td><code>assets/js/site.js</code></td><td>新增 <code>revealHash()</code> / <code>initAnchor()</code>，并在 <code>init()</code> 中调用；版本兜底仍由构建自动注入至 1.6.6</td></tr>
+        <tr><td>站点产物</td><td><code>CITATION.cff</code>、16 个 HTML、<code>assets/js/site.js</code>、<code>SHA256SUMS.txt</code>、<code>sw.js</code>、各页 CSP 哈希等由构建脚本重新生成</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>三、回测与核验 <small>发布前 / 发布后</small></h2>
+    <ul>
+      <li>静态检查 <span class="ok">63/63 通过</span>；浏览器运行时检查 <span class="ok">25/25 通过</span>；发布预检（版本记录、对照文档、升版校验）<span class="ok">通过</span>。</li>
+      <li>浏览器实测：带 <code>#faq-termite</code> 直接打开与运行中切换 hash，目标 <code>&lt;details&gt;</code> 均 <code>open=true</code> 并定位。</li>
+      <li>线上核验：<code>CITATION.cff</code> 无 <code>repository-code</code>；16/16 页含 <code>twitter:image</code>；HTTPS / HSTS / CSP 保持有效；<code>tools/</code> 与 <code>版本记录/</code> 仍为 404。</li>
+    </ul>
+  </section>
+
+  <footer>昆虫蚂蚁 · antplanet.com　·　版本变更对照 v1.6.5 → v1.6.6　·　2026-12-20</footer>
+</div>
+</body>
+</html>

@@ -6,10 +6,9 @@ type: dataset
 authors:
   - name: "昆虫蚂蚁"
     website: "https://antplanet.com"
-version: "1.6.5"
+version: "1.6.6"
 date-released: "2026-12-20"
 url: "https://antplanet.com"
-repository-code: "https://antplanet.com/tools/"
 repository-artifact: "https://antplanet.com/data/antplanet.com-dataset.json"
 license: CC-BY-4.0
 license-url: "https://antplanet.com/cite.html#license"
@@ -30,4 +29,4 @@ preferred-citation:
     - name: "昆虫蚂蚁"
   year: 2026
   url: "https://antplanet.com/data/antplanet.com-dataset.json"
-  notes: "版本 v1.6.5，数据集采用 CC0 1.0；正文与插图采用 CC BY 4.0。"
+  notes: "版本 v1.6.6，数据集采用 CC0 1.0；正文与插图采用 CC BY 4.0。"

@@ -602,6 +602,7 @@ def shell(slug, page, body, sections, extra_head=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
+<meta name="twitter:image" content="%s">
 <script type="application/ld+json">%s</script>
 %s
 </head>
@@ -638,7 +639,7 @@ def shell(slug, page, body, sections, extra_head=""):
 </body></html>
 """ % (html.escape(title), html.escape(page["desc"]), html.escape(page["keywords"]),
        canonical, csp, html.escape(title), html.escape(page["desc"]), canonical, ogimg,
-       html.escape(title), html.escape(page["desc"]), ld, extra_head,
+       html.escape(title), html.escape(page["desc"]), ogimg, ld, extra_head,
        slug, html.escape(page["title"]), nav_html(slug), noscript_nav_html(slug), main_block,
        UPDATED[:4], VERSION,
        SITE["license"], SITE["data_license"])
@@ -921,7 +922,6 @@ authors:
 version: "%s"
 date-released: "%s"
 url: "https://antplanet.com"
-repository-code: "https://antplanet.com/tools/"
 repository-artifact: "https://antplanet.com/data/antplanet.com-dataset.json"
 license: CC-BY-4.0
 license-url: "https://antplanet.com/cite.html#license"
