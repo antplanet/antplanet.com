@@ -223,6 +223,17 @@ w(os.path.join(JS, "data.js"),
   "/* 昆虫蚂蚁 离线数据（构建生成，CC0 1.0）。请勿手工编辑；源文件见 tools/content_data.py */\n"
   "window.AP = " + json.dumps(ap, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
+# site.js 是手工维护的静态文件，但版本/日期兜底值随构建从单一真相源注入，
+# 避免每次升版都要手改兜底值（仅在 data.js 未加载时才用到这两个兜底）。
+_sj_path = os.path.join(JS, "site.js")
+with open(_sj_path, "r", encoding="utf-8") as _f:
+    _sj = _f.read()
+_sj = re.sub(r'(var VERSION = SITE\.version \|\| ")[^"]*(")',
+             lambda m: m.group(1) + VERSION + m.group(2), _sj)
+_sj = re.sub(r'(var UPDATED = SITE\.updated \|\| ")[^"]*(")',
+             lambda m: m.group(1) + UPDATED + m.group(2), _sj)
+w(_sj_path, _sj)
+
 # 校验和（覆盖数据文件与静态资源，不含 HTML，避免循环依赖）
 for fn in sorted(os.listdir(DATA)):
     if fn.endswith((".json", ".csv")):
@@ -651,7 +662,7 @@ def build_content_page(slug):
             '</div></div>') % (html.escape(p["title"]), html.escape(p["lead"]),
                                "CC BY 4.0", VERSION, UPDATED)
     body = head + "".join(render_section(s, slug) for s in p["sections"])
-    body = body.replace("{{VER}}", "v" + VERSION)
+    body = body.replace("{{VER}}", "v" + VERSION).replace("{{UPDATED}}", UPDATED)
     w(os.path.join(ROOT, slug + ".html"), shell(slug, p, body, p["sections"]))
 
 
@@ -888,7 +899,7 @@ w(os.path.join(ROOT, "sitemap.xml"),
   + "\n".join(urls) + "\n</urlset>\n")
 
 w(os.path.join(ROOT, "robots.txt"),
-  "User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n" % DOMAIN)
+  "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % DOMAIN)
 
 w(os.path.join(ROOT, "site.webmanifest"), json.dumps({
     "name": "昆虫蚂蚁 · 公益科普",

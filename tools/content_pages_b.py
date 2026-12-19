@@ -294,10 +294,10 @@ PAGES_B = {
             "table": {
                 "head": ["格式", "示例（以术语表“真社会性”为例）"],
                 "rows": [
-                    ["BibTeX", "@misc{antplanet.com_eusociality, author = {昆虫蚂蚁}, title = {真社会性 — 昆虫蚂蚁术语表}, year = {2026}, url = {https://antplanet.com/glossary.html#eusociality}, urldate = {2026-12-19}, note = {{{VER}}} }"],
-                    ["APA", "昆虫蚂蚁. (2026). 真社会性 — 昆虫蚂蚁术语表. https://antplanet.com/glossary.html#eusociality (访问 2026-12-19)"],
-                    ["GB/T 7714", "昆虫蚂蚁. 真社会性: 昆虫蚂蚁术语表[EB/OL]. (2026-12-19)[2026-12-19]. https://antplanet.com/glossary.html#eusociality."],
-                    ["纯文本", "来源：昆虫蚂蚁《真社会性》，antplanet.com/glossary.html#eusociality（{{VER}}，访问 2026-12-19，CC BY 4.0）"],
+                    ["BibTeX", "@misc{antplanet.com_eusociality, author = {昆虫蚂蚁}, title = {真社会性 — 昆虫蚂蚁术语表}, year = {2026}, url = {https://antplanet.com/glossary.html#eusociality}, urldate = {{{UPDATED}}}, note = {{{VER}}} }"],
+                    ["APA", "昆虫蚂蚁. (2026). 真社会性 — 昆虫蚂蚁术语表. https://antplanet.com/glossary.html#eusociality (访问 {{UPDATED}})"],
+                    ["GB/T 7714", "昆虫蚂蚁. 真社会性: 昆虫蚂蚁术语表[EB/OL]. ({{UPDATED}})[{{UPDATED}}]. https://antplanet.com/glossary.html#eusociality."],
+                    ["纯文本", "来源：昆虫蚂蚁《真社会性》，antplanet.com/glossary.html#eusociality（{{VER}}，访问 {{UPDATED}}，CC BY 4.0）"],
                 ]
             },
             "note": ("引用小建议", "引用具体条目时请优先使用<strong>锚点链接</strong>而非只写首页，这既方便读者直达，也让搜索引擎更容易理解被引用的知识单元。若引用的是数据集，请一并标注版本号与 SHA-256 校验和前几位，便于他人核对依据的是哪一版。")

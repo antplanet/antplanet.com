@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.4 → v1.6.5 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-a11y{background:var(--green-l);color:var(--green)}
+  .t-meta{background:#eef0fb;color:#4a53a8}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px}
+    table{font-size:12.5px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.4 → v1.6.5</h1>
+    <div class="sub">3 项线上发现问题的修复：robots.txt 恢复上线、脚本版本兜底随构建自动同步、引用示例日期统一</div>
+    <div class="meta">
+      整理日期 <b>2026-12-20</b>　·　上次版本 <b>v1.6.4（2026-12-20）</b>　·
+      站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">3</div><div class="l">修复与自动化项</div></div>
+    <div class="card"><div class="v">2</div><div class="l">构建注入点</div></div>
+    <div class="card"><div class="v">63/63</div><div class="l">静态回测</div></div>
+    <div class="card"><div class="v">25/25</div><div class="l">运行时回测</div></div>
+  </div>
+
+  <section>
+    <h2>一、逐项对照 <small>前值 → 现值</small></h2>
+    <table>
+      <thead><tr><th style="width:60px">类别</th><th style="width:150px">对象</th><th>修改前</th><th>修改后</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td><code>robots.txt</code> 线上可访问</td>
+          <td class="old">发布白名单把 <code>robots.txt</code> 列入排除项，<code>/robots.txt</code> 返回 404；文件内容含 <code>Disallow: /tools/</code></td>
+          <td class="new">从排除项移除并加入发布白名单，<code>/robots.txt</code> 恢复 200；保留 <code>Sitemap:</code> 声明，删除 <code>Disallow: /tools/</code> 行</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-meta">自动化</span></td>
+          <td><code>assets/js/site.js</code> 版本兜底</td>
+          <td class="old"><code>var VERSION = SITE.version || "1.6.3";</code>（<code>data.js</code> 未加载时生效，与线上版本不一致）；日期兜底仍为 <code>2026-12-19</code></td>
+          <td class="new">构建时从单一真相源 <code>content_data.py</code> 自动注入当前版本与日期：<code>"1.6.5"</code> / <code>"2026-12-20"</code>，无需每次手改</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-meta">自动化</span></td>
+          <td><code>cite.html</code> 静态引用示例日期</td>
+          <td class="old">4 处示例写死 <code>2026-12-19</code>（BibTeX <code>urldate</code>、APA、GB/T 7714、纯文本），与页面整理日期及引用生成器输出不一致</td>
+          <td class="new">改为 <code>{{UPDATED}}</code> 占位符，构建时自动注入当前整理日期，示例统一显示 <code>2026-12-20</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><b>自动化的意义：</b>这两处日期/版本此前是手工维护的硬编码，每次升版都要改、且容易漏。现在都从 <code>content_data.py</code> 的版本与日期单一真相源在构建阶段注入——以后升版只需改一处，引用示例与脚本兜底会自动跟上，避免再次出现版本/日期漂移。</div>
+  </section>
+
+  <section>
+    <h2>二、改动文件 <small>数据源与产物</small></h2>
+    <table>
+      <thead><tr><th style="width:220px">文件</th><th>角色与改动</th></tr></thead>
+      <tbody>
+        <tr><td><code>tools/content_data.py</code></td><td>版本 <span class="old">1.6.4</span> → <span class="new">1.6.5</span>，整理日期 2026-12-20</td></tr>
+        <tr><td><code>tools/build.py</code></td><td>① robots 生成删除 <code>Disallow: /tools/</code>；② 新增 <code>site.js</code> 版本/日期兜底的构建期注入（在校验和计算前，确保哈希覆盖注入后内容）；③ <code>body.replace</code> 追加 <code>{{UPDATED}}</code> 占位符替换</td></tr>
+        <tr><td><code>tools/content_pages_b.py</code></td><td>cite 引用示例 4 处日期改为 <code>{{UPDATED}}</code> 占位符</td></tr>
+        <tr><td><code>tools/publish.py</code></td><td>发布白名单放行 <code>robots.txt</code>（从 <code>PUBLISH_DENY_EXACT</code> 移除，加入 <code>PUBLISH_EXACT</code>），并同步注释</td></tr>
+        <tr><td>站点产物</td><td><code>robots.txt</code>、<code>cite.html</code>、<code>assets/js/site.js</code>、<code>SHA256SUMS.txt</code>、<code>sw.js</code>、各页 CSP 哈希等由构建脚本重新生成</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、回测与核验 <small>发布前 / 发布后</small></h2>
+    <ul>
+      <li>静态检查 <span class="ok">63/63 通过</span>；浏览器运行时检查 <span class="ok">25/25 通过</span>；发布预检（版本记录、对照文档、升版校验）<span class="ok">通过</span>。</li>
+      <li>线上核验：<code>/robots.txt</code> 返回 200、无 <code>Disallow</code> 行、含 <code>Sitemap:</code>；<code>site.js</code> 兜底版本 1.6.5；cite 示例日期 2026-12-20；HTTPS / HSTS / CSP 保持有效。</li>
+      <li><code>tools/</code> 与 <code>版本记录/</code> 仍返回 404，开发物料不进入线上。</li>
+    </ul>
+  </section>
+
+  <footer>昆虫蚂蚁 · antplanet.com　·　版本变更对照 v1.6.4 → v1.6.5　·　2026-12-20</footer>
+</div>
+</body>
+</html>

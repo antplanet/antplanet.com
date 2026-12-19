@@ -11,9 +11,9 @@
   var D = window.AP || {};
   var SITE = D.site || {};
   var DOMAIN = SITE.domain || "https://antplanet.com";
-  var VERSION = SITE.version || "1.6.3";
+  var VERSION = SITE.version || "1.6.5";
   var NAME = SITE.name || "昆虫蚂蚁";
-  var UPDATED = SITE.updated || "2026-12-19";
+  var UPDATED = SITE.updated || "2026-12-20";
   var PAGE = document.body.getAttribute("data-page") || "index";
   var TITLE = document.body.getAttribute("data-title") || "";
 

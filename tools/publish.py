@@ -63,11 +63,12 @@ IGNORE_PATHS = ("tools/check-report.txt", "tools/check-results.json", "tools/run
                 "tools/publish.py", "tools/check.py", "tools/runtime_test.py", ".gitignore")
 
 # gh-pages 发布白名单：只有这些文件进入线上（网页及网页点击/加载可达资源）。
-# 明确排除：tools/ 与 版本记录/ 整目录，以及 README.md / LICENSE / robots.txt。
+# 明确排除：tools/ 与 版本记录/ 整目录，以及 README.md / LICENSE。
+# robots.txt 需上线（供搜索引擎读取），故加入 PUBLISH_EXACT。
 PUBLISH_DENY_PREFIX = ("tools/", "版本记录/")
-PUBLISH_DENY_EXACT = {"README.md", "LICENSE", "robots.txt"}
+PUBLISH_DENY_EXACT = {"README.md", "LICENSE"}
 PUBLISH_EXACT = {"CITATION.cff", "SHA256SUMS.txt", "sitemap.xml", "site.webmanifest",
-                 "sw.js", "CNAME", ".nojekyll"}
+                 "sw.js", "CNAME", ".nojekyll", "robots.txt"}
 PUBLISH_PREFIX = ("assets/", "data/")
 PUBLISH_SUFFIX = (".html",)
 
