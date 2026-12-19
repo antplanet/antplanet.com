@@ -42,7 +42,7 @@ PAGES_B = {
             "id": "plants", "h": "四、蚁栖植物：植物主动提供的住所",
             "paras": [
                 "部分植物特化出中空茎、刺腔、叶柄空室等结构（<a href=\"glossary.html#domatium\">巢室 domatium</a>）供蚂蚁栖居，有些还提供富含营养的食物体。蚂蚁则驱赶植食者、清理攀援的竞争植物，甚至修剪邻近植被，降低宿主被遮蔽或啃食的压力。",
-                "这类<a href=\"glossary.html#myrmecophyte\">蚁栖植物</a>共生从松散的兼性关系到高度专性都有，是协同演化的经典案例。中国的竹林、灌丛中观察中空茎与竹枝断面，常能遇到细长蚁类群，是理解这一关系最省事的入口（见<a href=\"species.html#tetraponera-spp\">细长蚁属</a>）。",
+                "这类<a href=\"glossary.html#myrmecophyte\">蚁栖植物</a>共生从松散的兼性关系到高度专性都有，是协同演化的经典案例。中国的竹林、灌丛中观察中空茎与竹枝断面，常能遇到细长蚁亚科，是理解这一关系最省事的入口（见<a href=\"species.html#tetraponera-spp\">细长蚁属</a>）。",
             ]
         },
         {
@@ -243,7 +243,7 @@ PAGES_B = {
         },
         {
             "id": "general", "h": "三条通用的判断习惯",
-            "paras": ["把下面三句话记下来，比记住%d个结论更有用。" % FAQ_N],
+            "paras": ["把下面三句话记下来，比记住 %d 个结论更有用。" % FAQ_N],
             "bullets": [
                 "<strong>先问“哪个类群”</strong>：蚁科内部差异极大，“蚂蚁都会…”几乎总有例外。",
                 "<strong>再问“是比喻还是机制”</strong>：王国、女王、放牧、种地、养畜、军队都是好记的比喻，不是行为学描述。",
@@ -277,7 +277,7 @@ PAGES_B = {
                     ["站点名称与标识", "请按来源标注使用", "不要暗示官方背书或合作", "引用来源说明"],
                 ]
             },
-            "note": ("关于“非商业”", "本站自身是<strong>非商业、无广告、无赞助</strong>的公益项目；但为了让爱好者、教师、百科编辑与视频创作者都能无障碍使用，内容许可选择的是允许商用、只要求署名的 CC BY 4.0，而不是带 NC 限制的许可。若你希望为自己的站点改用更严格的许可，可替换本页与页脚中的许可声明文本。")
+            "note": ("关于“非商业”", "本站自身是<strong>非商业、无广告、无赞助</strong>的公益项目；但为了让爱好者、教师、百科编辑与视频创作者都能无障碍使用，内容许可选择的是允许商用、只要求署名的 CC BY 4.0，而不是带 NC 限制的许可。")
         },
         {
             "id": "how-to-cite", "h": "二、四种引用格式，一键复制",
@@ -336,14 +336,7 @@ PAGES_B = {
             ]
         },
         {
-            "id": "spread", "h": "七、让内容更容易被找到（给站长的建议）",
-            "paras": [
-                "网站上线后，有几件不依赖任何第三方服务、也不会引入外部请求的事值得做：把 <code>sitemap.xml</code> 放在根目录并在 <code>robots.txt</code> 中声明；保持每页独立的 title / description 与 canonical；保留页面内的 JSON-LD 结构化数据（WebSite、Article、FAQPage、DefinedTermSet、Dataset、BreadcrumbList）；为术语表与图鉴这类页面提供清晰的锚点目录。",
-                "内容层面，最适合被爱好者取用的是三类：<strong>可核对的清单</strong>（术语表、图鉴、亚科对照）、<strong>可纠正误读的辨析</strong>（FAQ 页）、<strong>可直接复用的图示与数据集</strong>（本站 SVG 插图与 JSON/CSV 数据包）。把它们的许可写清楚、锚点做好、引用格式做成一键复制，比任何推广都更实用。",
-            ]
-        },
-        {
-            "id": "feedback", "h": "八、反馈与纠错",
+            "id": "feedback", "h": "七、反馈与纠错",
             "paras": [
                 "发现事实错误、表述歧义或链接失效，想补充一个类群、一条术语，或对许可与引用格式有疑问，都可以发邮件到：<span class=\"mail-row\"><span class=\"mail-addr\">antplanet@163.com</span><button class=\"sec-btn mail-copy\" type=\"button\" data-copy-text=\"antplanet@163.com\" data-copy-msg=\"邮箱已复制\">复制邮箱</button></span>",
                 "本站不提供物种鉴定或防治建议，但很欢迎指出图鉴、术语与年表里的具体错误。邮件中若能附上页面地址（含锚点）、原句与你的依据，核对会快很多；需要的话，也可以注明希望如何署名致谢。",
@@ -372,7 +365,7 @@ PAGES_B = {
                     ["性质", "公益科普，非商业，无广告、无赞助、无付费墙"],
                     ["内容", "全部原创撰写 + 全部代码自绘矢量图"],
                     ["数据", "随站点文件离线分发，JSON / CSV 双格式，附校验和"],
-                    ["运行", "纯静态 HTML/CSS/JS，无后端、无数据库、无 API、无 CDN"],
+                    ["运行", "纯静态 HTML/CSS/JS，无后端、无数据库、无 API，不向任何第三方发起请求"],
                     ["隐私", "无 Cookie、无追踪脚本、无第三方统计、无表单上传"],
                     ["许可", "正文与插图 CC BY 4.0；数据集 CC0 1.0"],
                 ]
@@ -390,7 +383,7 @@ PAGES_B = {
         {
             "id": "offline", "h": "三、数据离线：不依赖任何第三方网站",
             "paras": [
-                "这是本站的硬性设计约束，不是宣传语。所有内容在构建时就被写进静态文件：正文在 HTML 里，样式在 <code>assets/css/site.css</code>，交互在 <code>assets/js/site.js</code>，结构化数据在 <code>assets/js/data.js</code>（内联为 JS 对象）与 <code>data/*.json|csv</code>。站点运行时<strong>不发起任何网络请求</strong>——没有 CDN、没有外部字体、没有外部图片、没有统计脚本、没有 API 调用、没有第三方嵌入式组件。",
+                "这是本站的硬性设计约束，不是宣传语。所有内容在构建时就被写进静态文件：正文在 HTML 里，样式在 <code>assets/css/site.css</code>，交互在 <code>assets/js/site.js</code>，结构化数据在 <code>assets/js/data.js</code>（内联为 JS 对象）与 <code>data/*.json|csv</code>。站点运行时<strong>不向任何第三方发起请求</strong>——没有外部字体、没有外部图片、没有统计脚本、没有 API 调用、没有第三方嵌入式组件。",
                 "数据之所以同时提供 <code>data.js</code> 内联副本，是因为浏览器在 <code>file://</code> 协议下会拦截本地 <code>fetch</code>：把数据内联后，<strong>双击 index.html 也能完整离线浏览</strong>，图鉴筛选、全站搜索、术语表与引用复制全部照常工作；而独立的 JSON / CSV 文件则供下载、归档与二次利用。",
                 "技术层面还加了一道保险：每页都设置内容安全策略（CSP），把脚本、样式、图片、字体与连接来源限制为本站自身，并显式禁止对外连接与表单提交。即使将来有人误插入外部资源，浏览器也会直接拒绝加载。这不是靠“承诺”，而是靠浏览器策略强制执行。",
             ],

@@ -1,5 +1,5 @@
 {
-  "version": "1.6.3",
+  "version": "1.6.4",
   "updated": "2026-12-20",
   "pages": [
     "index",
@@ -214,7 +214,6 @@
       "feedback",
       "how-to-cite",
       "license",
-      "spread",
       "version"
     ],
     "about": [
@@ -249,7 +248,7 @@
       "pheidole-spp",
       "polyrhachis-dives",
       "reading",
-      "sol-enopsis-geminata",
+      "solenopsis-geminata",
       "solenopsis-invicta",
       "strumigenys-spp",
       "tapinoma-melanocephalum",
@@ -787,13 +786,8 @@
     },
     {
       "page": "cite",
-      "id": "spread",
-      "title": "七、让内容更容易被找到（给站长的建议）"
-    },
-    {
-      "page": "cite",
       "id": "feedback",
-      "title": "八、反馈与纠错"
+      "title": "七、反馈与纠错"
     },
     {
       "page": "about",
@@ -876,7 +870,7 @@
       "title": "四、编写约定"
     }
   ],
-  "search_count": 327,
+  "search_count": 326,
   "svg": [
     "ant-anatomy.svg",
     "caste-compare.svg",
@@ -918,24 +912,24 @@
   ],
   "sha": {
     "data/anatomy.csv": "9a239d6585d8bd6cefbcc1a557c51f85b92c864c9a5531980fd5bcf03d8da570",
-    "data/antplanet.com-dataset.json": "ad3f91948cf21a8073ac8e6581d07805f4fa49c2c321e1964e3b256420159fb8",
+    "data/antplanet.com-dataset.json": "6fc60e61ce391d4ec5799aa7bbcdafd540c3bce226401f11b35989e482be22d6",
     "data/behaviors.csv": "73b533e08658f4f7157b2c03ea3c8da6345ae5fe1c1d14d5de84f385443b97c3",
     "data/eco_links.csv": "fc1619b640b95c41cb8e5fed45a6e549adaf0c3d3b20a72462a6925ed0a203a3",
-    "data/faq.csv": "4d305e93ad3994a0844f1baa3ed9eaf2065f91cb106fa9422d79decd38dabddd",
-    "data/glossary.csv": "0e8877a85b5f1e48e82734bec97ba026097e1b69cc12f1b5eb4f37935d8cda45",
+    "data/faq.csv": "2b66c4b64100e33c4552a5bc80868982aa450f0a42d36e378258ce6ceedea224",
+    "data/glossary.csv": "79e1bae05809e4a52d4c4dac9bf5def54399dd7ceeb4228a21ca0007054a0775",
     "data/nest_types.csv": "dba3d2a94b2b23d7814ce8b96cb817185ec35e87d2912216413c18f89f41e334",
     "data/observe_fields.csv": "9427cfcb2c7a89af7156c58ff3ea7aa0c7ca5190c34e48a49ce3a0e5cdee2cab",
-    "data/species.csv": "784f023af32d1a25d4783363e8e11485ef64eb25dee2dd574dc91be1d476d641",
-    "data/subfamilies.csv": "eac3cf6ca73cc17738e001a1ae8515e6f92c3aed9e9811dff48a3d57a80f4ed5",
-    "data/timeline.csv": "7ba2f6eb392bbc324cb31c44616cc0b9e97017a0ab77ca38e2cddaa5e3880607",
-    "assets/js/data.js": "4e941963aa6bda103d7e50b810a6eb3bcffd6de5cf0ee5c5e6f32403498318ad",
+    "data/species.csv": "acac1263326aebe743c75e04c3bee7b7c7056e9b2ba169a634713699ba0d8a3e",
+    "data/subfamilies.csv": "75dc836500203acc201d28f58abfa88cef67b4d790d6584b2f40015c15e312a1",
+    "data/timeline.csv": "18ad98c2c1490befd7f31cff5f28b6bd16ab5b5e758c5d2b562dbf7c97a902a3",
+    "assets/js/data.js": "6442985507211e3459e1f2d5d5f6496d0df663721bc7f28259d1797fc040f9e9",
     "assets/js/site.js": "5fd9b941bda23dd00379aba962ef8694eef061a83f753c0c3d73293c42abd6f2",
     "assets/css/site.css": "3a61485e1d0f1db6bf56876640474829b8faed9c2483830a13cddb69f77b2c7a",
     "assets/img/ant-anatomy.svg": "c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97",
     "assets/img/caste-compare.svg": "1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519",
     "assets/img/compare-ant-termite.svg": "aba530d9423cb94970da9485363678c8cb4e5a9f8631f44209565935d78efa6b",
     "assets/img/ecology-web.svg": "30c74fa9a4ebaf85f01bf448a2d16e9749c20543548782e488e69357d28a0e91",
-    "assets/img/evolution-timeline.svg": "1ee440bb63ca9b049637e50499d8cd6275699bca7004bd0f1fb13e4840465682",
+    "assets/img/evolution-timeline.svg": "ad3bb2c625a7a10ca56ec3e48ef04c0514f00e761d346f3e707df6270938f00c",
     "assets/img/favicon.svg": "fbfd64fa0941c979841013d0377b8422558e3d566bf52308327138bb63eb968d",
     "assets/img/lifecycle.svg": "6fbfae224f588136c91582cdf267b4de4ca666aabf25fa734fd49ec6f08de69f",
     "assets/img/logo.svg": "05562e5798eb9b87be115a5cdfdd07d06ac54e099b8247641e85b649332d5bfb",
@@ -945,5 +939,5 @@
     "assets/img/social-structure.svg": "cb540d13e465948a837183a57f56b5eccb4c9f58f898efc8d8b84ce8c63da13b",
     "assets/img/og-cover.png": "27e20c1e4637047720c333bcb81f03aab7be3a8fb9a4da7aad010664b6f67431"
   },
-  "generated": "2026-12-20 00:14:06"
+  "generated": "2026-12-20 00:27:30"
 }

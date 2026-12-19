@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.3 → v1.6.4 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-a11y{background:var(--green-l);color:var(--green)}
+  .t-meta{background:#eef0fb;color:#4a53a8}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px}
+    table{font-size:12.5px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.3 → v1.6.4</h1>
+    <div class="sub">15 项内容事实与表述整改：化石与琥珀年代、分类学名、术语定义、观察建议与文案统一</div>
+    <div class="meta">
+      整理日期 <b>2026-12-20</b>　·　上次版本 <b>v1.6.3（2026-12-20）</b>　·
+      站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">v1.6.4</div><div class="l">当前版本</div></div>
+    <div class="card"><div class="v">15 项</div><div class="l">内容整改项</div></div>
+    <div class="card"><div class="v">7 / 23</div><div class="l">年表 / FAQ 条数</div></div>
+    <div class="card"><div class="v">63 / 25</div><div class="l">静态 / 浏览器回测</div></div>
+  </div>
+
+  <section>
+    <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
+    <table>
+      <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
+      <tbody>
+        <tr><td>版本号 <code>version</code></td><td class="old">1.6.3</td><td class="new">1.6.4</td></tr>
+        <tr><td>整理日期 <code>updated</code></td><td>2026-12-20</td><td class="new">2026-12-20（当日实际整理日）</td></tr>
+        <tr><td>SW 缓存名</td><td class="old">antplanet.com-v1-6-3</td><td class="new">antplanet.com-v1-6-4</td></tr>
+        <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
+      </tbody>
+    </table>
+    <div class="note">本次为纯内容事实与表述整改，未改样式与脚本；因涉及站点内容，按版本制度递增 <code>version</code>，<code>updated</code> 保持当日实际整理日期。</div>
+  </section>
+
+  <section>
+    <h2>二、年代与化石记录 <small><span class="tag t-fix">事实修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
+      <tbody>
+        <tr><td>① 最早蚂蚁化石年代<br>（年表 / 时间轴 SVG / timeline.csv）</td><td class="old">约 1.4 亿年前，标为「最早的蚂蚁化石」</td><td class="new">约 1.13 亿年前；文字补明「约 1.4 亿年更接近分子钟对起源的估计，不宜当作化石记录」</td></tr>
+        <tr><td>② 多米尼加琥珀年代<br>（年表 / timeline.csv）</td><td class="old">与波罗的海琥珀并列置于「约 5 千万—4 千万年前 · 始新世」</td><td class="new">波罗的海单列为始新世（约 4400 万年前）；多米尼加注明「年代较晚，较多观点归入中新世（约 2000 万—1600 万年前）」</td></tr>
+      </tbody>
+    </table>
+    <div class="note">年表文字与 SVG 均由 <code>tools/content_data.py</code> 与 <code>tools/art.py</code> 生成，改数据源后重建，年表页、时间轴插图、CSV / JSON / data.js 同步一致。</div>
+  </section>
+
+  <section>
+    <h2>三、分类学与术语定义 <small><span class="tag t-fix">事实修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
+      <tbody>
+        <tr><td>⑤ taxonomy 阶元路径</td><td class="old">蚁总科/蚁科（Formicidae）</td><td class="new">蚁总科（Formicoidea）/蚁科（Formicidae）</td></tr>
+        <tr><td>⑦ 术语「腹柄」</td><td class="old">位于胸部与腹部之间</td><td class="new">位于中躯与柄后腹之间</td></tr>
+        <tr><td>⑨ 细长蚁亚科中文名</td><td class="old">图鉴「拟猛蚁亚科（细长蚁类群）」、亚科页「细长蚁类群」</td><td class="new">全站统一为「细长蚁亚科」（图鉴、亚科页、正文、CSV 同步）</td></tr>
+        <tr><td>⑩ 术语「越冬」病句</td><td class="old">并非真正的冬眠恒温动物式睡眠</td><td class="new">并非恒温动物式的冬眠</td></tr>
+        <tr><td>⑪ 解剖页单眼</td><td class="old">头顶通常还有三个单眼（未说明品级差异）</td><td class="new">补「但很多工蚁并无单眼，单眼主要见于繁殖蚁」</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、描述统一与残留清理 <small><span class="tag t-fix">文案统一</span></small></h2>
+    <table>
+      <thead><tr><th style="width:22%">项 / 位置</th><th style="width:36%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
+      <tbody>
+        <tr><td>③ 东方行军蚁习性</td><td class="old">以大规模群体游猎著称，阶段性迁移，巢体多为临时性「活体营巢」</td><td class="new">句首补「多在地下活动」</td></tr>
+        <tr><td>④ 术语「异速生长」英文残留</td><td class="old">兵蚁头部相对躯干 disproportionately 增大</td><td class="new">兵蚁头部相对躯干不成比例地增大；并从英文白名单移除该词</td></tr>
+        <tr><td>⑥ 婚飞交配地点</td><td class="old">术语表「在空中交配」，生活史页「在空中或地表完成」</td><td class="new">术语表改为「在空中或地表交配」，两页一致</td></tr>
+        <tr><td>⑧ 蚜虫所属类群</td><td class="old">图鉴双齿多刺蚁、弓背蚁属及 species.csv 作「同翅目」</td><td class="new">统一为「半翅目」，与生态页一致</td></tr>
+        <tr><td>⑫ 翻石头观察建议</td><td class="old">图鉴「在翻起的石块下」「观察翻起的石块下方」</td><td class="new">改为「留意已被翻动的石块」，与观察页「不要翻石头」一致</td></tr>
+        <tr><td>⑬ 关于页请求表述</td><td class="old">「不发起任何网络请求」「无 CDN」</td><td class="new">正文与表格统一为「不向任何第三方发起请求」</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、细节与引用页整理 <small><span class="tag t-fix">修订</span></small></h2>
+    <table>
+      <thead><tr><th style="width:26%">项 / 位置</th><th style="width:32%">v1.6.3（旧）</th><th>v1.6.4（新）</th></tr></thead>
+      <tbody>
+        <tr><td>⑭ cite 页面向站长文字</td><td class="old">「七、让内容更容易被找到（给站长的建议）」整节；许可说明中「可替换本页与页脚许可声明文本」</td><td class="new">整节删除、该句删除；「八、反馈与纠错」顺延为「七、反馈与纠错」，目录连续</td></tr>
+        <tr><td>⑮-a FAQ 汇总数字空格</td><td class="old">比记住23个结论更有用</td><td class="new">比记住 <code>23</code> 个结论更有用（模板与校验同步加空格）</td></tr>
+        <tr><td>⑮-b 蜇 / 螫统一</td><td class="old">anatomy、faq、glossary 中「蜇人」</td><td class="new">全站统一为「螫人」</td></tr>
+        <tr><td>⑮-c 热带火蚁锚点</td><td class="old"><code>sol-enopsis-geminata</code>（多一个连字符）</td><td class="new"><code>solenopsis-geminata</code></td></tr>
+      </tbody>
+    </table>
+    <div class="note">⑮-a 为动态渲染：模板（<code>content_pages_b.py</code>）与静态校验（<code>check.py</code>）同时补空格，避免校验与渲染不一致。</div>
+  </section>
+
+  <section>
+    <h2>六、同步更新的元数据 <small><span class="tag t-meta">自动生成</span></small></h2>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
+      以下文件均由 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步：
+    </p>
+    <table>
+      <thead><tr><th style="width:34%">文件 / 对象</th><th>同步内容</th></tr></thead>
+      <tbody>
+        <tr><td>CITATION.cff</td><td>version 1.6.4、date-released 2026-12-20</td></tr>
+        <tr><td>SHA256SUMS.txt</td><td>表头版本 v1.6.4，校验和随新内容重算（27 个文件）</td></tr>
+        <tr><td>sitemap.xml</td><td>所有页面 <code>lastmod</code> → 2026-12-20</td></tr>
+        <tr><td>data/*.csv · antplanet.com-dataset.json · assets/js/data.js</td><td>版本 / 日期字段 → 1.6.4 / 2026-12-20；年表、图鉴、术语、FAQ、亚科数据随改动更新</td></tr>
+        <tr><td>assets/img/evolution-timeline.svg</td><td>首节点年代 → 约 1.13 亿年前</td></tr>
+        <tr><td>16 个页面 + 404 页</td><td>页头徽章、页脚元信息、JSON-LD、CSP 哈希全部重算</td></tr>
+        <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-4，旧缓存自动清理</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>七、验证结果 <small>构建 + 回测</small></h2>
+    <table>
+      <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>静态回测</td><td><span class="ok">63 / 63 通过</span>（登记本版对照与索引后复跑）</td></tr>
+        <tr><td>浏览器运行时回测</td><td><span class="ok">25 / 25 通过</span></td></tr>
+        <tr><td>旧值残留</td><td>蜇人、旧火蚁锚点、同翅目、disproportionately、拟猛蚁亚科、旧化石 / 琥珀年代 <span class="ok">产物中均为 0</span></td></tr>
+        <tr><td>版本同步</td><td>全站 v1.6.4 / 2026-12-20，SW 缓存名 v1-6-4，CITATION 1.6.4 <span class="ok">全部一致</span></td></tr>
+        <tr><td>远端与线上</td><td>本版尚未推送；推送后按约定核对远端 main 与线上 antplanet.com</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    昆虫蚂蚁 antplanet.com · 版本变更对照 v1.6.3 → v1.6.4 · 整理于 2026-12-20<br>
+    本站为独立、非商业的科普项目 · 内容 CC BY 4.0 · 数据 CC0 1.0
+  </footer>
+</div>
+</body>
+</html>

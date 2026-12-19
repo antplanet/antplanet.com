@@ -343,7 +343,7 @@ check("Service Worker 缓存清单覆盖全部页面", all((p + ".html") in read
 # 术语英文对照 Prose 形式）与长串标识符不会被本正则命中。
 LANG_OK = {
     "self", "none", "fetch", "globally", "canonical", "author", "title", "year", "urldate",
-    "domatium", "disproportionately", "bivouac", "gaster", "mesosoma", "quorum",
+    "domatium", "bivouac", "gaster", "mesosoma", "quorum",
 }
 latin_residue = []
 latin_re = re.compile(r'(?:[\u4e00-\u9fff\u3001-\u303f"\']\s{0,2})\b([a-z]{4,})\b(?:\s{0,2}[\u4e00-\u9fff\u3001-\u303f"\'，。；：）])')
@@ -375,7 +375,7 @@ check("中文引号体例统一（仅用弯引号“”）", not quote_bad,
 faq_n = len(ds["faq"])
 faq_html = read("faq.html")
 faq_title_ok = ("常见误解辨析：%d 个" % faq_n) in faq_html
-faq_sum_ok = ("比记住%d个结论更有用" % faq_n) in faq_html
+faq_sum_ok = ("比记住 %d 个结论更有用" % faq_n) in faq_html
 check("FAQ 标题/汇总数字与数据源一致", faq_title_ok and faq_sum_ok,
       "数据源 %d 条；标题 %s，汇总 %s" % (faq_n, "OK" if faq_title_ok else "不符", "OK" if faq_sum_ok else "不符"))
 

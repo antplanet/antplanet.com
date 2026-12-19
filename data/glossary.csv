@@ -10,7 +10,7 @@ drone,雄蚁,Male / Drone,社会,由未受精卵发育的单倍体个体，主�
 haplodiploidy,单倍二倍性,Haplodiploidy,遗传,膜翅目常见的性别决定方式：受精卵发育为二倍体雌性，未受精卵发育为单倍体雄性，会改变亲属间的遗传相关度。,kin-selection、drone
 kin-selection,亲缘选择,Kin selection,演化,解释利他行为的理论框架：帮助近亲繁殖成功，有时比自己直接繁殖更能传递共享基因，常被用于讨论真社会性的起源。,eusociality、haplodiploidy
 polymorphism,多型现象,Polymorphism,社会,同一群落内出现两种以上形态明显不同的工蚁类型，如小工蚁与头大的大工蚁，常与任务分工对应。,soldier、allometry
-allometry,异速生长,Allometry,形态,身体不同部位以不同速率生长的现象。兵蚁头部相对躯干 disproportionately 增大，就是常见的例子。,polymorphism、soldier
+allometry,异速生长,Allometry,形态,身体不同部位以不同速率生长的现象。兵蚁头部相对躯干不成比例地增大，就是常见的例子。,polymorphism、soldier
 age-polyethism,年龄分工,Age polyethism,行为,工蚁随年龄增长依次承担不同工作：年轻个体多在巢内育幼，年长个体更多外出觅食与防御。,worker、division-of-labour
 division-of-labour,分工,Division of labour,社会,群体内不同个体或品级专注于不同任务，使整体效率提高；蚂蚁的分工依靠局部信息而非中央指挥。,self-organization、age-polyethism
 self-organization,自组织,Self-organization,行为,无需个体掌握全局计划，仅靠简单局部规则与信息反馈，就能在群体层面涌现出有序路径、分工与巢体结构。,emergence、pheromone-trail
@@ -38,7 +38,7 @@ pupa,蛹,Pupa,发育,不食不动的重构阶段，成虫的触角、足与翅�
 cocoon,茧,Cocoon,发育,部分蚂蚁幼虫化蛹前吐丝结成的保护外壳；常被误称为“蚁卵”，是观察中最常见的误认对象。,pupa、brood
 brood,幼体（卵幼蛹合称）,Brood,发育,巢内卵、幼虫与蛹的统称。工蚁会按温湿度变化不断把它们搬运到最合适的巢室。,brood-care、larva
 brood-care,育幼行为,Brood care,行为,工蚁对卵、幼虫、蛹进行的喂食、舔洗、搬运与保护，是真社会性的核心判据之一。,eusociality、brood
-nuptial-flight,婚飞,Nuptial flight,繁殖,有翅雌蚁与雄蚁在特定天气条件下集中离巢、在空中交配的过程，常由温湿度与降雨触发并跨巢同步。,alate、dealate、spermatheca
+nuptial-flight,婚飞,Nuptial flight,繁殖,有翅雌蚁与雄蚁在特定天气条件下集中离巢、在空中或地表交配的过程，常由温湿度与降雨触发并跨巢同步。,alate、dealate、spermatheca
 alate,有翅繁殖蚁,Alate,繁殖,尚未交配、具两对翅的雌蚁或雄蚁，常被俗称为“大水蚁/飞蚁”；只在繁殖季短暂出现。,nuptial-flight、termite
 dealate,脱翅雌蚁,Dealate queen,繁殖,交配后自行脱落翅膀、开始寻找巢址并建立新群的雌蚁，脱翅是其转入地栖生活的可见标志。,nuptial-flight、claustral
 spermatheca,受精囊,Spermatheca,形态,雌蚁体内储存精子的器官，一次婚飞获得的精子可支撑其后数年产卵，无需再次交配。,queen、nuptial-flight
@@ -50,7 +50,7 @@ polygyny,多后制,Polygyny,社会,一个群落中同时存在多只生殖蚁后
 polydomy,多巢制,Polydomy,社会,同一群落分散居住在多个彼此连通的巢位中，通过工蚁与物资往来维持统一。,supercolony、budding
 supercolony,超级群落,Supercolony,社会,由大量互通巢位构成、内部缺乏明显攻击边界的庞大社会单元，在入侵地可覆盖很大范围。,polydomy、unicoloniality
 unicoloniality,无界群落性,Unicoloniality,社会,不同巢位个体互不排斥、可自由混合的状态，常被用来解释某些入侵蚂蚁的种群扩张优势。,supercolony、nestmate-recognition
-petiole,腹柄,Petiole,形态,位于胸部与腹部之间的一节或两节细小连接段，形成俗称的“细腰”，使腹部活动灵活，也是蚂蚁的重要辨识特征。,gaster、mesosoma、waist
+petiole,腹柄,Petiole,形态,位于中躯与柄后腹之间的一节或两节细小连接段，形成俗称的“细腰”，使腹部活动灵活，也是蚂蚁的重要辨识特征。,gaster、mesosoma、waist
 gaster,柄后腹,Gaster,形态,腹柄之后明显膨大的腹部部分，容纳主要消化与生殖器官，螫针或酸腺开口也位于其末端附近。,petiole、sting
 mesosoma,中躯（胸+并胸腹节）,Mesosoma,形态,蚂蚁的“胸部”实际由胸节与并入的腹部第一节（并胸腹节）愈合而成，形态学上更准确的称呼是中躯。,propodeum、petiole
 propodeum,并胸腹节,Propodeum,形态,原本属于腹部第一节、在细腰类昆虫中与胸部愈合的部分；其形态常用于分类鉴定。,mesosoma、metapleural-gland
@@ -92,7 +92,7 @@ dulosis,蓄奴（掳掠行为）,Dulosis,生态,某些蚂蚁掠夺他种蚁巢�
 gamergate,生殖工蚁,Gamergate,社会,少数类群中保留交配与产卵能力的工蚁；在缺乏典型蚁后的群落里承担生殖职能。,queen、worker
 trophic-egg,营养卵,Trophic egg,社会,不发育、专供取食的卵，常由工蚁产出用于喂养蚁后或幼体，是巢内营养再分配的方式之一。,trophallaxis、worker
 diapause,滞育,Diapause,生理,由环境信号诱发、发育与代谢主动减缓的休眠状态，帮助温带蚂蚁以幼虫或成虫状态越冬。,overwintering
-overwintering,越冬,Overwintering,生理,温带类群在低温期聚集于深层巢室、降低活动并依靠储备度过的季节性策略；并非真正的冬眠恒温动物式睡眠。,diapause、thermoregulation
+overwintering,越冬,Overwintering,生理,温带类群在低温期聚集于深层巢室、降低活动并依靠储备度过的季节性策略；并非恒温动物式的冬眠。,diapause、thermoregulation
 ecosystem-service,生态系统服务,Ecosystem service,生态,蚂蚁通过翻动土壤、传播种子、捕食害虫与分解有机残体等过程，对人类与自然系统产生的惠益。,bioturbation、biological-control
 bioturbation,生物扰动,Bioturbation,生态,筑巢与挖掘把深层土壤搬到地表、改变土壤孔隙与养分分布的过程，常影响土壤结构与微生境。,ecosystem-service、nest-architecture
 biological-control,生物防治,Biological control,应用,利用捕食性蚂蚁等天敌抑制农业害虫的做法，历史上有悠久实践，但需评估对本地生态的影响。,ecosystem-service、invasive-species
@@ -109,7 +109,7 @@ ethics,观察伦理,Observation ethics,研究,以不干扰、不破坏、不异�
 data-dictionary,字段字典,Data dictionary,数据,说明数据集中每个字段名称、类型、取值范围与单位的文件，便于他人准确理解与复用数据。,dataset、checksum
 dataset,数据集,Dataset,数据,按统一结构整理、可机器读取的记录集合。本站提供 JSON 与 CSV 两种格式，并附版本号与校验和。,data-dictionary、checksum
 checksum,校验和,Checksum,数据,由文件内容计算出的短指纹（如 SHA-256），用于验证下载文件未被改动，方便引用者标明所依据的具体版本。,dataset、data-dictionary
-stingless,无螫针类群,Stingless groups,辨析,部分蚂蚁（如许多蚁亚科成员）螫针退化，改以蚁酸喷射或撕咬防御；因此“所有蚂蚁都蜇人”并不成立。,formic-acid、sting
+stingless,无螫针类群,Stingless groups,辨析,部分蚂蚁（如许多蚁亚科成员）螫针退化，改以蚁酸喷射或撕咬防御；因此“所有蚂蚁都螫人”并不成立。,formic-acid、sting
 colony,群落（蚁群）,Colony,社会,由同一巢或一组互通巢位中的个体组成、共享育幼与资源的功能单位，常被视为一个“超个体”。,superorganism、eusociality
 superorganism,超个体,Superorganism,演化,把整个蚁群类比为一个生物体的视角：品级类似器官、个体类似细胞，生殖与营养功能在群体层面分工。,colony、eusociality
 nomadic,游猎（行军）生活型,Nomadic / Army-ant lifestyle,生态,不筑永久巢、以周期性大规模迁移与集体捕猎为特征的生活方式，多见于行军蚁类群。,bivouac、dorylus-orientalis
