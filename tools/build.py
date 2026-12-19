@@ -477,6 +477,21 @@ def nav_html(slug):
     return "".join(out)
 
 
+def noscript_nav_html(slug):
+    """禁用 JS 时的静态导航：移动端 .top-nav 依赖脚本展开，此块保证无脚本仍可导航。"""
+    groups = []
+    for g in CD.NAV:
+        links = []
+        for s, t in g["items"]:
+            cur = ' aria-current="page"' if s == slug else ""
+            links.append('<a href="%s.html"%s>%s</a>' % (s, cur, html.escape(t)))
+        groups.append('<div class="ns-group"><b>%s</b><div class="ns-links">%s</div></div>'
+                      % (html.escape(g["group"]), "".join(links)))
+    return ('<noscript><nav class="ns-nav" aria-label="无脚本导航"><div class="wrap">'
+            '<b class="ns-title">JavaScript 未启用，可通过以下链接浏览全站：</b>%s'
+            '</div></nav></noscript>' % "".join(groups))
+
+
 def toc_html(sections):
     if not sections:
         return ""
@@ -594,6 +609,7 @@ def shell(slug, page, body, sections, extra_head=""):
  </div>
 </header>
 %s
+%s
 <footer class="site-foot"><div class="wrap">
  <div class="foot-bottom">
   <span>© %s antplanet.com · 版本 v%s　·　内容 %s　·　数据 %s</span>
@@ -612,7 +628,7 @@ def shell(slug, page, body, sections, extra_head=""):
 """ % (html.escape(title), html.escape(page["desc"]), html.escape(page["keywords"]),
        canonical, csp, html.escape(title), html.escape(page["desc"]), canonical, ogimg,
        html.escape(title), html.escape(page["desc"]), ld, extra_head,
-       slug, html.escape(page["title"]), nav_html(slug), main_block,
+       slug, html.escape(page["title"]), nav_html(slug), noscript_nav_html(slug), main_block,
        UPDATED[:4], VERSION,
        SITE["license"], SITE["data_license"])
 
@@ -622,9 +638,11 @@ def shell(slug, page, body, sections, extra_head=""):
 # ===========================================================================
 print("[3/7] 生成内容页 …")
 CUR_PAGE = ""
-for slug in ORDER:
-    if slug in ("index", "species", "glossary"):
-        continue
+
+
+def build_content_page(slug):
+    """构建一个常规内容页。供首轮生成与 cite 页哈希回填复用。"""
+    global CUR_PAGE
     CUR_PAGE = slug
     p = PAGES[slug]
     head = ('<div class="page-head"><h1>%s</h1><p class="lead">%s</p><div class="meta-row">'
@@ -635,6 +653,12 @@ for slug in ORDER:
     body = head + "".join(render_section(s, slug) for s in p["sections"])
     body = body.replace("{{VER}}", "v" + VERSION)
     w(os.path.join(ROOT, slug + ".html"), shell(slug, p, body, p["sections"]))
+
+
+for slug in ORDER:
+    if slug in ("index", "species", "glossary"):
+        continue
+    build_content_page(slug)
 
 # ===========================================================================
 # 6. 数据驱动页：图鉴 / 术语表
@@ -769,6 +793,11 @@ w(os.path.join(JS, "data.js"),
                               ensure_ascii=False, separators=(",", ":")) + ";\n")
 SHA_MAP["assets/js/data.js"] = sha256(os.path.join(JS, "data.js"))
 SHA_ROWS = [(p, h if p != "assets/js/data.js" else SHA_MAP[p]) for p, h in SHA_ROWS]
+
+# data.js 的最终内容到此处才确定，其 SHA-256 也在此刻固定。
+# cite 页数据集表展示该哈希，而它在第 5 步已用旧哈希生成过，
+# 故用最终哈希重建一次，确保页面展示值与 SHA256SUMS.txt 一致。
+build_content_page("cite")
 
 # ===========================================================================
 # 7. 首页
@@ -909,11 +938,12 @@ w(os.path.join(ROOT, "CITATION.cff"), cff)
 # 404
 notfound = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>页面未找到 · 昆虫蚂蚁</title>
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="%s"><link rel="icon" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/site.css"></head><body><div class="wrap nf-wrap">
 <img src="assets/img/logo.svg" alt="" class="nf-logo">
 <h1 class="nf-title">这条路线没有信息素</h1><p class="lead nf-lead">页面不存在或已移动。你可以从首页重新出发，
-或用全站搜索定位条目。</p>
+或从下方的站点地图查找需要的条目。</p>
 <div class="hero-cta nf-cta"><a class="btn" href="index.html">回到首页</a>
 <a class="btn ghost" href="sitemap.xml">站点地图</a></div></div></body></html>""" % CSP
 w(os.path.join(ROOT, "404.html"), notfound)

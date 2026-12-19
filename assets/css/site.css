@@ -17,6 +17,7 @@
   --accent: #b85c15;
   --accent-2: #d98325;
   --accent-pale: #fae7cc;
+  --on-accent: #fff;
   --green: #55702c;
   --green-pale: #e8efd9;
   --blue: #38636e;
@@ -43,6 +44,7 @@ html[data-theme="dark"] {
   --accent: #ed9a4a;
   --accent-2: #f2b56e;
   --accent-pale: #3d2c19;
+  --on-accent: #241f17;
   --green: #a7c46f;
   --green-pale: #2c351f;
   --blue: #8bc0cc;
@@ -95,9 +97,9 @@ html[data-theme="dark"] strong { color: var(--ink); }
 /* ---------- 跳转链接 ---------- */
 .skip {
   position: absolute; left: 12px; top: -80px; z-index: 200;
-  background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); padding: 10px 18px; border-radius: 8px;
 }
-.skip:focus { top: 12px; color: #fff; }
+.skip:focus { top: 12px; color: var(--on-accent); }
 
 /* ---------- 页头 ---------- */
 .site-head {
@@ -146,6 +148,14 @@ html[data-theme="dark"] strong { color: var(--ink); }
 html[data-theme="dark"] .icon-btn .i-moon { display: none; }
 html[data-theme="dark"] .icon-btn .i-sun { display: inline; }
 .menu-toggle { display: none; }
+/* 禁用 JS 时的静态导航：noscript 内容仅在无 JS 时渲染，移动端显示 */
+.ns-nav { display: none; }
+.ns-title { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.ns-group { margin-bottom: 10px; }
+.ns-group > b { display: block; font-size: 12px; color: var(--accent); margin-bottom: 5px; }
+.ns-links { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.ns-links a { display: inline-block; font-size: 12.5px; padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); background: var(--paper); text-decoration: none; }
+@media (max-width: 900px) { .ns-nav { display: block; padding: 14px 0; background: var(--bg-soft); border-bottom: 1px solid var(--line); } }
 
 /* ---------- 布局 ---------- */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
@@ -269,6 +279,22 @@ td code { white-space: normal; }
 .nf-lead { margin: 0 auto 24px; }
 .nf-cta { justify-content: center; }
 
+/* 404 页不加载主题脚本：系统深色时让无 data-theme 属性的页面跟随深色 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #191610; --bg-soft: #221d15; --paper: #241f17;
+    --ink: #f2e9d8; --ink-2: #ddd0b8; --muted: #a89a80;
+    --line: #3a3225; --line-2: #4d4231;
+    --accent: #ed9a4a; --accent-2: #f2b56e; --accent-pale: #3d2c19;
+    --on-accent: #241f17;
+    --green: #a7c46f; --green-pale: #2c351f;
+    --blue: #8bc0cc; --blue-pale: #20343a; --danger: #e08a70;
+    --shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 12px 32px rgba(0, 0, 0, .25);
+    --shadow-lg: 0 8px 20px rgba(0, 0, 0, .3), 0 24px 60px rgba(0, 0, 0, .4);
+  }
+}
+
 .filterbar {
   display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
@@ -286,7 +312,7 @@ td code { white-space: normal; }
   border: 1px solid var(--line-2); background: var(--bg); color: var(--ink-2);
 }
 .filter-chip:hover { border-color: var(--accent); }
-.filter-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.filter-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 /* 图鉴卡片 */
 .species-card { border-left: 4px solid var(--accent); }
@@ -329,7 +355,7 @@ html[data-theme="dark"] .tag.warn { background: #43261e; }
 .cite-out { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 9px; padding: 14px; font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; word-break: break-word; line-height: 1.7; min-height: 70px; }
 .btn {
   display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 14px; font-weight: 600;
-  padding: 9px 18px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer;
+  padding: 9px 18px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer;
 }
 .btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
 .btn.ghost { background: var(--paper); color: var(--accent); }

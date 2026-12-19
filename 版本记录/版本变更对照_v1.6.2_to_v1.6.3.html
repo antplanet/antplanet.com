@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.2 → v1.6.3 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-a11y{background:var(--green-l);color:var(--green)}
+  .t-meta{background:#eef0fb;color:#4a53a8}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px}
+    table{font-size:12.5px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.2 → v1.6.3</h1>
+    <div class="sub">修复引用页校验和显示、提升深色模式按钮对比度、补无脚本导航、让 404 页跟随系统深色并修正失实措辞</div>
+    <div class="meta">
+      整理日期 <b>2026-12-20</b>　·　上次版本 <b>v1.6.2（2026-12-19）</b>　·　
+      站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">v1.6.3</div><div class="l">当前版本</div></div>
+    <div class="card"><div class="v">4 项</div><div class="l">复检整改项</div></div>
+    <div class="card"><div class="v">7.26:1</div><div class="l">深色按钮对比度</div></div>
+    <div class="card"><div class="v">63 / 25</div><div class="l">静态 / 浏览器回测</div></div>
+  </div>
+
+  <section>
+    <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
+    <table>
+      <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.2（旧）</th><th>v1.6.3（新）</th></tr></thead>
+      <tbody>
+        <tr><td>版本号 <code>version</code></td><td class="old">1.6.2</td><td class="new">1.6.3</td></tr>
+        <tr><td>整理日期 <code>updated</code></td><td class="old">2026-12-19</td><td class="new">2026-12-20（当日实际整理日）</td></tr>
+        <tr><td>SW 缓存名</td><td class="old">antplanet.com-v1-6-2</td><td class="new">antplanet.com-v1-6-3</td></tr>
+        <tr><td>JS 版本兜底值</td><td class="old">1.6.2</td><td class="new">1.6.3</td></tr>
+        <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>二、引用页校验和显示 <small><span class="tag t-fix">修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:26%">对象</th><th style="width:34%">v1.6.2（旧）</th><th>v1.6.3（新）</th></tr></thead>
+      <tbody>
+        <tr><td>cite.html 中 <code>assets/js/data.js</code> 的 SHA-256</td><td class="old">0311a6269fd03c3d…（构建中途的旧哈希）</td><td class="new">与实际文件、SHA256SUMS.txt 三方一致</td></tr>
+        <tr><td>根因</td><td colspan="2"><code>tools/build.py</code> 在生成 cite 页之后才重写 <code>data.js</code>（补 species/glossary 章节索引），页面展示的是重写前的哈希</td></tr>
+        <tr><td>处理方式</td><td>无回填</td><td class="new">抽出 <code>build_content_page()</code> 复用；data.js 最终写入、哈希更新后再重建一次 cite 页回填哈希</td></tr>
+      </tbody>
+    </table>
+    <div class="note">因搜索索引依赖后续步骤才补齐，简单提前写入顺序不可行，故采用复检清单认可的「重写后回填哈希」方案。实测 cite 页、校验和清单、文件实际值三者一致。</div>
+  </section>
+
+  <section>
+    <h2>三、深色模式按钮对比度 <small><span class="tag t-a11y">无障碍</span></small></h2>
+    <table>
+      <thead><tr><th style="width:26%">场景</th><th style="width:34%">v1.6.2（旧）</th><th>v1.6.3（新）</th></tr></thead>
+      <tbody>
+        <tr><td>深色模式主按钮 / 选中筛选按钮</td><td class="old">白字配 #ed9a4a = 2.25:1（低于 AA 4.5:1）</td><td class="new">深色字 #241f17 配 #ed9a4a = 7.26:1（通过 AA）</td></tr>
+        <tr><td>深色模式 hover 态</td><td class="old">白字配 #f2b56e = 1.81:1</td><td class="new">深色字配 #f2b56e = 9.05:1</td></tr>
+        <tr><td>浅色模式</td><td>白字配 #b85c15 = 4.59:1（已达标）</td><td>保持不变，仍为白字</td></tr>
+        <tr><td>实现方式</td><td class="old">按钮文字色写死 <code>#fff</code></td><td class="new">新增变量 <code>--on-accent</code>：浅色 #fff / 深色 #241f17，按钮、跳转链接、选中筛选统一引用</td></tr>
+      </tbody>
+    </table>
+    <div class="note">对比度按 WCAG 相对亮度公式逐项计算核验，改动只作用于强调色背景上的文字，不影响其他配色与浅色模式。</div>
+  </section>
+
+  <section>
+    <h2>四、无脚本导航与 404 页 <small><span class="tag t-fix">修正</span> <span class="tag t-a11y">无障碍</span></small></h2>
+    <table>
+      <thead><tr><th style="width:24%">位置</th><th style="width:36%">v1.6.2（旧）</th><th>v1.6.3（新）</th></tr></thead>
+      <tbody>
+        <tr><td>手机端禁用 JS</td><td class="old">顶部导航默认隐藏，须靠脚本加 <code>.open</code> 才展开，无脚本时无法导航</td><td class="new">新增 <code>&lt;noscript&gt;</code> 静态导航，按分组列出全部页面链接，移动端无脚本时显示</td></tr>
+        <tr><td>404 页深色模式</td><td class="old">不加载主题脚本，始终浅色</td><td class="new">纯 CSS 媒体查询让无 <code>data-theme</code> 属性的页面跟随系统深色，同时加 <code>color-scheme</code> 声明</td></tr>
+        <tr><td>404 页措辞</td><td class="old">「或用全站搜索定位条目」——但该页无搜索框</td><td class="new">改为「或从下方的站点地图查找需要的条目」，与页面按钮一致</td></tr>
+      </tbody>
+    </table>
+    <div class="note">404 是独立静态页，采用纯 CSS 跟随系统深色而非引入主题脚本，保持无脚本可用的同时不增加脚本依赖与 CSP 复杂度。</div>
+  </section>
+
+  <section>
+    <h2>五、同步更新的元数据 <small><span class="tag t-meta">自动生成</span></small></h2>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
+      以下文件均由构建脚本 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步：
+    </p>
+    <table>
+      <thead><tr><th style="width:34%">文件 / 对象</th><th>同步内容</th></tr></thead>
+      <tbody>
+        <tr><td>CITATION.cff</td><td>version 1.6.3、date-released 2026-12-20</td></tr>
+        <tr><td>SHA256SUMS.txt</td><td>表头版本 v1.6.3，校验和随新内容重算</td></tr>
+        <tr><td>sitemap.xml</td><td>所有页面 <code>lastmod</code> → 2026-12-20</td></tr>
+        <tr><td>data/antplanet.com-dataset.json · assets/js/data.js</td><td>版本号与发布日期字段 → 1.6.3 / 2026-12-20</td></tr>
+        <tr><td>16 个页面 + 404 页</td><td>页头徽章、页脚元信息、JSON-LD、CSP 哈希全部重算；页面新增 noscript 导航块</td></tr>
+        <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-3，旧缓存自动清理</td></tr>
+        <tr><td>assets/js/site.js</td><td>版本兜底值同步为 1.6.3</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>六、验证结果 <small>构建 + 回测 + 线上</small></h2>
+    <table>
+      <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>静态回测</td><td><span class="ok">63 / 63 通过</span></td></tr>
+        <tr><td>浏览器运行时回测</td><td><span class="ok">25 / 25 通过</span></td></tr>
+        <tr><td>哈希一致性</td><td>cite 页 = SHA256SUMS.txt = 实际文件 <span class="ok">三方一致</span></td></tr>
+        <tr><td>对比度</td><td>深色主按钮 / 选中筛选 7.26:1、hover 9.05:1，浅色 4.59:1 <span class="ok">全部达标</span></td></tr>
+        <tr><td>版本同步</td><td>全站 v1.6.3 / 2026-12-20，SW 缓存名 v1-6-3，CITATION 1.6.3 <span class="ok">全部一致</span></td></tr>
+        <tr><td>远端与线上</td><td>推送后核对 main 与本地一致；线上 antplanet.com 核验版本、对照文档、HTTPS 与 404 生效</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    昆虫蚂蚁 antplanet.com · 版本变更对照 v1.6.2 → v1.6.3 · 整理于 2026-12-20<br>
+    本站为独立、非商业的科普项目 · 内容 CC BY 4.0 · 数据 CC0 1.0
+  </footer>
+</div>
+</body>
+</html>
