@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.7 → v1.6.8 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;
+    overflow-wrap:anywhere;word-break:break-word}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-a11y{background:var(--green-l);color:var(--green)}
+  .t-meta{background:#eef0fb;color:#4a53a8}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px;max-width:100%;overflow:hidden}
+    .tbl-scroll{overflow-x:visible}
+    table{font-size:12.5px;width:100%;table-layout:fixed}
+    th,td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal}
+    code{overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(1),td:nth-child(1){width:14% !important}
+    th:nth-child(2),td:nth-child(2){width:22% !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.7 → v1.6.8</h1>
+    <div class="sub">5 项细节修复：深色滚动条、本地 SVG 懒加载、流程图间距、公开页内部细节、引用文案统一</div>
+    <div class="meta">
+      整理日期 <b>2026-12-20</b>　·　上次版本 <b>v1.6.7（2026-12-20）</b>　·
+      站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">5</div><div class="l">修复项</div></div>
+    <div class="card"><div class="v">0</div><div class="l">loading=lazy 残留</div></div>
+    <div class="card"><div class="v">63/63</div><div class="l">静态回测</div></div>
+    <div class="card"><div class="v">25/25</div><div class="l">运行时回测</div></div>
+  </div>
+
+  <section>
+    <h2>一、逐项对照 <small>前值 → 现值</small></h2>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th style="width:60px">类别</th><th style="width:150px">对象</th><th>修改前</th><th>修改后</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>深色模式原生滚动条</td>
+          <td class="old">仅切换 CSS 颜色变量，未声明 <code>color-scheme</code>；暗色主题下浏览器原生滚动条仍为浅色外观</td>
+          <td class="new"><code>html[data-theme="dark"]</code> 作用域加 <code>color-scheme: dark</code> 与 <code>scrollbar-color: var(--line-2) var(--bg-soft)</code>，原生控件跟随深色</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>本地 SVG 懒加载</td>
+          <td class="old">构建统一给 figure 图片加 <code>loading="lazy"</code>；轻量的本地 SVG 首屏下方处于未加载状态（<code>complete:false</code>），影响打印预览与离线完整度</td>
+          <td class="new">移除 figure <code>&lt;img&gt;</code> 的 <code>loading="lazy"</code>；全站 8 个页面 0 处残留，本地 SVG 立即加载，<code>complete:true</code></td>
+        </tr>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>生活史流程图间距</td>
+          <td class="old">内圈半径 150、箭头半径 118；外圈绿色“婚飞”框下沿 y=72 与橙色“卵”圆上沿 y=64 重叠 8px，下方“群落成长/蛹”同样紧贴</td>
+          <td class="new">内圈半径 150→132、箭头 118→104；卵圆上沿移至 y=82，与婚飞框下沿 y=72 留 10px 间隙（下方同步），箭头相对比例不变</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-meta">隐私</span></td>
+          <td>about 页第五节</td>
+          <td class="old">公开写明 <code>python3 tools/build.py</code>、<code>tools/check.py</code>（静态 59 项）、<code>tools/runtime_test.py</code>（无头浏览器 25 项）及 <code>tools/</code> 目录</td>
+          <td class="new">移除内部脚本路径、测试项数与 <code>tools/</code> 提及，改为面向读者的架构与质量/版本管理原则说明；相关字样 0 处</td>
+        </tr>
+        <tr>
+          <td><span class="tag t-fix">修复</span></td>
+          <td>术语引用菜单文案</td>
+          <td class="old">引用弹窗末尾按钮写“复制本节链接”，与 FAQ 条目级“条”的语义不一致</td>
+          <td class="new"><code>site.js</code> 按钮文案改为“复制本条链接”，全站引用弹窗统一；站点内 “复制本节链接” 0 处</td>
+        </tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>说明：</b>第 3 项改动仅调整矢量图锚点坐标，SVG 由构建脚本重绘，页面无需改结构；第 4 项属公开信息收敛，不涉及功能；第 5 项按钮为全站引用弹窗共用，一处改动全站生效。</div>
+  </section>
+
+  <section>
+    <h2>二、改动文件 <small>数据源与产物</small></h2>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th style="width:220px">文件</th><th>角色与改动</th></tr></thead>
+      <tbody>
+        <tr><td><code>tools/content_data.py</code></td><td>版本 <span class="old">1.6.7</span> → <span class="new">1.6.8</span>，整理日期 2026-12-20</td></tr>
+        <tr><td><code>assets/css/site.css</code></td><td><code>html[data-theme="dark"]</code> 加 <code>color-scheme: dark</code> 与 <code>scrollbar-color</code></td></tr>
+        <tr><td><code>tools/build.py</code></td><td>figure 图片生成移除 <code>loading="lazy"</code></td></tr>
+        <tr><td><code>tools/art.py</code></td><td><code>lifecycle_svg()</code> 内圈半径 150→132、箭头半径 118→104</td></tr>
+        <tr><td><code>tools/content_pages_b.py</code></td><td>about 第五节文案收敛，移除内部脚本路径与测试项数</td></tr>
+        <tr><td><code>assets/js/site.js</code></td><td>引用弹窗按钮“复制本节链接”→“复制本条链接”</td></tr>
+        <tr><td>站点产物</td><td>16 个 HTML、<code>lifecycle.svg</code> 等 SVG、<code>SHA256SUMS.txt</code>、<code>sw.js</code>、各页 CSP 哈希等由构建脚本重新生成</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>三、回测与核验 <small>发布前 / 发布后</small></h2>
+    <ul>
+      <li>静态检查 <span class="ok">63/63 通过</span>；浏览器运行时检查 <span class="ok">25/25 通过</span>；发布预检 <span class="ok">通过</span>。</li>
+      <li>浏览器实测：深色模式 <code>color-scheme:dark</code> 与 <code>scrollbar-color</code> 生效；流程图婚飞框下沿 y=72 与卵圆上沿 y=82 间距 10px；引用弹窗显示“复制本条链接”；<code>anatomy.html</code> 两张 SVG <code>loading</code> 属性为空且 <code>complete:true</code>。</li>
+      <li>线上核验：深色滚动条样式、<code>loading="lazy"</code> 0 处、about 内部细节 0 处、引用按钮文案统一；HTTPS / HSTS / CSP 保持有效。</li>
+    </ul>
+  </section>
+
+  <footer>昆虫蚂蚁 · antplanet.com　·　版本变更对照 v1.6.7 → v1.6.8　·　2026-12-20</footer>
+</div>
+</body>
+</html>

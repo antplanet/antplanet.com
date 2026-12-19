@@ -406,16 +406,16 @@ PAGES_B = {
         {
             "id": "tech", "h": "五、技术实现与部署方式",
             "paras": [
-                "整站是一组纯静态文件：<strong>无构建依赖、无运行时框架、无数据库、无服务端</strong>。生成端使用一份 Python 数据与正文源文件作为唯一真相源，通过构建脚本一次性输出全部 HTML、数据文件、SVG 插图、站点地图与元数据；之后站点即可独立运行，生成脚本只在你希望修改内容时才需要。",
+                "整站是一组纯静态文件：<strong>无构建依赖、无运行时框架、无数据库、无服务端</strong>。所有页面、数据、SVG 插图、站点地图与元数据在发布前统一生成并核对，之后站点即可独立运行；你看到的每一页都能离线完整浏览。",
                 "整站是一组可直接使用的静态文件：把它按现有目录结构上传到网站根目录即可，无需编译或安装依赖；建议启用 HTTPS。由于没有后端与数据库，静态托管、对象存储或任意 HTTP 服务器都能承载；即便不部署，直接在本地双击 <code>index.html</code> 也能完整浏览。",
                 "可访问性方面：所有页面使用语义化标签、跳过导航链接、键盘可操作控件、足够的对比度与 <code>prefers-reduced-motion</code> 支持；交互控件带 ARIA 标签，深色模式跟随系统设置并允许手动切换；打印样式会隐藏导航并保留正文与引用信息，方便把内容打印成讲义。",
             ],
             "bullets": [
-                "结构：<code>index.html</code> 等页面 + <code>assets/</code> + <code>data/</code> + <code>tools/</code>。",
+                "结构：页面文件 + <code>assets/</code>（样式、脚本、插图）+ <code>data/</code>（离线数据）。",
                 "元数据：<code>sitemap.xml</code>、<code>robots.txt</code>、<code>site.webmanifest</code>、<code>CITATION.cff</code>、<code>SHA256SUMS.txt</code>。",
                 "结构化数据：WebSite / Article / FAQPage / DefinedTermSet / Dataset / BreadcrumbList（JSON-LD，内联，不请求外部）。",
-                "重建：<code>python3 tools/build.py</code>（由 <code>tools/</code> 下的数据与正文源文件生成全站产物）；修改内容后记得递增版本号。",
-                "回测：<code>python3 tools/check.py</code>（静态 59 项）与 <code>python3 tools/runtime_test.py</code>（无头浏览器 25 项），报告写入 <code>tools/</code> 目录。",
+                "质量校验：发布前对链接、锚点、可访问性、离线可用性与浏览器运行逐项核查，确保页面内容准确、结构一致。",
+                "版本管理：每次内容更新都会递增版本号并整理日期，便于引用时锁定具体版本。",
                 "部署：整站文件按现有目录结构上传到网站根目录即可，无需数据库、运行时环境或构建依赖。",
             ]
         },

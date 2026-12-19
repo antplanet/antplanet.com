@@ -316,13 +316,13 @@ def lifecycle_svg():
             _label(30, 38, "个体发育内圈 × 群落建立外圈", 20, p['ink'], weight="700"),
             _label(30, 62, "完全变态四阶段与婚飞—建群流程的概括关系，非等比例", 13, p['muted'])]
     cx, cy = 480, 268
-    body.append(f'<circle cx="{cx}" cy="{cy}" r="150" fill="none" stroke="{p["line"]}" stroke-width="2" stroke-dasharray="5 6"/>')
+    body.append(f'<circle cx="{cx}" cy="{cy}" r="132" fill="none" stroke="{p["line"]}" stroke-width="2" stroke-dasharray="5 6"/>')
     body.append(f'<circle cx="{cx}" cy="{cy}" r="222" fill="none" stroke="{p["green_pale"]}" stroke-width="2"/>')
     stages = [
-        (cx, cy - 150, "卵", "极小 · 常难以单粒分辨", p['amber_pale']),
-        (cx + 150, cy, "幼虫", "无足蛆状 · 全依赖工蚁喂食", p['amber_pale']),
-        (cx, cy + 150, "蛹", "裸蛹或茧 · 常被误称蚁卵", p['amber_pale']),
-        (cx - 150, cy, "成虫", "体壁硬化后承担巢内任务", p['amber_pale']),
+        (cx, cy - 132, "卵", "极小 · 常难以单粒分辨", p['amber_pale']),
+        (cx + 132, cy, "幼虫", "无足蛆状 · 全依赖工蚁喂食", p['amber_pale']),
+        (cx, cy + 132, "蛹", "裸蛹或茧 · 常被误称蚁卵", p['amber_pale']),
+        (cx - 132, cy, "成虫", "体壁硬化后承担巢内任务", p['amber_pale']),
     ]
     for x, y, t, d, col in stages:
         body.append(f'<circle cx="{x}" cy="{y}" r="54" fill="{col}" stroke="{p["amber"]}" stroke-width="2.5"/>')
@@ -332,7 +332,7 @@ def lifecycle_svg():
     for a in range(4):
         import math
         ang = math.radians(-90 + a * 90 + 45)
-        x1, y1 = cx + 118 * math.cos(ang), cy + 118 * math.sin(ang)
+        x1, y1 = cx + 104 * math.cos(ang), cy + 104 * math.sin(ang)
         body.append(f'<circle cx="{x1:.0f}" cy="{y1:.0f}" r="10" fill="{p["amber"]}"/>')
         body.append(f'<path d="M{x1-4:.0f} {y1:.0f} l8 0 m-4 -4 l4 4 l-4 4" stroke="{p["paper"]}" stroke-width="2" fill="none"/>')
     # 外圈流程

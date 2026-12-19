@@ -445,7 +445,7 @@ def render_section(sec, slug):
     for p in sec.get("paras", []):
         out.append("<p>%s</p>" % p)
     if sec.get("figure"):
-        out.append('<figure class="figure"><img src="assets/img/%s" alt="%s" loading="lazy">'
+        out.append('<figure class="figure"><img src="assets/img/%s" alt="%s">'
                    '<figcaption>%s · <a href="assets/img/%s" download>下载 SVG 矢量图</a></figcaption></figure>'
                    % (sec["figure"], html.escape(sec.get("figure_alt", "")),
                       html.escape(sec.get("figure_cap", "")), sec["figure"]))

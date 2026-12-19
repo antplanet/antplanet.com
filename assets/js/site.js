@@ -11,7 +11,7 @@
   var D = window.AP || {};
   var SITE = D.site || {};
   var DOMAIN = SITE.domain || "https://antplanet.com";
-  var VERSION = SITE.version || "1.6.7";
+  var VERSION = SITE.version || "1.6.8";
   var NAME = SITE.name || "昆虫蚂蚁";
   var UPDATED = SITE.updated || "2026-12-20";
   var PAGE = document.body.getAttribute("data-page") || "index";
@@ -137,7 +137,7 @@
         m._for = btn;
         m.innerHTML = FORMATS.map(function (f) {
           return '<button type="button" data-fmt="' + f + '">' + FORMAT_LABEL[f] + "</button>";
-        }).join("") + '<button type="button" data-fmt="link">复制本节链接</button>';
+        }).join("") + '<button type="button" data-fmt="link">复制本条链接</button>';
         document.body.appendChild(m);
         var r = btn.getBoundingClientRect();
         var left = Math.min(r.left, window.innerWidth - 185);

@@ -1,5 +1,5 @@
 {
-  "version": "1.6.7",
+  "version": "1.6.8",
   "updated": "2026-12-20",
   "pages": [
     "index",
@@ -912,7 +912,7 @@
   ],
   "sha": {
     "data/anatomy.csv": "9a239d6585d8bd6cefbcc1a557c51f85b92c864c9a5531980fd5bcf03d8da570",
-    "data/antplanet.com-dataset.json": "3d46f5b408e2c4213991cdd995950bf1e0e098f013d751c0b483e8cb156c52eb",
+    "data/antplanet.com-dataset.json": "f7ffd4febc6c5594c82e12fbfba7eb8135e0dedbd85122c903bd21d03ea380c9",
     "data/behaviors.csv": "73b533e08658f4f7157b2c03ea3c8da6345ae5fe1c1d14d5de84f385443b97c3",
     "data/eco_links.csv": "fc1619b640b95c41cb8e5fed45a6e549adaf0c3d3b20a72462a6925ed0a203a3",
     "data/faq.csv": "2b66c4b64100e33c4552a5bc80868982aa450f0a42d36e378258ce6ceedea224",
@@ -922,16 +922,16 @@
     "data/species.csv": "acac1263326aebe743c75e04c3bee7b7c7056e9b2ba169a634713699ba0d8a3e",
     "data/subfamilies.csv": "75dc836500203acc201d28f58abfa88cef67b4d790d6584b2f40015c15e312a1",
     "data/timeline.csv": "18ad98c2c1490befd7f31cff5f28b6bd16ab5b5e758c5d2b562dbf7c97a902a3",
-    "assets/js/data.js": "b6567165d2c59960993274dacf93d567b47cb03cfa5f648046253b40fc21362a",
-    "assets/js/site.js": "8885d0be178e256312b2e3f5c5dfbf0d1b4a60951023e92248f321b5b4d113aa",
-    "assets/css/site.css": "4ef2ae51c8655532d78e50dfa513e3b306684e2b5950ab802907bf0090639497",
+    "assets/js/data.js": "bd4ceb332c29dad3c5bd22f571e51706e8d8b534575119917a60a084aee72435",
+    "assets/js/site.js": "10950488f83ecd8b947ab58e080bc24eee6a87716ab2966ab2090abcda4af683",
+    "assets/css/site.css": "6adc62ccd320ad78869e8d94a7b545e7371f78442cba045d1956c185b41bf116",
     "assets/img/ant-anatomy.svg": "c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97",
     "assets/img/caste-compare.svg": "1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519",
     "assets/img/compare-ant-termite.svg": "aba530d9423cb94970da9485363678c8cb4e5a9f8631f44209565935d78efa6b",
     "assets/img/ecology-web.svg": "30c74fa9a4ebaf85f01bf448a2d16e9749c20543548782e488e69357d28a0e91",
     "assets/img/evolution-timeline.svg": "ad3bb2c625a7a10ca56ec3e48ef04c0514f00e761d346f3e707df6270938f00c",
     "assets/img/favicon.svg": "fbfd64fa0941c979841013d0377b8422558e3d566bf52308327138bb63eb968d",
-    "assets/img/lifecycle.svg": "6fbfae224f588136c91582cdf267b4de4ca666aabf25fa734fd49ec6f08de69f",
+    "assets/img/lifecycle.svg": "ab6458c115ce4f96005603aa11152b98681fd8d22e7406421ad0e698d62212c9",
     "assets/img/logo.svg": "05562e5798eb9b87be115a5cdfdd07d06ac54e099b8247641e85b649332d5bfb",
     "assets/img/nest-section.svg": "2f05c608f8290f783502ef946f6f80f0e33fd82b295f95be317f6854cf65aa3d",
     "assets/img/og-cover.svg": "49feb79d973bbedc3fc1130476b19a5925efa614a98afc638b3edd8ff89968a9",
@@ -939,5 +939,5 @@
     "assets/img/social-structure.svg": "cb540d13e465948a837183a57f56b5eccb4c9f58f898efc8d8b84ce8c63da13b",
     "assets/img/og-cover.png": "27e20c1e4637047720c333bcb81f03aab7be3a8fb9a4da7aad010664b6f67431"
   },
-  "generated": "2026-12-20 07:26:13"
+  "generated": "2026-12-20 07:40:41"
 }

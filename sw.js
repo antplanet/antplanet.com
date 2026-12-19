@@ -1,6 +1,6 @@
 /* 昆虫蚂蚁 Service Worker：首次访问后整站离线可用。
    仅缓存同源静态资源，不请求任何第三方地址。 */
-var CACHE = 'antplanet.com-v1-6-7';
+var CACHE = 'antplanet.com-v1-6-8';
 var ASSETS = ["index.html", "404.html", "assets/css/site.css", "assets/js/data.js", "assets/js/site.js", "assets/img/logo.svg", "assets/img/favicon.svg", "site.webmanifest", "taxonomy.html", "anatomy.html", "subfamilies.html", "society.html", "lifecycle.html", "behavior.html", "nests.html", "ecology.html", "species.html", "timeline.html", "observe.html", "glossary.html", "faq.html", "cite.html", "about.html", "assets/img/ant-anatomy.svg", "assets/img/caste-compare.svg", "assets/img/compare-ant-termite.svg", "assets/img/ecology-web.svg", "assets/img/evolution-timeline.svg", "assets/img/lifecycle.svg", "assets/img/nest-section.svg", "assets/img/og-cover.svg", "assets/img/pheromone-trail.svg", "assets/img/social-structure.svg", "assets/img/og-cover.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
