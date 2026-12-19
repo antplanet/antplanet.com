@@ -26,7 +26,12 @@ python3 -m http.server 8000
 
 ```bash
 GH_TOKEN=xxxx python3 tools/publish.py -m "提交说明"
+# 只跑预检：python3 tools/publish.py --check-only
 ```
+
+发布脚本在推送前强制校验：版本记录齐备、索引与站点版本一致、对照文档存在，
+且**只要站点内容有改动就必须递增 `tools/content_data.py` 的 `version` 并更新当天 `updated`**
+（文案微调也不例外，不虚构未来日期）。任一不满足即中止推送并列出未升版的改动文件。
 
 令牌仅通过环境变量传入，不写入仓库文件。
 

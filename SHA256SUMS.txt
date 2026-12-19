@@ -1,8 +1,8 @@
 # 昆虫蚂蚁 文件校验和（SHA-256）
-# 版本 v1.6.1 · 2026-12-19
+# 版本 v1.6.2 · 2026-12-19
 # 覆盖全部数据文件与静态资源；用于核对引用所依据的具体版本。
 9a239d6585d8bd6cefbcc1a557c51f85b92c864c9a5531980fd5bcf03d8da570  data/anatomy.csv
-c1bc137cc7b6ddeaefc0ba21fec38bba44c5d83b7712adef1e5c18cf1b377aea  data/antplanet.com-dataset.json
+de8e6525818fd629cf21cebbe72ae7af910ff7ec4882c27622de564ada7650d9  data/antplanet.com-dataset.json
 73b533e08658f4f7157b2c03ea3c8da6345ae5fe1c1d14d5de84f385443b97c3  data/behaviors.csv
 fc1619b640b95c41cb8e5fed45a6e549adaf0c3d3b20a72462a6925ed0a203a3  data/eco_links.csv
 4d305e93ad3994a0844f1baa3ed9eaf2065f91cb106fa9422d79decd38dabddd  data/faq.csv
@@ -12,8 +12,8 @@ dba3d2a94b2b23d7814ce8b96cb817185ec35e87d2912216413c18f89f41e334  data/nest_type
 784f023af32d1a25d4783363e8e11485ef64eb25dee2dd574dc91be1d476d641  data/species.csv
 eac3cf6ca73cc17738e001a1ae8515e6f92c3aed9e9811dff48a3d57a80f4ed5  data/subfamilies.csv
 7ba2f6eb392bbc324cb31c44616cc0b9e97017a0ab77ca38e2cddaa5e3880607  data/timeline.csv
-d2c828e80b9b3c7392ea0739e94c802054f0467cba63cf77b9633f2d8994e562  assets/js/data.js
-1fbf08dd917e97c6ddc99ed9be16b528f24e7e75d34e7dca1c92cca70076dade  assets/js/site.js
+019f98e0bb52543b776efbf176d2f9bd5291ad311cd4535e85d01c21a2fef65a  assets/js/data.js
+644c8171b855ebae9fd4b5289aba9acd5529b8a0ccc28fb8655c039b15c5fcca  assets/js/site.js
 0eff23ffef66def773347984dd36eee3e9471d52352420fc5f5112875b0d69c7  assets/css/site.css
 c096aacec4c1a54b8825c2a68040230ffdff32970d074699e408ab81add35f97  assets/img/ant-anatomy.svg
 1c693e1b1b48f6e4ca634932b493c9280035e7337d43ab2e4a849b4d25510519  assets/img/caste-compare.svg

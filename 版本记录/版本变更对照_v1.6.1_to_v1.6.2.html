@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本变更对照 · v1.6.1 → v1.6.2 · 昆虫蚂蚁 antplanet.com</title>
+<style>
+  :root{
+    --orange:#c2681c; --orange-d:#9c4f14; --orange-l:#fdf0e3;
+    --ink:#241c15; --muted:#6f6256; --line:#e8ded2; --bg:#fbf8f4;
+    --green:#2f7d4f; --green-l:#eaf5ee; --red:#b4472f; --red-l:#fbece8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 72px}
+  header{border-bottom:3px solid var(--orange);padding-bottom:22px;margin-bottom:30px}
+  .kicker{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px}
+  .meta{margin-top:14px;color:var(--muted);font-size:13px}
+  .meta b{color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .card .v{font-size:22px;font-weight:800;color:var(--orange)}
+  .card .l{font-size:12px;color:var(--muted);margin-top:4px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+  h2{font-size:18px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--orange)}
+  h2 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--orange-l);color:var(--orange-d);font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  code{background:#f4efe8;padding:1px 6px;border-radius:5px;font-size:12.5px;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#7a3b12}
+  .old{color:var(--red)}
+  .new{color:var(--green);font-weight:600}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .t-fix{background:var(--red-l);color:var(--red)}
+  .t-rule{background:#eef0fb;color:#4a53a8}
+  .t-meta{background:var(--green-l);color:var(--green)}
+  .note{background:var(--orange-l);border-left:3px solid var(--orange);
+    padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#6b4a2c;margin-top:14px}
+  .ok{color:var(--green);font-weight:700}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+    border-top:1px solid var(--line);padding-top:18px}
+  @media(max-width:640px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:26px 14px 50px}
+    section{padding:18px 14px}
+    table{font-size:12.5px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">CHANGELOG · 版本变更对照</div>
+    <h1>昆虫蚂蚁 antplanet.com<br>v1.6.1 → v1.6.2</h1>
+    <div class="sub">细节整改正式升版：统一引号体例、修正文案语病与指代、统一徽章与统计口径，并把「每次内容更新必升版」固化为强制规则</div>
+    <div class="meta">
+      整理日期 <b>2026-12-19</b>　·　上次版本 <b>v1.6.1（2026-12-19）</b>　·　
+      提交 <b>f9c3a8c</b>（内容整改）　·　站点 <b>https://antplanet.com</b>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="v">v1.6.2</div><div class="l">当前版本</div></div>
+    <div class="card"><div class="v">4 类</div><div class="l">细节整改项</div></div>
+    <div class="card"><div class="v">63 / 25</div><div class="l">静态 / 浏览器回测</div></div>
+    <div class="card"><div class="v">强制</div><div class="l">内容更新必升版</div></div>
+  </div>
+
+  <section>
+    <h2>一、版本号与日期 <small>溯源核心字段</small></h2>
+    <table>
+      <thead><tr><th style="width:24%">字段</th><th style="width:30%">v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
+      <tbody>
+        <tr><td>版本号 <code>version</code></td><td class="old">1.6.1</td><td class="new">1.6.2</td></tr>
+        <tr><td>整理日期 <code>updated</code></td><td>2026-12-19</td><td>2026-12-19（当日实际整理日，不虚构为未来日期）</td></tr>
+        <tr><td>SW 缓存名</td><td class="old">antplanet.com-v1-6-1</td><td class="new">antplanet.com-v1-6-2</td></tr>
+        <tr><td>JS 版本兜底值</td><td class="old">1.5.0（陈旧）</td><td class="new">1.6.2</td></tr>
+        <tr><td>定义位置</td><td colspan="2"><code>tools/content_data.py</code> 的 <code>SITE["version"]</code> / <code>SITE["updated"]</code>（单一数据源，驱动全站同步）</td></tr>
+      </tbody>
+    </table>
+    <div class="note">本版的由来：上一批细节整改（引号、文案、徽章、口径）已于 12 月 19 日提交上线，但当时沿用了 v1.6.1、未递增版本。本版把那批已上线整改正式纳入版本序列，并同步全部元数据，使线上内容、对照文档与版本号三者一致。</div>
+  </section>
+
+  <section>
+    <h2>二、引号体例统一 <small><span class="tag t-fix">修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:22%">范围</th><th style="width:36%">旧（混用）</th><th>新（统一为中文弯引号）</th></tr></thead>
+      <tbody>
+        <tr><td>about / nests / taxonomy / faq / species / glossary 等</td><td class="old">直角引号「」、半角直引号 " "、中文弯引号 “ ” 混排</td><td class="new">全站正文统一为成对 “ ”</td></tr>
+        <tr><td>改动位置</td><td class="old">正文散落于 4 个内容源文件</td><td class="new">在内容数据源层转换，不直接改生成后的 HTML</td></tr>
+        <tr><td>校验规则</td><td>无</td><td class="new">check.py 新增引号体例校验：正文出现「」或半角引号即判失败</td></tr>
+      </tbody>
+    </table>
+    <div class="note">转换用精确分类器区分「内容引号」与 HTML 属性引号，先在临时副本验证「仅引号字符变化、代码与标签完好」后才落盘；曾有一次粗略转换误伤标签，已即时还原重做。16 页正文实测直角引号与半角引号均为 0。</div>
+  </section>
+
+  <section>
+    <h2>三、文案语病与指代 <small><span class="tag t-fix">修正</span></small></h2>
+    <table>
+      <thead><tr><th style="width:18%">页面</th><th style="width:40%">旧文案</th><th>新文案</th></tr></thead>
+      <tbody>
+        <tr><td>about.html</td><td class="old">也不为代表任何机构背书</td><td class="new">也不代表任何机构背书</td></tr>
+        <tr><td>about.html</td><td class="old">免责声明两段均以「本站内容面向公众科普，」起头</td><td class="new">第二段改为「在准确性方面，本站虽力求表述审慎……」，消除句首重复</td></tr>
+        <tr><td>nests.html</td><td class="old">下表每条都可单独引用（实为卡片排版，非表格）</td><td class="new">以下每条都可单独引用</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、徽章与统计口径 <small><span class="tag t-fix">统一</span></small></h2>
+    <table>
+      <thead><tr><th style="width:24%">位置</th><th style="width:34%">v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
+      <tbody>
+        <tr><td>species / glossary 顶部徽章</td><td class="old">仅显示 v1.6.1</td><td class="new">v1.6.2 · 整理于 2026-12-19（与其他内容页一致）</td></tr>
+        <tr><td>首页统计卡</td><td class="old">「15 内容页」与「13 个知识页」「16 个页面」口径未说明</td><td class="new">卡片下新增动态口径说明，数字全部由数据源计算</td></tr>
+        <tr><td>口径说明文案</td><td>无</td><td class="new">15 个内容页 = 13 个知识页 + 2 个站点信息页（引用、关于）；连同首页共 16 页</td></tr>
+      </tbody>
+    </table>
+    <div class="note">口径说明中的数字取自 <code>len(ORDER)</code>、<code>_map_pages</code> 等变量实时计算，页面增减时不会错位。</div>
+  </section>
+
+  <section>
+    <h2>五、升级规则强化 <small><span class="tag t-rule">机制</span></small></h2>
+    <table>
+      <thead><tr><th style="width:26%">位置</th><th>v1.6.1（旧）</th><th>v1.6.2（新）</th></tr></thead>
+      <tbody>
+        <tr><td>版本记录索引</td><td class="old">写明「文案微调、未升版本可沿用当前版本对照文档」</td><td class="new">删除该豁免，改为「只要改动站点内容就必须递增版本与整理日期」</td></tr>
+        <tr><td>publish.py 预检</td><td class="old">只校验版本记录齐备、索引与站点版本一致</td><td class="new">新增「内容更新必升版」校验：对比上一版本提交，若存在内容改动而版本号未递增则中止推送</td></tr>
+        <tr><td>check.py</td><td class="old">版本记录一致性检查 + 引号校验独立存在</td><td class="new">保持 63 项静态校验全绿，纳入新规则的记录</td></tr>
+      </tbody>
+    </table>
+    <div class="note">这条机制直接针对本次问题的根因——上轮整改内容已上线却因「微调可不升版」的旧约定而没有递增版本。新规则把约定写进脚本，使遗漏在推送前即被拦截，不再依赖人工记忆。</div>
+  </section>
+
+  <section>
+    <h2>六、同步更新的元数据 <small><span class="tag t-meta">自动生成</span></small></h2>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">
+      以下文件均由构建脚本 <code>tools/build.py</code> 从单一数据源自动生成，版本号递增后重建即全部同步：
+    </p>
+    <table>
+      <thead><tr><th style="width:34%">文件 / 对象</th><th>同步内容</th></tr></thead>
+      <tbody>
+        <tr><td>CITATION.cff</td><td>version 1.6.2、date-released 2026-12-19、首选引用版本串</td></tr>
+        <tr><td>SHA256SUMS.txt</td><td>表头版本 v1.6.2，数据与静态资源校验和随新内容重算</td></tr>
+        <tr><td>sitemap.xml</td><td>所有页面 <code>lastmod</code> → 2026-12-19</td></tr>
+        <tr><td>data/antplanet.com-dataset.json · assets/js/data.js</td><td>版本号与发布日期字段 → 1.6.2 / 2026-12-19</td></tr>
+        <tr><td>16 个页面 + 404 页</td><td>页头徽章、页脚元信息、JSON-LD 的 datePublished / dateModified、CSP 哈希全部重算</td></tr>
+        <tr><td>sw.js</td><td>缓存名 → antplanet.com-v1-6-2，旧缓存自动清理</td></tr>
+        <tr><td>assets/js/site.js</td><td>版本兜底值同步为 1.6.2</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>七、验证结果 <small>构建 + 回测 + 线上</small></h2>
+    <table>
+      <thead><tr><th style="width:34%">检查项</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>静态回测</td><td><span class="ok">63 / 63 通过</span>（含引号体例与版本记录一致性校验）</td></tr>
+        <tr><td>浏览器运行时回测</td><td><span class="ok">25 / 25 通过</span></td></tr>
+        <tr><td>引号体例</td><td>16 页正文直角引号、半角引号均 <span class="ok">0 处</span>，弯引号成对</td></tr>
+        <tr><td>版本同步</td><td>全站 v1.6.2 / 2026-12-19，SW 缓存名 v1-6-2，CITATION 1.6.2 <span class="ok">全部一致</span></td></tr>
+        <tr><td>远端与线上</td><td>推送后核对 <code>main</code> 与本地一致；线上 antplanet.com 核验版本号、日期、对照文档与 HTTPS 生效</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    昆虫蚂蚁 antplanet.com · 版本变更对照 v1.6.1 → v1.6.2 · 整理于 2026-12-19<br>
+    本站为独立、非商业的科普项目 · 内容 CC BY 4.0 · 数据 CC0 1.0
+  </footer>
+</div>
+</body>
+</html>

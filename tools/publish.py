@@ -16,13 +16,21 @@
     1. tools/content_data.py 能读取到 version 与 updated；
     2. 版本记录/版本记录索引.md 存在，且登记的最新版本 == 当前站点版本；
     3. 当前版本（非基线）有对应的对照文档 版本变更对照_*_to_v<版本>.html；
-    4. 版本记录/ 目录非空。
+    4. 版本记录/ 目录非空；
+    5. 内容更新必升版：若上一版本提交以来站点内容有改动，则 version 必须已递增；
+       同时 updated 必须等于系统当天日期（按实际整理日，不虚构未来日期）。
+
+「内容更新必升版」的判定：定位最近一次 version 字段变化的提交（即上一个版本的发布点），
+比较该提交之后 HEAD 及工作区中「站点内容文件」的差异；若内容有变而版本号未变大，
+即中止并列出改动文件。纯维护动作（回测报告时间戳、编译产物、版本记录文档、README）
+不计为站点内容改动。
 
 预检通过后执行：git add 版本记录/ → git add -A → git commit → git push →
 刷新跟踪引用 → 核对远端提交与本地 HEAD 一致。
 """
 
 import argparse
+import datetime
 import os
 import re
 import subprocess
@@ -36,6 +44,40 @@ INDEX_FILE = RECORDS_DIR / "版本记录索引.md"
 BASELINE = "1.6.0"  # 基线版本，无对照文档
 BRANCH = "main"
 REMOTE_URL = "https://github.com/antplanet/antplanet.com.git"
+
+# 「站点内容文件」判定：这些路径发生改动即视为内容更新，必须升版。
+# 纯维护动作（回测报告、编译产物、版本记录文档、README、发布脚本自身）不计入。
+CONTENT_PREFIXES = ("data/", "assets/css/", "assets/js/")
+CONTENT_SUFFIXES = (".html",)
+CONTENT_EXACT = (
+    "CITATION.cff", "SHA256SUMS.txt", "sitemap.xml", "site.webmanifest", "robots.txt",
+    "tools/content_data.py", "tools/content_pages_a.py", "tools/content_pages_b.py", "tools/build.py",
+)
+IGNORE_PATHS = ("tools/check-report.txt", "tools/check-results.json", "tools/runtime-report.txt",
+                "tools/build-manifest.json", "tools/__pycache__/", "版本记录/", "README.md",
+                "tools/publish.py", "tools/check.py", "tools/runtime_test.py", ".gitignore")
+
+
+def version_tuple(text):
+    """把 '1.6.2' 解析为可比较的元组 (1,6,2)。"""
+    try:
+        return tuple(int(x) for x in text.split("."))
+    except (ValueError, AttributeError):
+        return (0,)
+
+
+def is_content_path(path):
+    """判断单个变更路径是否属于站点内容（需升版）。纯函数。"""
+    p = path.strip().lstrip("./")
+    if any(p.startswith(ig) for ig in IGNORE_PATHS):
+        return False
+    if p in CONTENT_EXACT:
+        return True
+    if p.startswith(CONTENT_PREFIXES):
+        return True
+    if p.endswith(CONTENT_SUFFIXES):
+        return True
+    return False
 
 
 def read(path):
@@ -52,6 +94,57 @@ def extract_site_version(text):
 def extract_index_versions(text):
     """从索引表格提取所有登记的版本号（形如 | v1.6.1 |）。纯函数。"""
     return re.findall(r"\|\s*v(\d+\.\d+\.\d+)\s*\|", text)
+
+
+def prev_release_point():
+    """返回 (commit_sha, prev_version)：最近一次改变 version 字段的已提交版本。
+
+    用 -G 精确匹配 version 行的变化；返回 None 表示仓库历史中找不到（如首次发布）。
+    """
+    rc, out, _ = run_git(["log", "-G", r'"version"\s*:', "--format=%H", "--", "tools/content_data.py"])
+    if rc != 0:
+        return None
+    commits = [line.strip() for line in out.splitlines() if line.strip()]
+    if not commits:
+        return None
+    sha = commits[0]
+    rc, src, _ = run_git(["show", "%s:tools/content_data.py" % sha])
+    prev_ver = extract_site_version(src)[0] if rc == 0 else None
+    return (sha, prev_ver)
+
+
+def content_changes_since(sha):
+    """返回自 sha 提交以来（含工作区未提交改动）发生变化的站点内容文件路径集合。"""
+    if not sha:
+        return set()
+    _, out, _ = run_git(["diff", "--name-only", sha, "--"])
+    paths = set(line.strip() for line in out.splitlines() if line.strip())
+    return set(p for p in paths if is_content_path(p))
+
+
+def check_version_bump(site_version, site_date):
+    """内容更新必升版校验。返回错误列表；空列表表示通过。"""
+    errors = []
+    today = datetime.date.today().isoformat()
+    point = prev_release_point()
+    if not point or not point[1]:
+        return errors  # 无历史基线，跳过
+    sha, prev_ver = point
+    changed = content_changes_since(sha)
+    if not changed:
+        return errors  # 无内容改动，无需升版
+
+    if version_tuple(site_version) <= version_tuple(prev_ver):
+        errors.append(
+            "自上一版本 v%s 以来有 %d 个站点内容文件改动，但 version 仍为 v%s（未递增）：%s"
+            % (prev_ver, len(changed), site_version, ", ".join(sorted(changed)[:8]))
+        )
+    if site_date != today:
+        errors.append(
+            "整理日期 updated=%s 与当天实际日期 %s 不符，请按实际整理日更新（不虚构未来日期）"
+            % (site_date, today)
+        )
+    return errors
 
 
 def check_records(version):
@@ -124,13 +217,18 @@ def main():
     else:
         errors, version, date = result, site_version, site_date
 
+    # 追加「内容更新必升版」校验（依赖 git 历史，单独执行）。
+    bump_errors = check_version_bump(version, date)
+    if bump_errors:
+        errors = errors + bump_errors
+
     if errors:
         print("预检未通过，已中止推送：")
         for e in errors:
             print("  - " + e)
         sys.exit(1)
 
-    print("预检通过：站点版本 v%s（%s），版本记录已登记且对照文档齐备。" % (version, date))
+    print("预检通过：站点版本 v%s（%s），版本记录已登记、对照文档齐备、升版校验通过。" % (version, date))
     if args.check_only:
         return
 
